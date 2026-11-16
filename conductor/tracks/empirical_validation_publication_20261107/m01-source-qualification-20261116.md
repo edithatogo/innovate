@@ -96,6 +96,96 @@ these byte receipts. M03–M05, the broader validation programme, scientific
 review and release/publication acceptance remain open. The empirical track
 must not be archived on the strength of this packet.
 
+## Later-packet source preflight ownership — 17 November 2026
+
+The same chat and worktree are performing a bounded, read-only follow-up for
+the requested later empirical packets. The only tracked file in this follow-up
+is this existing lane receipt; downloaded public explanatory documents are
+kept under the worktree-local ignored environment for hash verification.
+The source-owner repository and hosted dataset remain read-only. The next
+operation is to bind observed CSV headers and current publisher documentation
+to their exact sources, without claiming M02 or modelling readiness.
+
+### Observed headers and source context
+
+At 2026-11-16 approximately 15:52–15:56 UTC, bounded read-only Hugging Face
+filesystem requests targeted the manifest's exact dataset revision
+`9f1d53cd50eea251b326da42a96f3ac72ebce97a`. The connector reported the two
+supplementary CSV object sizes as 35,384,567 and 36,381,946 bytes, and the
+mapping CSV size as 1,063,694 bytes, matching the earlier manifest. Both
+supplementary files returned this identical header:
+
+```text
+MONTH_OF_SUPPLY,ITEM_CODE,DRUG_TYPE,PATIENT_CAT,PHRMCY_TYPE,SCRIPT_TYPE,PRESCRIPTIONS,PATIENT_CONTRIB,GOVT_CONTRIB,TOTAL_COST,RETAIL_MARKUP,PATIENT_NET_CONTRIB
+```
+
+The mapping header was `ITEM_CODE,DRUG_NAME,FORM/STRENGTH,ATC5_Code`.
+The SHA-256 of the UTF-8 header strings without newline is respectively
+`26bd5464cd25523aa4cd3e962470cbedb59d13733c8f4ec4a6018adb6bee5a26` and
+`92706b60d6d5b47b848a2bcf4f593a036efbf17b1a4a481fa4fe5b8c5d0c7bf2`.
+Only bounded prefixes were requested; the complete objects were not downloaded
+or rehashed in this follow-up. One initial response also exposed a few
+public aggregate rows in the tool trace; no source payload was saved as a
+project artifact. The earlier upstream full-byte receipts remain the source of
+the object digests, not this header observation.
+
+The current [PBS date-of-supply page](https://www.pbs.gov.au/statistics/dos-and-dop/dos-and-dop)
+and its [explanatory notes](https://www.pbs.gov.au/statistics/dos-and-dop/files/dos-and-dop-explanatory-notes.pdf)
+were read on 17 November Brisbane time. The downloaded HTML and five-page PDF
+were retained only under `.venv/source-context/`, with SHA-256 values
+`1529efd1ea3fb78e7ada9485cf090f40c121462f07341fca870fa2ce939fd9ec` and
+`e21161b48a05df9c708c5eb48eafb83c598d6c97391f9fa9b9bd584b07b0437b`.
+The current notes describe `MONTH_OF_SUPPLY` as a `YYYYMM` supply month and
+`PRESCRIPTIONS` as aggregate prescription counts. They describe supplementary
+`DRUG_TYPE` and `PHRMCY_TYPE` as coded categories, and the item-code mapping as
+including historical items and an RPBS-only catch-all code. The current page
+says the supplementary report excludes Section 100 supply and that historical
+figures may differ as claims and adjustments are processed.
+
+Separate read-only HTTP HEAD requests to the current publisher URLs returned
+`Content-Length` 35,384,567 bytes for the 2024–25 supplementary CSV,
+36,398,673 bytes for the 2025–26 CSV, and 1,070,507 bytes for the item map.
+The first size matches the frozen object but does not prove identical bytes;
+the other two differ from the frozen object sizes above. These are response
+metadata only, not full-content digests or evidence of an original publication
+date. They reinforce the need to retain the frozen revision and avoid silently
+substituting current files.
+
+These are current publisher descriptions and exact frozen-header observations,
+not proof that today's notes were the operative edition for either frozen CSV.
+Do not parse item codes as numbers, infer individual patients, treat the
+catch-all code as a unique medicine, assume the mapping is valid at earlier
+dates, combine processing and supply periods, or infer complete coverage from
+file names. Field values, observed month coverage, duplicates, mapping history,
+workbook sheets, units and semantic fitness still need an appropriately scoped
+source-owner/consumer qualification. No modelling canary or M02 acceptance is
+claimed.
+
+### Release and integration preflight
+
+The exact current main observed during this follow-up was
+`cc2e4da4af9c848043b31f1191c9d96212048276`. The existing read-only integration
+preflight compared that tree with M01 `51c87f30290016afef385e9133f67ee9ca143f60`,
+Q04 `1f9e6ae6cd2c6d8264335326812f7fd83c83236b`, and the R04 candidate
+`15221370b7cae83bb55cb015c088a5f1177a9bf8`. At the observation point it found
+clean worktrees, no overlapping changed paths, staged deletions or missing
+target files, and no patch-equivalent commit on the target. This snapshot does
+not establish mergeability, current hosted checks or acceptance; repeat it at
+integration if inputs change. The shared integrator retains promotion.
+
+The migration checker and ledger in this M01 branch are byte-identical to the
+observed main versions. `.venv/bin/python scripts/check_migration.py --release`
+exited **1** and listed all **38** obligations as still unqualified. A separate
+existing isolated regression,
+`tests/native/test_migration_policy.py::test_release_source_digest_tracks_source_and_excludes_receipts`,
+passed its own assertions, including one that makes a synthetic 38-obligation
+ledger refer to the same arbitrary text file and receives exit 0 when its hash
+and source digest match. This is a demonstration of the checker's current
+scope, not real release evidence: hashes and a self-declared ledger alone do
+not establish the taskbook's scientific and exact-artifact acceptance. The
+source-bound Q04 receipt contract and Q02/Q03 gates remain open; no schema,
+release decision or shared workflow was changed here.
+
 ## Review of merged empirical-track status
 
 At main `57d2916586d107c8affe90355e453abe27f01c26`, the shared empirical plan
