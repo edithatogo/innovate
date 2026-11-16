@@ -23,8 +23,13 @@
   `f0209a6c3948acdf00c58cbc7ddbb59be9edd992` already fixed finite demand and
   repeat-use output validation. Their existing receipts are retained.
 
-The four linked lane records retain red/green logs, exact source hashes and
-scope. Under explicitly pinned Rust/Cargo 1.99.1, 56 selected tests passed;
+The [competition](competition-validation-lane-20261117.md),
+[Norton-Bass](norton-bass-validation-lane-20261117.md),
+[Bass](bass-stability-lane-20261117.md), and
+[game-claims](game-claims-lane-20261117.md) records retain detailed evidence;
+the earlier [demand](demand-guard-lane-20261116.md) and
+[repeat-use](repeat-use-guard-lane-20261116.md) records remain intact.
+Under explicitly pinned Rust/Cargo 1.99.1, 56 selected tests passed;
 a subsequent competition-only iteration cleanup passed its 12 affected tests.
 Rustfmt, repository policy, registry-link hygiene and staged Gitleaks passed
 within their scopes. Strict Clippy was not a pass: after repairing an initial
