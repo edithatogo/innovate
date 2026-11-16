@@ -64,6 +64,24 @@ The detailed provider review and remaining gates are in its lane-specific
 The Innovate test patch over the recorded base has SHA-256
 `e4373fb372cb17cb04ad8f3f607a017f8c5f62ad63b1a5ed2583e107b0b24665`.
 
+## Upstream R04 correction
+
+Review of the joint-draw prerequisite found that `decode_joint_draws` accepted
+later Arrow rows with inconsistent or missing schema/dependence labels, silently
+retaining only the first row's metadata. The separate app-managed worktree
+`/Users/doughnut/.codex/worktrees/innovate-r04-draw-metadata/innovate` contains
+candidate commit `15221370b7cae83bb55cb015c088a5f1177a9bf8`, which rejects
+these cases. All **26** `innovate-tabular` integration tests passed, including
+valid and malformed IPC files and streams. Its lane-specific receipt is
+`conductor/archive/rust_core_convergence_20261107/r04-draw-metadata-review-20261117.md`.
+This candidate remains unmerged and has not been included in the earlier
+Innovate wheel used for the synthetic E02 probe.
+
+Strict clippy on that candidate stopped in unchanged `innovate-core` code at
+`bayesian.rs:946`, `models/competition.rs:72` and `models/norton_bass.rs:15`.
+The competition fix is available on this chat's separate frontier branch; the
+remaining findings are not waived. No exact-head hosted gate is claimed.
+
 ## Still open
 
 The source contract does not yet require a structured valuation mapping or
