@@ -140,3 +140,94 @@ fn uniformization_preserves_zero_rates_and_rejects_invalid_inputs() {
         );
     }
 }
+
+#[test]
+fn tunnel_retains_small_positive_relapse_flows() {
+    // For tiny h, 1 - exp(-h) differs from h by less than the stated tolerance.
+    // A large cohort makes the expected positive flow observable independently.
+    for (hazard, expected) in [(1e-17, 0.1), (1e-20, 0.0001)] {
+        let model = TunnelStateModel {
+            max_tunnel: 0,
+            baseline_relapse: hazard,
+            frailty_amplitude: 0.0,
+            decay_rate: 0.0,
+        };
+        let (_, relapsed) = model.step_cohort(&[1e16], 0.0).unwrap();
+        assert!((relapsed - expected).abs() < expected * 1e-14, "{relapsed}");
+    }
+
+    // At hazard ln(2), exactly half the cohort exits in a unit interval.
+    let model = TunnelStateModel {
+        max_tunnel: 1,
+        baseline_relapse: std::f64::consts::LN_2,
+        frailty_amplitude: 0.0,
+        decay_rate: 0.0,
+    };
+    let (next, relapsed) = model.step_cohort(&[100.0, 0.0], 0.0).unwrap();
+    assert!((next[1] - 50.0).abs() < 1e-12);
+    assert!((relapsed - 50.0).abs() < 1e-12);
+}
+
+#[test]
+fn tunnel_rejects_overflowing_hazard() {
+    let model = TunnelStateModel {
+        max_tunnel: 1,
+        baseline_relapse: f64::MAX,
+        frailty_amplitude: f64::MAX,
+        decay_rate: 0.0,
+    };
+    assert_eq!(
+        model.hazard_at_duration(0).unwrap_err().code,
+        "numerical_overflow"
+    );
+    assert_eq!(
+        model.step_cohort(&[1.0, 0.0], 0.0).unwrap_err().code,
+        "numerical_overflow"
+    );
+}
+
+#[test]
+fn tunnel_rejects_overflowing_cohort_totals() {
+    for hazard in [0.0, 1.0] {
+        let model = TunnelStateModel {
+            max_tunnel: 1,
+            baseline_relapse: hazard,
+            frailty_amplitude: 0.0,
+            decay_rate: 0.0,
+        };
+        assert_eq!(
+            model
+                .step_cohort(&[f64::MAX, f64::MAX], 0.0)
+                .unwrap_err()
+                .code,
+            "numerical_overflow"
+        );
+    }
+    let terminal = TunnelStateModel {
+        max_tunnel: 0,
+        baseline_relapse: 0.0,
+        frailty_amplitude: 0.0,
+        decay_rate: 0.0,
+    };
+    assert_eq!(
+        terminal
+            .step_cohort(&[f64::MAX], f64::MAX)
+            .unwrap_err()
+            .code,
+        "numerical_overflow"
+    );
+}
+
+#[test]
+fn tunnel_rejects_unrepresentable_occupancy_length() {
+    let model = TunnelStateModel {
+        max_tunnel: usize::MAX,
+        baseline_relapse: 0.0,
+        frailty_amplitude: 0.0,
+        decay_rate: 0.0,
+    };
+    assert_eq!(
+        model.step_cohort(&[], 0.0).unwrap_err().code,
+        "invalid_tunnel_occupancy"
+    );
+}

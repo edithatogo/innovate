@@ -220,7 +220,8 @@ impl TunnelStateModel {
     /// Relapse/transition hazard at tunnel duration `tau`; reduces to `baseline_relapse` when `frailty_amplitude == 0`.
     ///
     /// # Errors
-    /// Returns [`InnovationError`] if parameters are invalid or `tau > max_tunnel`.
+    /// Returns [`InnovationError`] if parameters are invalid, `tau > max_tunnel`,
+    /// or the computed hazard is not finite.
     pub fn hazard_at_duration(&self, tau: usize) -> Result<f64, InnovationError> {
         if !self.baseline_relapse.is_finite()
             || self.baseline_relapse < 0.0
@@ -240,20 +241,35 @@ impl TunnelStateModel {
                 "tau exceeds max_tunnel",
             ));
         }
-        Ok(self.baseline_relapse + self.frailty_amplitude * (-self.decay_rate * tau as f64).exp())
+        let hazard =
+            self.baseline_relapse + self.frailty_amplitude * (-self.decay_rate * tau as f64).exp();
+        if !hazard.is_finite() {
+            return Err(InnovationError::new(
+                "numerical_overflow",
+                "tunnel hazard must be finite",
+            ));
+        }
+        Ok(hazard)
     }
 
     /// Advance tunnel occupancy vector of length `max_tunnel + 1` by one discrete step (`dt = 1`),
     /// returning `(next_occupancy, total_relapsed)`.
     ///
     /// # Errors
-    /// Returns [`InnovationError`] for invalid occupancy, entry flow, or model parameters.
+    /// Returns [`InnovationError`] for invalid occupancy, entry flow, or model
+    /// parameters, or when computed cohort values are not finite.
     pub fn step_cohort(
         &self,
         occupancy: &[f64],
         entry_flow: f64,
     ) -> Result<(Vec<f64>, f64), InnovationError> {
-        if occupancy.len() != self.max_tunnel + 1
+        let tunnel_count = self.max_tunnel.checked_add(1).ok_or_else(|| {
+            InnovationError::new(
+                "invalid_tunnel_occupancy",
+                "tunnel occupancy length cannot be represented",
+            )
+        })?;
+        if occupancy.len() != tunnel_count
             || !entry_flow.is_finite()
             || entry_flow < 0.0
             || occupancy.iter().any(|v| !v.is_finite() || *v < 0.0)
@@ -263,16 +279,22 @@ impl TunnelStateModel {
                 "occupancy length must equal max_tunnel + 1 with nonnegative finite values",
             ));
         }
-        let mut next = vec![0.0_f64; self.max_tunnel + 1];
+        let mut next = vec![0.0_f64; tunnel_count];
         next[0] = entry_flow;
         let mut relapsed = 0.0_f64;
         for (tau, &count) in occupancy.iter().enumerate() {
-            let p_relapse = 1.0 - (-self.hazard_at_duration(tau)?).exp();
+            let p_relapse = -(-self.hazard_at_duration(tau)?).exp_m1();
             let out_flow = count * p_relapse;
             let stay = count - out_flow;
             relapsed += out_flow;
             let next_tau = (tau + 1).min(self.max_tunnel);
             next[next_tau] += stay;
+            if !relapsed.is_finite() || !next[next_tau].is_finite() {
+                return Err(InnovationError::new(
+                    "numerical_overflow",
+                    "tunnel cohort totals must be finite",
+                ));
+            }
         }
         Ok((next, relapsed))
     }
