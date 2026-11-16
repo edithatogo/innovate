@@ -36,7 +36,8 @@ pub struct SupplyIntensity {
 /// $\Delta A_i = (\text{starts}_i + \sum_{j \ne i} \text{switch}_{j \to i} - \text{stops}_i - \sum_{j \ne i} \text{switch}_{i \to j}) \Delta t$.
 ///
 /// # Errors
-/// Returns [`InnovationError`] on negative rates/stocks, dimension mismatches, or negative resulting stock.
+/// Returns [`InnovationError`] on invalid rates or stocks, dimension mismatches,
+/// negative resulting stock, or non-finite computed results.
 pub fn step_active_use(
     state: &ActiveUseState,
     rates: &UseRates,
@@ -59,6 +60,14 @@ pub fn step_active_use(
     if !dt.is_finite()
         || dt < 0.0
         || state.active.iter().any(|x| !x.is_finite() || *x < 0.0)
+        || state
+            .cumulative_starts
+            .iter()
+            .any(|x| !x.is_finite() || *x < 0.0)
+        || state
+            .cumulative_stops
+            .iter()
+            .any(|x| !x.is_finite() || *x < 0.0)
         || rates.starts.iter().any(|x| !x.is_finite() || *x < 0.0)
         || rates.stops.iter().any(|x| !x.is_finite() || *x < 0.0)
         || rates
@@ -73,6 +82,10 @@ pub fn step_active_use(
         ));
     }
 
+    if dt == 0.0 {
+        return Ok(state.clone());
+    }
+
     let mut next_active = Vec::with_capacity(k);
     let mut next_starts = Vec::with_capacity(k);
     let mut next_stops = Vec::with_capacity(k);
@@ -81,6 +94,14 @@ pub fn step_active_use(
         let out_switch: f64 = (0..k).filter(|&j| j != i).map(|j| rates.switch[i][j]).sum();
         let updated =
             state.active[i] + (rates.starts[i] + in_switch - rates.stops[i] - out_switch) * dt;
+        let updated_starts = state.cumulative_starts[i] + rates.starts[i] * dt;
+        let updated_stops = state.cumulative_stops[i] + rates.stops[i] * dt;
+        if !updated.is_finite() || !updated_starts.is_finite() || !updated_stops.is_finite() {
+            return Err(InnovationError::new(
+                "non_finite_result",
+                "active use update must be finite",
+            ));
+        }
         if updated < -1e-12 {
             return Err(InnovationError::new(
                 "negative_stock",
@@ -88,8 +109,8 @@ pub fn step_active_use(
             ));
         }
         next_active.push(updated.max(0.0));
-        next_starts.push(state.cumulative_starts[i] + rates.starts[i] * dt);
-        next_stops.push(state.cumulative_stops[i] + rates.stops[i] * dt);
+        next_starts.push(updated_starts);
+        next_stops.push(updated_stops);
     }
     Ok(ActiveUseState {
         active: next_active,
@@ -98,10 +119,11 @@ pub fn step_active_use(
     })
 }
 
-/// Convert active user stock to expected transaction/prescription counts (A05).
+/// Convert active user stock to expected transaction/prescription rates (A05).
 ///
 /// # Errors
-/// Returns [`InnovationError`] if lengths mismatch or intensities are negative/non-finite.
+/// Returns [`InnovationError`] on mismatched lengths, invalid active stocks or
+/// intensities, or non-finite computed rates.
 pub fn expected_transactions(
     state: &ActiveUseState,
     supply: &SupplyIntensity,
@@ -117,13 +139,26 @@ pub fn expected_transactions(
         .iter()
         .zip(&supply.prescriptions_per_active)
         .map(|(&a, &s)| {
+            if !a.is_finite() || a < 0.0 {
+                return Err(InnovationError::new(
+                    "invalid_active_stock",
+                    "active stock must be finite and nonnegative",
+                ));
+            }
             if !s.is_finite() || s < 0.0 {
                 return Err(InnovationError::new(
                     "invalid_supply_intensity",
                     "supply intensity must be finite and nonnegative",
                 ));
             }
-            Ok(a * s)
+            let transactions = a * s;
+            if !transactions.is_finite() {
+                return Err(InnovationError::new(
+                    "non_finite_result",
+                    "expected transaction rate must be finite",
+                ));
+            }
+            Ok(transactions)
         })
         .collect()
 }
