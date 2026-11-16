@@ -103,3 +103,144 @@ migration; this work does not claim upstream compatibility fixes. Released
 Arrow.jl direct-file/metadata qualification, broader installed-consumer/provider
 acceptance, four historical manual scenario checks and all 38 scientific release
 obligations remain open. Issue #556 and this track remain open.
+
+## Independent ALIGN-02 qualification lane — 16 November 2026
+
+Chat: `01a1e3d8-fb04-7010-a038-2a5478662a5d`. Worktree:
+`/Users/doughnut/.codex/worktrees/innovate-arrow-qualification/innovate`,
+branch `codex/innovate-align-02-arrow`, base
+`69b674814513e09a683279c679b1584af8bb4214` (inspected main). The historical
+red and pending-green statements above remain intact; PR #602 merged the source
+correction and its later earlier-source receipt is described in PR #662.
+
+This lane owns only the appended qualification record in this existing issue
+receipt. It is a local artifact build and read-only installed-consumer/native
+verification; it owns no shared manifest, pin, CI, registry, provider publication
+or native tenant object. The documentation and integration owners retain their
+assignments. If a source defect is found, record the exact reproduction before
+selecting any separately bounded repair. Next: build an identified wheel with
+the existing locked optional Arrow extra, run the focused Rust export test and
+run copied Python consumer tests outside the checkout without source injection.
+Do not mark the track complete from this packet.
+
+## ALIGN-02 artifact and consumer receipt — 16 November 2026
+
+Source commit `69b674814513e09a683279c679b1584af8bb4214`, Git tree
+`7102445d7436254a1e52302530fb7696e526b0c9`. The only tracked working-tree
+change was this appended receipt; source inputs were clean. The independent
+`check_migration.py --source-digest` value was
+`4c09b7f975d28d3d63c49f673e68ed87030b9ecf4422e32c70985b31a5e4607b`.
+The Cargo.lock SHA-256 was
+`f88c8d1ec38c434167f7a7c5423dd7fca7b9cd45dab64c0e8fdbe569ddd6341d`;
+uv.lock SHA-256 was
+`625c59ddb3df5ca7b2dfa24d40f6392805342df38f6edb77307559d6948cc9e6`.
+The locked Kairos provider revision was
+`a1f6283575ad26918230adc122a99b5c08fc4da3`.
+
+Local platform: macOS 27.2 ARM64; actual CPython 3.15.2, pytest 9.2.0,
+Polars 2.1.0, PyArrow 26.0.1, maturin 1.16.0 and Cargo/rustc 1.99.1.
+The selected interpreter was the isolated repo-local `.venv-align`. Dependencies
+were installed with `UV_PROJECT_ENVIRONMENT=.venv-align uv sync --locked
+--no-install-project --extra arrow --python .venv-align/bin/python`.
+
+A locally built, unoptimized development-profile wheel was produced with
+`CARGO_INCREMENTAL=0 CARGO_PROFILE_DEV_DEBUG=0 CARGO_BUILD_JOBS=1` and a
+worktree-local `.target-align` Cargo target, using the verified Rust 1.99.1
+toolchain. The command was `.venv-align/bin/maturin build --locked --profile
+dev -j 1 -i .venv-align/bin/python -o .alignment-output`. Exit **0**. This is
+evidence for the minimum compiler on this platform and this build profile,
+not a release build.
+
+| Artifact | SHA-256 |
+| --- | --- |
+| `innovate-0.7.0a1-cp315-cp315-macosx_11_0_arm64.whl` | `4547a4ba432ad63b89cc6f7e661df0ec55b3af53377330a146660ccd86c8440b` |
+| Installed `_native.cpython-315-darwin.so` | `f5c1e93ae5bf1cabe627e01168cf6f247d77683dfe2e909c8bc9fca1cd717193` |
+| Copied `test_scenario_exports.py` | `68dc0c4e12c2bda9279a9d476cac5e65ad2fc5e06474532b98ee3ab25fee2a42` |
+| Copied `test_python_consumer.py` | `676748b73c52c450fb5c04ec2695f398ca57f8d3c8756f5344f57bd1cd8f3dcb` |
+
+The wheel was installed with `uv pip install --python .venv-align/bin/python
+--no-deps WHEEL`; `uv pip check` passed for 95 installed packages. Both the
+Python package and native extension resolved under that environment's
+`site-packages`. With copied tests and synthetic fixtures under a temporary
+directory outside the checkout, `python -I -m pytest -c /dev/null --rootdir
+TEMP tests/native/test_scenario_exports.py -q -ra` passed **38**, zero skipped.
+This includes both file and stream round trips for executions and comparisons:
+all four optional PyArrow cases executed. The same installed package and
+outside-checkout setup, with `test_python_consumer.py -k 'scenario or kairos'`,
+passed **14**, with 122 deselected and zero skipped. These are selected consumer
+checks, not the full Python suite or a clean minimal-dependency installation.
+An independent collection-only check identified the four file/stream and
+execution/comparison combinations among those 38 tests. Its log SHA-256 is
+`ec973e7296fca4d0b5946b8596ff09e74c1c507f449e47824299261f22969dc5`.
+The copied resource-comparison and network-checkpoint fixtures matched their
+source SHA-256 values `ebae6ba70709fb0f2caab7f14b6c947a8fe7e554e86248ae6eee9bc3571fc2a1`
+and `c6909f78df911a1bbf066eaff61062f88ba84dd4809aed0c4c3ef7b3e09fc53f`.
+
+The build, installed-consumer and test logs, the wheel, and downloaded hosted
+receipts are retained locally under this worktree's `.alignment-output/`.
+Build-log SHA-256: `03990e8a9ea5f06dcd82fe1eea6c95da203807344a54ac40037f585215e4a528`;
+scenario-test log SHA-256: `715a886722a842413d511cc2ed2ddc10eeb6337c38dc539c9e6ff75d24e44801`;
+consumer-test log SHA-256: `58414a3f90ed242a0fbfe98ab1fe9c6b6f1d781e82c88ca0ba291a77a3980da3`.
+The installed wheel and environment are local, not published artifacts.
+
+## Reused exact-source native evidence
+
+[CI run 43844964716](https://github.com/edithatogo/innovate/actions/runs/43844964716)
+ran against the same source revision and reports successful native jobs on
+Linux x64, macOS ARM64 and Windows x64. The retained per-platform native-test
+artifacts each report rustc/Cargo 1.100.0, exit 0, **413 tests passed and one
+skipped**. The skipped test requires the live OECD endpoint; it is not a pass.
+Each log includes eight scenario-export, 17 Kairos and 37 network cases. Their
+actual execution supports those bounded source/platform checks, not full
+provider, model or scientific acceptance.
+
+The Linux and macOS receipts report Cargo.lock SHA-256 `f88c8d1e...`; Windows
+reports `3036b3f8b8794fb20cd3f5851dd0677cb1dd29ec7b78a937aa52aa7313c27085`.
+Transcoding the checked-in LF lockfile to CRLF produced exactly that Windows
+hash; the different raw hashes must still be retained in their respective
+receipts. The downloaded test-log hashes for Linux/macOS/Windows are,
+respectively, `4c7df668fdf5df8ef96eb9e8ed69d859253c4acf20186b66e38714d0e1d538ab`,
+`a1531960b06f91bfd6c179082a99f1a79b1fd01936178e3120611d140e358a61`, and
+`50ebea2465e3a378f0f394bf7a24ef5a179b1f9ac883dbd51cedb0bc2b8cee3a`.
+Ordinary hosted Python tests skipped the four optional Arrow cases; the local
+installed-wheel run above supplies only the explicitly described macOS evidence.
+
+Two local `cargo test -p innovate-tabular --test scenario_exports` compile
+attempts were cancelled before any tests executed (exit 130), first to reuse the
+build profile and then after finding the already-completed exact-source CI
+receipt while local disk space was low. They are not passes. Their logs are
+retained locally. Only this lane's finished, disposable Cargo target was cleaned;
+the wheel, logs, environment and other writers' operations were preserved.
+
+## Provider publication preflight and remaining gates
+
+The current lock and the six provider manifests at Kairos revision `a1f62835`
+show that `kairo-ecs-abm` and `kairo-ecs-des` also depend on
+`kairo-ecs-state`, in addition to the five direct crates named in the older
+Innovate publishing plan. Read-only crates.io API lookups returned HTTP 404 for
+all six exact crate names on 16 November. This is a dated lookup, not proof of
+permanent absence or registry entitlement. A crates.io publication plan must
+account for the transitive state crate and reconcile the old provider baseline;
+source qualification, release authority, actual publication and consumer pin
+promotion remain separate. No provider files or pins were changed here.
+
+The dependency-free repository-policy and development migration checks passed;
+`check_migration.py --release` exited 1 with all 38 required obligations still
+unqualified. Maintained recurring optional-Arrow CI, broader provider and
+installed-platform acceptance, four historical manual scenario checks, hosted
+documentation, offline-security runner evidence, empirical and scientific
+qualification, and release acceptance remain open. No track or ledger status
+was advanced.
+
+## Scoped review and handoff
+
+The scenario boundary, producer-facing tests and executed artifact were
+reviewed against this packet's explicit outcome, order, nested-JSON, recovery
+and optional-interchange requirements. The existing tests cover both positive
+and negative outcomes and all four extra-dependent round trips. No new source
+defect was established in this bounded review; no source fix is claimed. The
+review does not cover the whole historical track or constitute scientific
+sign-off. Review caught and corrected two draft checksum transcription errors;
+the recorded artifact and log hashes were then compared with the retained files.
+The existing integration coordinator owns acceptance of this receipt, shared CI,
+the publishing-plan correction and any eventual archive decision.
