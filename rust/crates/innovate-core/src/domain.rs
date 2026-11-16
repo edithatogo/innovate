@@ -241,7 +241,8 @@ impl DomainObservationSeries {
 /// Evaluate cumulative Bass diffusion $F(t) = m \frac{1 - e^{-(p+q)t}}{1 + (q/p)e^{-(p+q)t}}$ (R01).
 ///
 /// # Errors
-/// Returns [`InnovationError`] if `t < 0`, `p <= 0`, `q < 0`, `m <= 0`, or any input is non-finite.
+/// Returns [`InnovationError`] if inputs are outside their domains or the
+/// calculation cannot be represented with the required floating-point precision.
 pub fn bass_cumulative(t: f64, p: f64, q: f64, m: f64) -> Result<f64, InnovationError> {
     if !t.is_finite() || t < 0.0 {
         return Err(InnovationError::new(
@@ -270,8 +271,30 @@ pub fn bass_cumulative(t: f64, p: f64, q: f64, m: f64) -> Result<f64, Innovation
     if t == 0.0 {
         return Ok(0.0);
     }
-    let rate = p + q;
-    let exp_term = (-rate * t).exp();
-    let value = m * (1.0 - exp_term) / (1.0 + (q / p) * exp_term);
+    // Scale each nonnegative rate before adding: p + q can overflow even when
+    // the rate-time product is finite. Subnormal products lack reliable
+    // precision and can hide a flow that a large market would make observable.
+    let rate_time = p * t + q * t;
+    if rate_time < f64::MIN_POSITIVE {
+        return Err(InnovationError::new(
+            "numerical_underflow",
+            "Bass rate-time product lacks normal floating-point precision",
+        ));
+    }
+    let ratio = q / p;
+    if !ratio.is_finite() {
+        return Err(InnovationError::new(
+            "non_finite_result",
+            "Bass coefficient ratio cannot be represented",
+        ));
+    }
+    let exp_term = (-rate_time).exp();
+    let value = m * (-(-rate_time).exp_m1()) / (1.0 + ratio * exp_term);
+    if !value.is_finite() {
+        return Err(InnovationError::new(
+            "non_finite_result",
+            "Bass cumulative adoption must be finite",
+        ));
+    }
     Ok(value.clamp(0.0, m))
 }
