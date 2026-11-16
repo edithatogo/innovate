@@ -74,3 +74,13 @@ bounded read-only tobac comparison passed again (80 rows, 2 cases, 5 boundaries,
 `f0321a50af35906b2b3292e01d0dfd98c288308b4421815e4d042d4342922a84`.
 The focused `innovate-tabular` cohort-interchange target also passed both tests.
 These remain local source checks, not hosted or installed-consumer evidence.
+
+A separate tobac-side test fixture is committed locally as
+`593b699b67fba074a7f80718dd38b0ee77e6a7c0` on
+`codex/tobac-semi-markov-parity`, in the standard Git worktree
+`/Users/doughnut/.codex/worktrees/tobac-semi-markov-cli/tobac`. It passed
+117 focused dynamic, fixture and workstream integration tests without skips.
+The checkout's native-lineage preflight failed because
+`TOBAC_LINEAGE_PYTHON` is missing, and its own Python did not match the
+accepted native-runner hash. This adds a durable synthetic test, not an installed
+production adapter or a native/scientific acceptance receipt.
