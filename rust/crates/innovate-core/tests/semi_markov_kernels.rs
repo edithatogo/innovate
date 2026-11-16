@@ -142,6 +142,103 @@ fn uniformization_preserves_zero_rates_and_rejects_invalid_inputs() {
 }
 
 #[test]
+fn uniformization_preserves_tiny_direct_transitions() {
+    // To this precision, 1 - exp(-h) is h, even when exp(-h) rounds to 1.
+    let p = CompetingRisksGenerator::new(vec![vec![0.0, 1e-20], vec![0.0, 0.0]])
+        .unwrap()
+        .uniformization_step(1.0)
+        .unwrap();
+    assert!((p[0][1] * 1e20 - 1.0).abs() < 1e-14, "{p:?}");
+}
+
+#[test]
+fn uniformization_preserves_tiny_two_step_paths() {
+    // For two equal sequential hazards h, P(0 -> 2) = h²/2 + O(h³).
+    let p = CompetingRisksGenerator::new(vec![
+        vec![0.0, 1e-20, 0.0],
+        vec![0.0, 0.0, 1e-20],
+        vec![0.0, 0.0, 0.0],
+    ])
+    .unwrap()
+    .uniformization_step(1.0)
+    .unwrap();
+    assert!((p[0][2] * 1e40 - 0.5).abs() < 1e-14, "{p:?}");
+}
+
+#[test]
+fn uniformization_preserves_tiny_three_step_paths() {
+    // A three-stage chain contributes h³/6 + O(h⁴) to the final state.
+    let p = CompetingRisksGenerator::new(vec![
+        vec![0.0, 1e-20, 0.0, 0.0],
+        vec![0.0, 0.0, 1e-20, 0.0],
+        vec![0.0, 0.0, 0.0, 1e-20],
+        vec![0.0, 0.0, 0.0, 0.0],
+    ])
+    .unwrap()
+    .uniformization_step(1.0)
+    .unwrap();
+    assert!((p[0][3] * 1e60 - 1.0 / 6.0).abs() < 1e-14, "{p:?}");
+}
+
+#[test]
+fn uniformization_retains_longer_path_past_tiny_shortcuts() {
+    // The two shortcuts are so small that the two-step contribution to 3
+    // underflows, while the three-step path 0 -> 2 -> 1 -> 3 is representable.
+    let p = CompetingRisksGenerator::new(vec![
+        vec![0.0, 1e-290, 1.0, 0.0],
+        vec![0.0, 0.0, 0.0, 1.0],
+        vec![0.0, 1.0, 0.0, 1e-290],
+        vec![0.0, 0.0, 0.0, 0.0],
+    ])
+    .unwrap()
+    .uniformization_step(1e-20)
+    .unwrap();
+    assert!((p[0][3] * 1e60 - 1.0 / 6.0).abs() < 1e-14, "{p:?}");
+}
+
+#[test]
+fn uniformization_keeps_representable_paths_beyond_the_old_term_cap() {
+    let states = 70;
+    let mut rates = vec![vec![0.0; states]; states];
+    for (i, row) in rates.iter_mut().enumerate().take(states - 1) {
+        row[i + 1] = 0.01;
+    }
+    let p = CompetingRisksGenerator::new(rates)
+        .unwrap()
+        .uniformization_step(1.0)
+        .unwrap();
+    // The first possible contribution is e^(-h) h^69 / 69!; later terms
+    // are below the existing absolute tail tolerance for this fixture.
+    let mut leading = (-0.01_f64).exp();
+    for k in 1..states {
+        leading *= 0.01 / k as f64;
+    }
+    assert!(leading.is_normal());
+    let ratio = p[0][states - 1] / leading;
+    assert!((1.0 - 1e-12..1.001).contains(&ratio), "{ratio}");
+}
+
+#[test]
+fn uniformization_rejects_unrepresentable_rate_ratios() {
+    // Scaling either ratio by the largest exit rate loses all or most of its
+    // precision, even though the slow transition over dt has O(1) probability.
+    for fast_hazard in [1e300, 1e20] {
+        let generator = CompetingRisksGenerator::new(vec![
+            vec![0.0, 1e-300, 0.0],
+            vec![0.0, 0.0, 0.0],
+            vec![0.0, fast_hazard, 0.0],
+        ])
+        .unwrap();
+        assert_eq!(
+            generator.uniformization_step(1e300).unwrap_err().code,
+            "numerical_underflow"
+        );
+        assert!(generator.uniformization_step(0.0).is_ok());
+        assert!(generator.uniformization_step(1e-300).is_ok());
+    }
+}
+
+#[test]
 fn tunnel_retains_small_positive_relapse_flows() {
     // For tiny h, 1 - exp(-h) differs from h by less than the stated tolerance.
     // A large cohort makes the expected positive flow observable independently.

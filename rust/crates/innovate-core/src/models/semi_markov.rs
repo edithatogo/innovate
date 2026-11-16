@@ -66,7 +66,8 @@ impl CompetingRisksGenerator {
     /// Semigroup composition is subject to rounding and Poisson-series truncation.
     ///
     /// # Errors
-    /// Returns [`InnovationError`] if `dt < 0`, `dt` is non-finite, or numerical
+    /// Returns [`InnovationError`] if `dt < 0`, `dt` is non-finite, a relevant
+    /// rate ratio cannot be represented at normal precision, or numerical
     /// normalization fails.
     pub fn uniformization_step(&self, dt: f64) -> Result<Vec<Vec<f64>>, InnovationError> {
         if !dt.is_finite() || dt < 0.0 {
@@ -98,7 +99,22 @@ impl CompetingRisksGenerator {
         let mut r_mat = vec![vec![0.0; s]; s];
         for i in 0..s {
             for j in 0..s {
-                r_mat[i][j] = identity[i][j] + self.q[i][j] / lambda;
+                let scaled = self.q[i][j] / lambda;
+                // An underflowed or subnormal rate ratio may be amplified by
+                // subsequent squaring into a material transition. Do not
+                // return a silently inaccurate matrix when its unscaled
+                // rate-time product is representable.
+                if i != j
+                    && self.q[i][j] > 0.0
+                    && scaled < f64::MIN_POSITIVE
+                    && self.q[i][j] * dt > 0.0
+                {
+                    return Err(InnovationError::new(
+                        "numerical_underflow",
+                        "uniformization rate ratio lacks normal floating-point precision",
+                    ));
+                }
+                r_mat[i][j] = identity[i][j] + scaled;
             }
         }
 
@@ -107,7 +123,9 @@ impl CompetingRisksGenerator {
         let mut pois_weight = (-alpha).exp();
         let mut total_weight = 0.0_f64;
 
-        let max_terms = ((alpha + 12.0 * alpha.sqrt() + 40.0).ceil() as usize).max(64);
+        let max_terms = ((alpha + 12.0 * alpha.sqrt() + 40.0).ceil() as usize)
+            .max(64)
+            .max(s);
         for k in 0..max_terms {
             for i in 0..s {
                 for j in 0..s {
@@ -115,10 +133,18 @@ impl CompetingRisksGenerator {
                 }
             }
             total_weight += pois_weight;
-            if 1.0 - total_weight < 1e-15 {
+            // Rounded total mass can already be one at k=0 for a very small
+            // alpha, although later terms contain representable rare paths.
+            // A simple path has at most s - 1 transitions; include those
+            // terms before applying the existing absolute tail tolerance,
+            // subject to floating-point underflow.
+            if k >= s - 1 && 1.0 - total_weight < 1e-15 {
                 break;
             }
             pois_weight *= alpha / ((k + 1) as f64);
+            if pois_weight == 0.0 {
+                break;
+            }
             r_pow = mat_mul(&r_pow, &r_mat);
         }
         normalize_rows(&mut p_mat)?;
