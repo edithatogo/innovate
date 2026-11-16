@@ -31,6 +31,13 @@
   discovered 164 cases; this lists tests and is not a browser execution. The
   initial unconfigured invocations lacked the local interpreter and generated
   manifest respectively; the qualified commands above supplied those inputs.
+- On 17 November at 09:35 AEST, GitHub CLI and Git HTTPS requests timed out
+  during TLS setup; the connected GitHub app could not reach its backend and
+  the internal browser did not initialize. No integrated-head push or hosted
+  check was performed. Re-read the remote PR and main heads before retrying.
+  The last observed Pages setting enables automatic deployment on main after
+  successful documentation checks; this candidate changes the published site,
+  and publication remains separate from scientific and source acceptance.
 
 ## Active successor after upstream archival
 
