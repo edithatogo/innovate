@@ -1,5 +1,21 @@
 # Implementation plan
 
+## PR #671 main-integration follow-up — 17 November 2026
+
+- Integration owner: chat `01a1e3e9-537d-72a0-acc9-56b9ba954680`, worktree
+  `/Users/doughnut/.codex/worktrees/innovate-pr656-main-preflight/innovate`,
+  branch `codex/innovate-pr671-integration-20261117`. The received PR head is
+  `070a04424dfb084758d1c0b201bf2980002ea81d`; the observed main base is
+  `cc2e4da4af9c848043b31f1191c9d96212048276`.
+- Scope: integrate that main commit, reconcile the overlapping browser contract,
+  contract tests and documentation browser specification, and record the actual
+  qualification here. Preserve the original-response checks, the learning
+  programme's retirement behavior and all earlier receipts. No native object or
+  authentication scope is assigned to this lane.
+- Next operation: merge main normally and qualify the resulting source. Release
+  readiness and the dedicated offline-security lane remain separate and
+  unqualified until their existing evidence requirements are met.
+
 ## Active successor after upstream archival
 
 The merged #656 moved the predecessor to `conductor/archive`. This track keeps
