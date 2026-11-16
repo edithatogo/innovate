@@ -1,0 +1,20 @@
+{
+  "observed_at_utc": "2026-11-16T12:26:46.748227+00:00",
+  "snapshot_revision": "57d2916586d107c8affe90355e453abe27f01c26",
+  "draft_head": "d36c33f6b4fb480828ddb9aae0121f3379667015",
+  "main_revision": "b29a1d27f54fdd08d77881ee999772fceab7c03a",
+  "matching_source_files": 13,
+  "changed_source_files": [
+    {
+      "path": "rust/crates/innovate-tabular/src/lib.rs",
+      "snapshot_sha256": "8ad9814f9aa80d7778b00f8c7eb57814b6e5c01935ea232c7334bb54950f59d9",
+      "main_sha256": "40625938163f5c9dc0be0d280ab49643d6fb6807372e3fc84bb94971a0c15117"
+    }
+  ],
+  "diff_summary": {
+    "added_lines": 36,
+    "deleted_lines": 0,
+    "all_added_lines_are_rust_doc_comments": true
+  },
+  "interpretation": "Main advanced after this draft; this evidence is for the old edition. A claim review and refreshed snapshot on the integrated source remain necessary."
+}
