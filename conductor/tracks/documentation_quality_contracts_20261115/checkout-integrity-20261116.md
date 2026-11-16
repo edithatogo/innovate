@@ -78,9 +78,17 @@ reported seven `generic-api-key` findings in
 printing candidate values, this lane verified that each flagged line is a
 `source_files` path-to-SHA-256 entry and that each recorded hash equals its
 corresponding Git blob at that exact commit. This supports a narrow false-positive
-assessment for those seven findings; it is not evidence that every other privacy
-or security check passed. The independently failed Privacy and Secrets job
-needs its own exact diagnosis. Scanner policy and evidence remain unchanged.
+assessment for those seven findings. The separate
+[Privacy and Secrets job](https://github.com/edithatogo/innovate/actions/runs/43855078751/job/133257154345)
+also reports exactly those seven `generic-api-key` findings at the same file and
+line numbers. Neither result establishes that other privacy or security checks
+passed. Scanner policy and evidence remain unchanged.
+
+The native-matrix failure propagates to the lint and unit-test aggregate
+jobs; those aggregate failures do not independently identify a lint defect. The
+[release-readiness job](https://github.com/edithatogo/innovate/actions/runs/43855078877/job/133257154660)
+separately reports that scientific migration and acceptance remain incomplete.
+The offline-security job remains queued. None is treated as passing here.
 
 Separately, [PR #668's documentation build](https://github.com/edithatogo/innovate/actions/runs/43859150474/job/133271089818)
 passed its 142/142 browser cases and its native examples job on that PR's
