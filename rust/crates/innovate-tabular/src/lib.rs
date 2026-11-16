@@ -954,6 +954,12 @@ pub fn decode_joint_draws(bytes: &[u8]) -> PolarsResult<JointDrawBundle> {
 
     let mut rows = Vec::with_capacity(n);
     for i in 0..n {
+        if versions.get(i) != Some(schema_version.as_str()) {
+            polars_bail!(SchemaMismatch: "joint-draw IPC requires identical non-null schema_version on every row");
+        }
+        if dependencies.get(i) != Some(dependence.as_str()) {
+            polars_bail!(SchemaMismatch: "joint-draw IPC requires identical non-null dependence on every row");
+        }
         rows.push(JointDrawRow {
             draw_id: draw_ids
                 .get(i)
