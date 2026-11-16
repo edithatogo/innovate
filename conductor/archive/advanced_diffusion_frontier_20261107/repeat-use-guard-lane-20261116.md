@@ -38,3 +38,28 @@
   non-medical steady-state and zero-transaction fixture is not full A05
   scientific acceptance. Provider, installed-consumer, hosted CI and release
   gates remain separate.
+
+## Terminal handoff for the Frontier correction lane
+
+- Source commits are `621613d8e7189d26b528c0c7a4e04656dde3ae02` (demand)
+  and `f0209a6c` (repeat use). The first slice's detailed evidence is in
+  [demand-guard-lane-20261116.md](demand-guard-lane-20261116.md).
+- At source HEAD `f0209a6c`, the combined command `cargo test --locked -p
+  innovate-core --test competition_conservation --test repeat_use_balance
+  --test public_contract_edges -j 2` passed all 15 tests with none ignored or
+  filtered. The full log is
+  `/Volumes/PortableSSD/innovate-kairos-provenance.oIt1cV/frontier-final-tests.log`.
+  Rustfmt, repository policy, Conductor link hygiene and `git diff --check`
+  also passed at that source HEAD. These are local checks, not hosted CI or
+  full scientific qualification.
+- Frontier A07/A08 and G01-G04 and ecosystem E02/E04 remain incomplete.
+  Paignia PR #27 was open with checks queued at
+  `6f27257400fb25f44603883615f30447fbc5d4e4`; Voiage PR #1340 was open at
+  `a9869ced3e676178daafa8815ccf80e3e6d50b28` with checks still pending. Their
+  owners retain those changes and any shared pin or lock promotion.
+- The integrator's next operation is an exact-range read-only integration
+  preflight, including PR #671's same-file edits, followed by semantic
+  reconciliation of its active-stock documentation and the focused tests on
+  the integrated source. The existing games lock mismatch, provider-version
+  identity finding and pending external acceptance remain open. No track
+  completion or release is claimed by this handoff.
