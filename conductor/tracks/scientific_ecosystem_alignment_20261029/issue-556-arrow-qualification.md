@@ -309,3 +309,21 @@ provider revision. The provider integrator retains those source paths, release
 and publication gates. The six unmodified local archives and the synthetic
 probe are retained under `.alignment-output/`; only this lane's disposable
 provider build target was cleaned after the archives were copied.
+
+## Source movement and review disposition
+
+At 20:45 AEST on 16 November, Innovate `main` was observed at
+`18c467e18b71d972060365c68865aa405a69949c`. A read-only GitHub comparison from
+`69b67481` to that revision reported one added commit and one changed file:
+`.github/workflows/renovate-config.yml`. The wheel, lockfiles, scenario tests
+and provider evidence above remain tied to `69b67481`; the observed difference
+does not change those tested runtime inputs. Because the release source digest
+also includes workflows, this is not an exact-head release receipt or a claim
+that the newer revision's checks passed. Recheck the comparison at integration.
+
+The bounded implementation review is **partial** at track level: the scenario
+and provider-package evidence above is source- and artifact-specific, while the
+full track's 38 scientific obligations and other named gates remain open. The
+provider archive license omission is an actionable handoff, and the synthetic
+probe is not an integrated fix. No archive, release, publication, external
+registration or scientific acceptance is supported by this receipt.
