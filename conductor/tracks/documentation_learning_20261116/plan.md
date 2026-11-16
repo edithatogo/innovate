@@ -25,6 +25,12 @@
   `scripts/check_migration.py --release` continued to fail for the 38 recorded
   scientific obligations. Hosted checks and browser execution on the integrated
   head remain required.
+- With `INNOVATE_DOCS_PYTHON` set to that interpreter, `pnpm test` passed all
+  55 tests, `pnpm build` generated 211 pages with valid internal links, and
+  `pnpm check` reported zero errors, warnings or hints. `pnpm test:browser:list`
+  discovered 164 cases; this lists tests and is not a browser execution. The
+  initial unconfigured invocations lacked the local interpreter and generated
+  manifest respectively; the qualified commands above supplied those inputs.
 
 ## Active successor after upstream archival
 
