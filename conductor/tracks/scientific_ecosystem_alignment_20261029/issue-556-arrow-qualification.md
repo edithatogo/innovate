@@ -327,3 +327,27 @@ full track's 38 scientific obligations and other named gates remain open. The
 provider archive license omission is an actionable handoff, and the synthetic
 probe is not an integrated fix. No archive, release, publication, external
 registration or scientific acceptance is supported by this receipt.
+
+## Expanded installed-consumer and coverage review
+
+Using the same identified wheel, selected environment and outside-checkout
+copy, `python -I -m pytest -c /dev/null --rootdir TEMP
+ tests/native/test_python_consumer.py -q -ra` completed with **135 passed and
+one skipped**. The live OECD endpoint test was skipped because its explicit
+capability switch was unset; it is not a pass. The log SHA-256 is
+`d2f093a966af7667e13976863f251af50268db79f34b751626973f08818651b9`.
+All 28 copied fixture files matched the checkout; the local identity manifest
+SHA-256 is `f481ce8ec2c26c8b432c78483974842aa5d9f35d25a278f215740bb96c648e8c`.
+This expands the selected consumer run above; it is not a clean minimal install,
+other-platform proof or empirical validation.
+
+The exact-source hosted [coverage run 43844964696](https://github.com/edithatogo/innovate/actions/runs/43844964696)
+passed its configured aggregate 80% Rust line floor. Its actual LLVM report
+measured **87.89%** total line coverage, **30.46%** for
+`innovate-ffi/src/lib.rs` and **72.81%** for `innovate-tabular/src/lib.rs`;
+branch coverage was not measured in that report. These module-wide measurements
+are not a new-code coverage calculation, and a green aggregate floor does not
+establish the separate critical-module, branch, mutation or release thresholds.
+The existing native/quality owner must assess and close those gaps on the
+candidate being promoted; this receipt does not modify shared CI or tests owned
+by the concurrent frontier work.
