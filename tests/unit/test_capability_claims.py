@@ -4,6 +4,7 @@ import copy
 import importlib.util
 import json
 import pathlib
+import subprocess
 
 import pytest
 
@@ -101,9 +102,18 @@ def test_stale_or_unverified_checkout_revision_is_rejected(invented_claim, tmp_p
     assert any("revision" in error for error in errors)
 
 
-def test_historical_source_commit_can_be_named_without_claiming_qualification():
-    data = json.loads((ROOT / "conductor/capabilities.json").read_text())
-    errors = claims.validate_capabilities(data, expected_revision=data["revision"], root=ROOT)
+def test_historical_source_commit_can_be_named_without_claiming_qualification(invented_claim, tmp_path):
+    def git(*args):
+        return subprocess.run(["git", "-C", str(tmp_path), *args], check=True, capture_output=True, text=True).stdout
+
+    git("init", "-q")
+    author = ("-c", "user.name=Test", "-c", "user.email=test@example.invalid")
+    git(*author, "commit", "--allow-empty", "-qm", "source")
+    historical_revision = git("rev-parse", "HEAD").strip()
+    git(*author, "commit", "--allow-empty", "-qm", "later")
+    (tmp_path / "receipt.json").write_text("{}")
+    invented_claim["revision"] = historical_revision
+    errors = claims.validate_capabilities(invented_claim, expected_revision=historical_revision, root=tmp_path)
     assert not any("revision" in error for error in errors)
     assert any("source-bound" in error for error in errors)
 
