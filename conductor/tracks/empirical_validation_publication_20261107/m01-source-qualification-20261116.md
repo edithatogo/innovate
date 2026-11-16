@@ -3,8 +3,8 @@
 - Owner: Codex chat `01a1e3d8-fb04-7010-a038-2a5478662a5d`.
 - Worktree: `/Users/doughnut/.codex/worktrees/innovate-empirical-m01/innovate`.
 - Branch: `codex/innovate-empirical-m01`; base: `18c467e18b71d972060365c68865aa405a69949c`.
-- Scope: M01 only. Allowed files: this lane handoff, `validation/data/pbs-sources.json`, `scripts/validate_pbs_source_manifest.py`, `tests/validation/test_pbs_manifest.py`, and one unchanged upstream metadata receipt fixture under `tests/validation/fixtures/`.
-- Native object scope: none. Source-owner material is read-only. No acquisition, publication or messaging is authorised by this lane.
+- Scope: M01 and a bounded later-packet preflight. Allowed files: this lane handoff, `validation/data/pbs-sources.json`, `scripts/validate_pbs_source_manifest.py`, `tests/validation/test_pbs_manifest.py`, and one unchanged upstream metadata receipt fixture under `tests/validation/fixtures/`.
+- Native object scope: none. Source-owner material is read-only. No full-object acquisition, publication or messaging is authorised by this lane.
 - Shared track plans, manifests, locks and promotion remain with their existing integrator. Next operation: hand over this reviewed packet for shared CI selection and integration.
 
 An initial read-only metadata exploration accidentally used the shell's Python 3.11.6 rather than the required repo-local interpreter. It wrote nothing in either repository; its relevant results will be independently rechecked using this lane's verified Python 3.15.2 interpreter before use.
@@ -102,9 +102,9 @@ The same chat and worktree are performing a bounded, read-only follow-up for
 the requested later empirical packets. The only tracked file in this follow-up
 is this existing lane receipt; downloaded public explanatory documents are
 kept under the worktree-local ignored environment for hash verification.
-The source-owner repository and hosted dataset remain read-only. The next
-operation is to bind observed CSV headers and current publisher documentation
-to their exact sources, without claiming M02 or modelling readiness.
+The source-owner repository and hosted dataset remain read-only. This
+follow-up binds observed CSV headers and current publisher documentation to
+their exact sources, without claiming M02 or modelling readiness.
 
 ### Observed headers and source context
 
@@ -185,6 +185,18 @@ scope, not real release evidence: hashes and a self-declared ledger alone do
 not establish the taskbook's scientific and exact-artifact acceptance. The
 source-bound Q04 receipt contract and Q02/Q03 gates remain open; no schema,
 release decision or shared workflow was changed here.
+
+At the later hosted readback, [CI run 43896559807](https://github.com/edithatogo/innovate/actions/runs/43896559807)
+had completed successfully on main `cc2e4da4`: its native Python and Julia/R
+jobs reported success on Linux, macOS and Windows, as did package and lint.
+The branch-protection context retains a historical `3.15.1` name; the native
+job explicitly selects and checks Python 3.15.2. This is a main-source CI
+receipt, not evidence for the unmerged M01, Q04 or R04 candidate commits or
+their full installed release matrices. The exact-main [release-readiness run
+43883430394](https://github.com/edithatogo/innovate/actions/runs/43883430394)
+failed at `check_migration.py --release` with the 38 outstanding obligations;
+its release-lane job was skipped. Neither the green CI run nor the skipped job
+establishes release acceptance.
 
 ## Review of merged empirical-track status
 
