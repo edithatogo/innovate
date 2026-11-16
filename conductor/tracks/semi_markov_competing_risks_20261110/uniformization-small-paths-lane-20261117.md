@@ -84,3 +84,9 @@ The checkout's native-lineage preflight failed because
 `TOBAC_LINEAGE_PYTHON` is missing, and its own Python did not match the
 accepted native-runner hash. This adds a durable synthetic test, not an installed
 production adapter or a native/scientific acceptance receipt.
+
+At the final local handoff, observed Innovate main had advanced to
+`cc2e4da4af9c848043b31f1191c9d96212048276`; the packet base is its ancestor
+and a path-limited diff showed no main-side changes to this track's Rust source,
+tests, example or handoff directory. This is not a merge or hosted check; rerun
+preflight against the current main and PR #671 at the integration decision.
