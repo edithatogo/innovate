@@ -239,3 +239,29 @@ to qualify the repaired PR.
   Git tree as `ca9739d5`; the unpushed packet was rebased onto that commit as a
   follow-up to main. Historical PR checks remain historical, and final-head
   hosted documentation and coverage evidence is still required.
+
+## PR 668 integration — 16 November 2026
+
+- Integration owner: chat `01a1e3e9-537d-72a0-acc9-56b9ba954680`, source
+  worktree `/Users/doughnut/.codex/worktrees/innovate-pr656-doc-coverage/innovate`,
+  branch `codex/pr668-main-integration`; read-only target worktree
+  `/Users/doughnut/.codex/worktrees/innovate-pr656-main-preflight/innovate`.
+  Scope is the existing PR #668 packet, the normal merge of main and this plan
+  entry. No tenant object or authentication mutation belongs to this lane.
+- At PR head `a95c6d1edb7a8431a87d795ed98c766c4e39145d`, the hosted
+  [documentation](https://github.com/edithatogo/innovate/actions/runs/43859150474),
+  [coverage](https://github.com/edithatogo/innovate/actions/runs/43859150579)
+  and [platform CI](https://github.com/edithatogo/innovate/actions/runs/43859150348)
+  workflows passed. Codecov's follow-up patch check passed with a
+  `coverage not affected` decision. A line-mapped comparison of the hosted
+  Rust report against #656's original changed lines measured 1,901/2,047
+  (92.87%); this does not revise #656's historical provider status.
+- Preflight compared PR head `a95c6d1e` with main
+  `5b4151c0fb1da6b18035ffe4f0b8c3a4c959805e`: both worktrees were clean, with
+  no dirty overlaps, staged deletions or missing target files. Main was merged
+  normally as `aaf6dcbb98c6cbe9b3aeb2e8c729db207d097d7c`; the only incoming
+  path was `.github/workflows/renovate-config.yml` from #666.
+- Next operation: publish the fast-forward update and rerun exact-head required
+  checks and preflight. Scientific readiness remains an independent failing
+  release check and offline security remains unqualified while its dedicated
+  runner is unavailable; neither workflow or threshold is changed here.
