@@ -25,7 +25,8 @@ pub struct PreferenceParameters {
 /// Outside option utility is normalized to $0$.
 ///
 /// # Errors
-/// Returns [`InnovationError`] on empty/mismatched choice sets or non-finite inputs.
+/// Returns [`InnovationError`] on empty/mismatched choice sets, non-finite inputs,
+/// or a non-finite computed utility.
 pub fn choice_shares(
     choices: &ChoiceSet,
     params: &PreferenceParameters,
@@ -48,6 +49,12 @@ pub fn choice_shares(
         .zip(&choices.price)
         .map(|(&q, &p)| params.alpha_quality * q + params.beta_price * p)
         .collect();
+    if utilities.iter().any(|utility| !utility.is_finite()) {
+        return Err(InnovationError::new(
+            "non_finite_utility",
+            "linear utility must be finite",
+        ));
+    }
     let max_u = utilities.iter().copied().fold(0.0_f64, f64::max);
     let mut exps: Vec<f64> = utilities.iter().map(|&u| (u - max_u).exp()).collect();
     let outside = (-max_u).exp();
