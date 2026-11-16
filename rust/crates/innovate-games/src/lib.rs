@@ -1,7 +1,8 @@
 //! Static strategic innovation game adapter backed by `paignia-core` and `paignia-solve`.
 //!
-//! This crate intentionally has no dependency on `innovate-kairos` or any
-//! Kairos simulation runtime (`G02` / `A08` static adapter).
+//! This crate does not directly depend on `innovate-kairos`. Its current
+//! `innovate-core` dependency nevertheless includes non-optional Kairos crates,
+//! so a Kairos-free static dependency closure is not yet established.
 
 use std::collections::BTreeMap;
 use std::fmt;
@@ -15,6 +16,8 @@ use paignia_solve::{
 };
 
 pub const PROVIDER_NAME: &str = "paignia-solve";
+/// Currently the adapter package version, not a verified Paignia version.
+/// It must not be used as provider-version provenance until corrected.
 pub const PROVIDER_VERSION: &str = env!("CARGO_PKG_VERSION");
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
@@ -181,12 +184,10 @@ pub fn build_duopoly_pricing_game(
                 price: vec![offer_a.price, offer_b.price],
             };
             let shares = choice_shares(&choices, &spec.preferences)?;
-            let profit_a =
-                spec.market_size * shares[0] * (offer_a.price - offer_a.unit_cost)
-                    - offer_a.fixed_cost;
-            let profit_b =
-                spec.market_size * shares[1] * (offer_b.price - offer_b.unit_cost)
-                    - offer_b.fixed_cost;
+            let profit_a = spec.market_size * shares[0] * (offer_a.price - offer_a.unit_cost)
+                - offer_a.fixed_cost;
+            let profit_b = spec.market_size * shares[1] * (offer_b.price - offer_b.unit_cost)
+                - offer_b.fixed_cost;
 
             let mut profile = StrategyProfile::new();
             profile.insert(firm_a.clone(), ActionId(offer_a.action.clone()));
