@@ -33,6 +33,20 @@ on the converted CSV before the change and passed after it. A fresh hosted
 Windows run on the integrated exact head is still required, including the
 separate catalogue failure.
 
+The catalogue failure has a distinct, reproducible mechanism. At this exact
+head, `scripts/generate_learning_catalogue.py` writes its rendered JSON with
+`Path.write_text` using default text newline handling, then `check=True`
+compares the resulting bytes with UTF-8 encoded LF text. A repo-local Python
+3.15.2 probe simulated the Windows write with `newline="\r\n"`: it produced
+100 CRLF sequences and the immediately following check returned false. Writing
+the same rendered UTF-8 bytes directly made the check return true. This probe
+used the existing synthetic catalogue fixture and did not run on Windows.
+The source owner can preserve the exact-byte contract by replacing the writer's
+`output.write_text(rendered, encoding="utf-8")` with
+`output.write_bytes(rendered.encode("utf-8"))`, then adding a Windows-newline
+regression and running the existing catalogue suite and hosted Windows job.
+That source file remains with PR #659's active owner; it is not changed here.
+
 ## Browser and security evidence from the existing run
 
 The corrected-head [documentation run](https://github.com/edithatogo/innovate/actions/runs/43855078677)
