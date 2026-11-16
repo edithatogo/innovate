@@ -265,3 +265,33 @@ to qualify the repaired PR.
   checks and preflight. Scientific readiness remains an independent failing
   release check and offline security remains unqualified while its dedicated
   runner is unavailable; neither workflow or threshold is changed here.
+- The proposed push did not occur: main advanced, and another client rebased
+  PR #668 to `bd32e2cf843e79fd57cfb96301761b78a339bed1` on main
+  `45e33cd6344e49351ce116c816b4d0a7edeebbc7`. The repair patch ID was
+  unchanged (`01dc216265e3ef6e984e214b949ec968718f40da`). A fresh read-only
+  `integration-preflight/preflight.mjs` comparison of those two commits found
+  clean worktrees, no dirty overlap, no staged deletions and no missing target
+  files. This supersedes the preceding planned push operation.
+- Another client merged PR #668 as
+  `b29a1d27f54fdd08d77881ee999772fceab7c03a`; its tree matches the tested PR
+  head. Hosted [CI](https://github.com/edithatogo/innovate/actions/runs/43863337905),
+  [coverage](https://github.com/edithatogo/innovate/actions/runs/43863337873),
+  and [Security and Quality](https://github.com/edithatogo/innovate/actions/runs/43863338212)
+  passed. The Codecov patch check reported coverage not affected. Rustdoc and
+  native documentation examples passed in the documentation workflow.
+- The required CodeQL aggregate was neutral at merge because its Rust comparison
+  was unavailable. Both [language jobs](https://github.com/edithatogo/innovate/actions/runs/43863382488)
+  subsequently completed successfully, but the aggregate remained neutral;
+  the Rust job reported 129 files extracted without errors and two with errors.
+  Do not treat that aggregate as a passing comparison.
+- The [PR documentation build](https://github.com/edithatogo/innovate/actions/runs/43863337931)
+  failed two browser cases (140/142 passed); one observed an empty captured
+  response for a successful home-page prefetch, the other an aborted script
+  request. The [main run](https://github.com/edithatogo/innovate/actions/runs/43864696778)
+  failed one browser case (141/142 passed) on an aborted script request and
+  skipped deployment. The browser test files are also owned by draft PR #659;
+  no test or artifact-identity check was changed in this lane.
+- Scientific release readiness still fails on incomplete migration and acceptance;
+  offline security remains queued on its dedicated runner. Neither is waived.
+  This integration note remains local on `codex/pr668-main-integration`; the
+  merged PR description contains the corresponding hosted-run evidence.
