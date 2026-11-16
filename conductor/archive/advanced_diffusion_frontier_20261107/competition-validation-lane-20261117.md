@@ -71,3 +71,21 @@ five non-optional `kairo-ecs-*` crates despite the adapter's no-Kairos claim.
 These are source/manifest findings, not an installed-consumer or graph test.
 The provider's held public result contract and the active dependency owner
 retain their paths; this packet does not rewrite either interface or their locks.
+
+At the 17 November readback, Paignia PR #26 remained draft and `DIRTY` at
+`8658888ba711dd50aa741d294594a08918f08f93`, despite passing its listed stable,
+MSRV and privacy checks. Innovate PR #674 remained draft at
+`25f6a76db7ca6274ff191a1a1a08d13c847aa771`; its listed readiness and
+privacy-and-secrets checks failed and offline-security checks were pending.
+The existing owners retain these PRs; no gate or source was changed here.
+
+Strict Clippy review identified the existing range-index loop; it was changed to
+an enumerated mutable iterator without changing pre-entry or rate semantics.
+On explicitly pinned Rust/Cargo 1.99.1, the competition-validation,
+competition-conservation and public-contract targets then passed 12 tests with
+none skipped. The updated source SHA-256 is
+`103b58c3026a1f66ab678059bfb38967d2c03c2fff91ad84602d600c2d305e20`;
+the test source is unchanged. The focused log is
+`frontier-competition-review-199.log` in the provenance directory. The
+separate Bass handoff records the remaining strict-Clippy warnings and the
+56-test pinned run.

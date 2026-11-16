@@ -81,9 +81,8 @@ pub fn competing_rates(
     if remaining == 0.0 {
         return Ok(MarketRates { rates });
     }
-    for i in 0..k {
+    for (i, rate_out) in rates.iter_mut().enumerate() {
         if t < params.entry_times[i] {
-            rates[i] = 0.0;
             continue;
         }
         let own_share = state.adoption[i] / params.market_capacity;
@@ -106,7 +105,7 @@ pub fn competing_rates(
                 "competition adoption rate must be finite",
             ));
         }
-        rates[i] = rate;
+        *rate_out = rate;
     }
     Ok(MarketRates { rates })
 }
