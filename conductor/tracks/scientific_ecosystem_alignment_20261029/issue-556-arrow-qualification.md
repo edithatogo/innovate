@@ -244,3 +244,68 @@ sign-off. Review caught and corrected two draft checksum transcription errors;
 the recorded artifact and log hashes were then compared with the retained files.
 The existing integration coordinator owns acceptance of this receipt, shared CI,
 the publishing-plan correction and any eventual archive decision.
+
+## Kairos source-package preflight — 16 November 2026
+
+The provider checkout was clean at
+`a1f6283575ad26918230adc122a99b5c08fc4da3` before and after this read-only
+source inspection. Its Cargo.lock SHA-256 was
+`6f0517d02ffb3555b410ff2ae97892b8c639341785c65b5ae3864dbb6374bde7`.
+Artifacts and temporary registry data were directed to this Innovate lane's
+own `.alignment-output/kairos-target`, not the provider checkout.
+
+With Cargo/rustc 1.99.1, `CARGO_BUILD_JOBS=1 CARGO_INCREMENTAL=0
+CARGO_PROFILE_DEV_DEBUG=0`, `cargo package --locked --offline` selected all six
+packages together: `kairo-ecs-types`, `kairo-ecs-rng`, `kairo-ecs-core`,
+`kairo-ecs-state`, `kairo-ecs-abm` and `kairo-ecs-des`. All six archives were
+created and verified by Cargo, exit **0**, using Cargo's temporary local
+registry for the unpublished inter-crate dependencies. The log SHA-256 is
+`514b3d5f169b40659ea950c432d696e1293bbf7fdb9532ba65193f59efcfedc2`.
+This corrects any implication that the six cannot be prepared together locally:
+it does not establish public registry availability, publication authority or an
+accepted installed Innovate consumer at published versions.
+
+Packaging `kairo-ecs-core` individually failed with exit **101** both offline
+and after an explicit online index refresh: its `kairo-ecs-types` dependency
+was not found. The offline attempt alone would not establish registry absence;
+the online result and the six dated HTTP 404 observations above are separate
+read-only evidence. No registry write or retry of a mutation occurred.
+
+| Verified local archive | SHA-256 |
+| --- | --- |
+| `kairo-ecs-types-0.0.0.crate` | `4cf6fdaa5bec97d8573e053305924e93d3703226cd921a274f8ad30b58f25aa8` |
+| `kairo-ecs-rng-0.0.0.crate` | `5ef65683160cf811e3bf3118fc987bb30f1ac02d9e568184a98936a2185c685a` |
+| `kairo-ecs-core-0.0.0.crate` | `8993112372d72303541005450b21e2efc4d6483459a5496e03709c700bbaa7c6` |
+| `kairo-ecs-state-0.0.0.crate` | `8f32854e355fa13f32b84ca72a997fe07f8c908a2326b38668d8d5c1315d0798` |
+| `kairo-ecs-abm-0.1.0.crate` | `71a63ad3f1a1d4724051a4b8b49b0cb5ddc9632c9676a9cb85c1a29a7543da6d` |
+| `kairo-ecs-des-0.1.0.crate` | `516c9384537093f0a1d19d63d4ddd55a2f1da2986ec30015933f97af0c879873` |
+
+Archive inspection found that each normalized manifest declares
+`Apache-2.0 OR MIT`, but none of the six archives contains license text. The
+inspection manifest SHA-256 is
+`54977867a266d7150c71523cbc42718db5467c89dd30ac8a5cc27c9d153cf5f0`.
+This is a source-distribution licensing gap against the user's project policy;
+it is not a claim that crates.io rejected those archives.
+
+A separate synthetic probe unpacked the types archive, added exact copies of
+the existing provider `LICENSE-APACHE` and `LICENSE-MIT` files, and repackaged
+and verified it offline. The resulting archive SHA-256 is
+`c68aca229fc200ed91011d2ba316dbf3265dd721fc29f4f7d4904dcef470cd4c`;
+the two packaged license texts matched the provider source hashes
+`2191d05c6ee7c145480916b745bd020484adb61653be943c43cff10bc22927a1` and
+`508a77d2e7b51d98adeed32648ad124b7b30241a8e70b2e72c99f92d8e5874d1`.
+This probe is not a change to the provider, proof for the other five crates, or
+a licensing decision. Its first attempt failed because it was nested inside the
+Innovate workspace; the second failed because an extracted `Cargo.toml.orig`
+is reserved by Cargo. Moving the probe outside the workspace and retaining that
+reserved file outside the probe package produced the successful third result.
+All three logs are retained locally; failed attempts are not counted as passes.
+
+A concrete provider-owner follow-up is to reconcile the declared terms and
+provenance, include the appropriate complete license/notice texts in each of
+the six source packages without removing inherited notices, and repeat archive
+inspection and verified multi-package construction on the resulting exact
+provider revision. The provider integrator retains those source paths, release
+and publication gates. The six unmodified local archives and the synthetic
+probe are retained under `.alignment-output/`; only this lane's disposable
+provider build target was cleaned after the archives were copied.
