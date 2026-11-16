@@ -15,6 +15,16 @@
 - Next operation: merge main normally and qualify the resulting source. Release
   readiness and the dedicated offline-security lane remain separate and
   unqualified until their existing evidence requirements are met.
+- The three conflict resolutions retain the PR's qualified browser files:
+  the original-response capture and its negative cases are also present on main,
+  while retired-route notices and their tests replace the removed version
+  selector. The upstream historical-analysis contexts are retained unchanged.
+- `node --test scripts/browser-contract.test.mjs
+  scripts/original-response-capture.test.mjs` passed 48 tests with no skips.
+  Repo-local Python 3.15.2 ran `scripts/check_repository_policy.py` successfully;
+  `scripts/check_migration.py --release` continued to fail for the 38 recorded
+  scientific obligations. Hosted checks and browser execution on the integrated
+  head remain required.
 
 ## Active successor after upstream archival
 
