@@ -195,7 +195,8 @@ class RustWorkspaceScopeTests(unittest.TestCase):
 
     def setUp(self):
         self.source = load_checker("check_api_documentation")
-        self.contract = self.source.default_contract()
+        self.repository_contract = self.source.default_contract()
+        self.contract = copy.deepcopy(self.repository_contract)
         self.temporary = tempfile.TemporaryDirectory()
         self.addCleanup(self.temporary.cleanup)
         self.root = Path(self.temporary.name)
@@ -206,11 +207,23 @@ class RustWorkspaceScopeTests(unittest.TestCase):
             "rust/crates/innovate-python",
             "rust/crates/innovate-tabular",
         ]
-        self.excluded = ["rust/crates/innovate-games"]
-        for directory in self.members + self.excluded:
+        # Use a small independent fixture rather than mirroring the repository's
+        # changing vendor inventory. The vendor directory and package names
+        # intentionally differ, as they do for versioned vendored crates.
+        excluded = {
+            "innovate-games": "rust/crates/innovate-games/Cargo.toml",
+            "vendor-example": "rust/vendor/vendor-example-1.0.0/Cargo.toml",
+        }
+        self.contract["rust"]["excluded_crates"] = excluded
+        self.excluded = [Path(path).parent.as_posix() for path in excluded.values()]
+        for directory in self.members:
             path = self.root / directory / "Cargo.toml"
             path.parent.mkdir(parents=True)
             path.write_text(f'[package]\nname = "{Path(directory).name}"\nversion = "0.1.0"\n', encoding="utf-8")
+        for name, manifest in excluded.items():
+            path = self.root / manifest
+            path.parent.mkdir(parents=True)
+            path.write_text(f'[package]\nname = "{name}"\nversion = "0.1.0"\n', encoding="utf-8")
         self.write_workspace()
         package = self.root / "bindings/python/innovate/__init__.py"
         package.parent.mkdir(parents=True)
@@ -224,19 +237,30 @@ class RustWorkspaceScopeTests(unittest.TestCase):
         )
 
     def test_actual_workspace_and_fixture_membership_remain_unexecuted(self):
-        for root in (ROOT, self.root):
+        for root, contract in ((ROOT, self.repository_contract), (self.root, self.contract)):
             with self.subTest(root=root):
-                report = self.source.audit(root, self.contract)
+                report = self.source.audit(root, contract)
                 scope = report["rust_workspace_scope"]
                 self.assertEqual(scope["status"], "source_membership_matches")
                 self.assertEqual(len(scope["workspace_crates"]), 5)
                 self.assertIn("innovate-kairos", scope["workspace_crates"])
                 self.assertNotIn("innovate-games", scope["workspace_crates"])
-                self.assertEqual(scope["excluded_crates"], {"innovate-games": "rust/crates/innovate-games/Cargo.toml"})
+                self.assertEqual(scope["excluded_crates"], contract["rust"]["excluded_crates"])
+                self.assertEqual(scope["excluded_crates"]["innovate-games"], "rust/crates/innovate-games/Cargo.toml")
                 self.assertEqual(scope["excluded_crates_qualification"], "not_qualified_by_workspace_commands")
                 self.assertEqual(scope["compiler_and_doctests"], "not_executed")
                 self.assertEqual(report["rust_status"], "not_executed")
                 self.assertFalse(report["complete"])
+
+    def test_vendor_exclusion_drift_fails_in_either_direction(self):
+        changed = copy.deepcopy(self.contract)
+        del changed["rust"]["excluded_crates"]["vendor-example"]
+        with self.assertRaisesRegex(ValueError, "excluded_crates differ"):
+            self.source.audit(self.root, changed)
+        self.excluded.remove("rust/vendor/vendor-example-1.0.0")
+        self.write_workspace()
+        with self.assertRaisesRegex(ValueError, "excluded_crates differ"):
+            self.source.audit(self.root, self.contract)
 
     def test_stale_four_crate_contract_or_phantom_member_fails(self):
         for names in (

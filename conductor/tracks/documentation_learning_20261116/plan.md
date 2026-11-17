@@ -1,5 +1,35 @@
 # Implementation plan
 
+## PR #671 CI repair — 17 November 2026
+
+- Owner: chat `01a1e448-3a28-7653-a681-cd3fdb41f498` in the managed worktree
+  `/Users/doughnut/.codex/worktrees/innovate-pr671-ci-repair/innovate`.
+  Base: PR #671 head `f34625288a5ed2ca786b1531f4ef82f97da08715`.
+- Allowed source: `tests/native/test_documentation_conventions.py`, the scoped
+  review record `docs/contracts/scientific-pedagogical-review.json`, any needed
+  reviewed documentation correction, and this plan. Native scope: none.
+  Next: repair and test workspace fixture scope, then independently compare the
+  four changed review inputs to their source claims before updating fingerprints.
+- Shared manifest, dependency, workflow, promotion and publication ownership
+  remains with the existing coordinator. Preserve earlier qualification receipts.
+- Reproduced the two workspace-scope failures and four stale reviewed inputs at
+  `f3462528`. Repaired the synthetic fixture with a standalone and a versioned
+  vendor package; both missing-policy and missing-workspace exclusions fail.
+  Compared each changed input with its previously fingerprinted bytes and recorded
+  the limited source-to-claim follow-up in the review contract. No native or
+  scientific acceptance is inferred from that follow-up.
+- On this worktree's verified CPython 3.15.2, `python -m pytest
+  tests/native/test_documentation_conventions.py` passed 15 tests and 15
+  subtests; all nine documentation-contract unittest suites passed 249 tests;
+  `scripts/check_scientific_review_contract.py` passed for all 66 declared
+  sources; strict API and polyglot structural checks passed within their stated
+  non-execution limits. Ruff check and format check passed for the changed test;
+  `scripts/check_repository_policy.py` and `git diff --check` passed.
+- PR #671 auto-merge was disabled after live branch protection showed RustSec and
+  release readiness are not required contexts. The current RustSec failure, 38
+  release obligations and unqualified queued offline lane remain open; hosted
+  checks for this candidate must still run and pass before any promotion.
+
 ## Active successor after upstream archival
 
 The merged #656 moved the predecessor to `conductor/archive`. This track keeps
