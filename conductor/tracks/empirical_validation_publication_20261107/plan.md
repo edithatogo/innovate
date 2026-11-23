@@ -508,8 +508,7 @@ affected by that merge. Retain the previous receipts as historical if the
 source inventory changes.
 
 The same owner may retain the resulting `f902b2af` hosted-offline and wheel
-dry-run evidence directories and their exact Windows-receipt attribute. The
-wheel signing jobs remain owned by this packet until they finish.
+dry-run evidence directories and their exact Windows-receipt attribute.
 
 The intended order starts with #684's shared security and offline lane. Then
 consider the scoped planning and documentation PRs #686, #687 and #689;
@@ -534,7 +533,7 @@ release readiness still lists 37 unqualified obligations. The prior hosted
 offline and signed-wheel receipts bind source inventory
 `f5341d41dd984b43536daafc3709e5318fca2c711619c60ea46813438694d637`;
 the incoming Dockerfile update changes that inventory and needs fresh
-source-bound release evidence. No merge is authorised while those gates fail.
+source-bound release evidence. PR #684 remains on hold while those gates fail.
 
 The combined tree merged main without textual conflicts. On the selected
 repo-local Python 3.15.2 interpreter, the repository-policy check and the
@@ -563,9 +562,31 @@ PR is ready for individual integration; recheck its head and settings first.
 
 All three [wheel dry runs](evidence/wheel-dry-run-20261124-f902b2af/README.md)
 passed, and their original reports, artifact digests and wheel hashes were
-verified. Each exercised 164 minimal and 42 Arrow cases without skips. The
-three signing jobs are queued; the retained receipts are unsigned and do not
-replace the release manifest or any missing scientific qualification.
+verified. Each exercised 164 minimal and 42 Arrow cases without skips.
+GitHub signed all three receipts, and the retained bundles verify against
+the original receipts and release workflow. Release readiness still requires
+native and scientific evidence for the open obligations.
+
+### Renovate validator source merge
+
+Chat `01a1e448-3a28-7653-a681-cd3fdb41f498` owns the GitHub merge of
+PR #717 from this worktree. Its base is `951070f237c7de9c352b92956c92002b9970f6b2`
+and its head is `06ff240a207bbf03388f773b41e31741ceac2a34`. The PR changes
+only `.github/workflows/renovate-config.yml` and needs no source edits. This
+plan is the local coordination record. Proceed through the protected squash
+merge after rechecking both commits and all required checks.
+
+The Renovate validator and all nine required checks passed. The PR and main
+reported identical RustSec findings, identical incomplete release obligations
+and the same unavailable offline runner. The source merge uses the routine
+branch checks in `SECURITY.md`. PR #684 retains its separate release and
+security acceptance conditions.
+
+[PR #717](https://github.com/edithatogo/innovate/pull/717) was squash-merged
+as `690e0496078fe2f4cbd22c8e4ab13242b0106b96`. GitHub confirmed the merge
+and the tree on main matched the validated PR tree. The other seven Renovate
+PRs remain paused with auto-merge disabled. PR #709 is the next small candidate
+and needs a current-base run.
 
 ## V05 manuscript checkpoint
 
