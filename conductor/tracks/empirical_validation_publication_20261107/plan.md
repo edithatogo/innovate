@@ -588,6 +588,27 @@ and the tree on main matched the validated PR tree. The other seven Renovate
 PRs remain paused with auto-merge disabled. PR #709 is the next small candidate
 and needs a current-base run.
 
+### Test profile dependency reconciliation
+
+Chat `01a1e448-3a28-7653-a681-cd3fdb41f498` owns PR #709 in the managed worktree
+`/Users/doughnut/.codex/worktrees/innovate-pr709-test-profile/innovate` from
+`a4eb6847dd4617cd68606d3c41e8d3bb5759ad6b`. The source scope is
+`scripts/test_acceleration/requirements.in`, `requirements.txt` and
+`profiles.py`. The native scope is the PR branch and its checks. The next
+operation is to integrate current main, align the three optional tool pins,
+and qualify the locked installation and profiles on Python 3.15.2. The
+adopter classification branch remains with its existing writer.
+
+### Security branch reconciliation with the scientific validation batch
+
+The same chat owns PR #684 in
+`/Users/doughnut/.codex/worktrees/innovate-pr684-reconcile-20261124/innovate`
+starting from local signature checkpoint `d52da19c`. Integrate main at
+`6cb044646da704ca737328596f1a9a85a62b2331` and preserve both sets of
+source-bound evidence. The native scope is the draft security branch.
+Recheck the Rust dependency graph and keep the release gate until every
+obligation has current evidence.
+
 ## V05 manuscript checkpoint
 
 - [ ] Before revising a paper, freeze its contract revision and source-linked inventories under the [paper requirements](spec.md#paper-contracts-and-scientific-acceptance). Resolve journal rules against official sources for that edition and retain any unverified portal requirements.
