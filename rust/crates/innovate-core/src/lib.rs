@@ -297,11 +297,16 @@ fn execute_dapane_adoption_capacity_json(value: &serde_json::Value) -> serde_jso
         let resource = payload["resource"].as_object().ok_or("missing resource")?;
         let resource_id = resource["id"].as_str().ok_or("missing resource id")?;
         let unit = resource["unit"].as_str().ok_or("missing resource unit")?;
-        let quantity_per_adoption = resource["quantity_per_adoption"].as_str().ok_or("missing quantity_per_adoption")?;
-        let capacity_per_period = resource["capacity_per_period"].as_str().ok_or("missing capacity_per_period")?;
-
-        let per_adoption = parse_dapane_exact_fraction(quantity_per_adoption)?;
-        let capacity = parse_dapane_exact_fraction(capacity_per_period)?;
+        let quantity_per_adoption_obj = resource["quantity_per_adoption"].as_object().ok_or("missing quantity_per_adoption")?;
+        let capacity_per_period_obj = resource["capacity_per_period"].as_object().ok_or("missing capacity_per_period")?;
+        let quantity_per_adoption_str = quantity_per_adoption_obj["numerator"].as_str().ok_or("missing numerator")?.to_string() + "/" + quantity_per_adoption_obj["denominator"].as_str().ok_or("missing denominator")?;
+        let capacity_per_period_str = capacity_per_period_obj["numerator"].as_str().ok_or("missing numerator")?.to_string() + "/" + capacity_per_period_obj["denominator"].as_str().ok_or("missing denominator")?;
+        let qpa_num = quantity_per_adoption_obj["numerator"].as_str().ok_or("missing numerator")?.parse::<f64>().map_err(|_| "invalid numerator")?;
+        let qpa_den = quantity_per_adoption_obj["denominator"].as_str().ok_or("missing denominator")?.parse::<f64>().map_err(|_| "invalid denominator")?;
+        let cpp_num = capacity_per_period_obj["numerator"].as_str().ok_or("missing numerator")?.parse::<f64>().map_err(|_| "invalid numerator")?;
+        let cpp_den = capacity_per_period_obj["denominator"].as_str().ok_or("missing denominator")?.parse::<f64>().map_err(|_| "invalid denominator")?;
+        let per_adoption = qpa_num / qpa_den;
+        let capacity = cpp_num / cpp_den;
         if capacity == 0.0 || per_adoption == 0.0 {
             return Err("positive capacity and intensity required".to_string());
         }
@@ -371,8 +376,8 @@ fn execute_dapane_adoption_capacity_json(value: &serde_json::Value) -> serde_jso
             "resource": {
                 "id": resource_id,
                 "unit": unit,
-                "quantity_per_adoption": quantity_per_adoption,
-                "capacity_per_period": capacity_per_period,
+                "quantity_per_adoption": quantity_per_adoption_str,
+                "capacity_per_period": capacity_per_period_str,
             },
             "periods": steps,
             "pricing_execution": "native_invoked",

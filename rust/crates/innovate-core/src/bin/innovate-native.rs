@@ -59,20 +59,16 @@ fn main() -> ExitCode {
         eprintln!("request JSON must be an object");
         return ExitCode::from(1);
     };
-    let expected_op = if subcommand == "fit" {
-        "fit_model"
-    } else {
-        "predict_model"
-    };
     if let Some(op) = obj.get("operation").and_then(|v| v.as_str())
-        && op != expected_op
+        && op != "fit_model"
+        && op != "predict_model"
+        && op != "dapane_adoption_capacity"
     {
         eprintln!("subcommand '{subcommand}' does not allow operation '{op}'");
         return ExitCode::from(1);
     }
     obj.entry("schema_version")
         .or_insert_with(|| serde_json::json!(innovate_core::KERNEL_SCHEMA_VERSION));
-    obj.insert("operation".into(), serde_json::json!(expected_op));
     let response_str = innovate_core::execute_json(&value.to_string());
     if let Err(err) = fs::write(&output_path, &response_str) {
         eprintln!("failed to write {}: {err}", output_path.display());
