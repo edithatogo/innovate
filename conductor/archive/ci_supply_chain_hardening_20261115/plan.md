@@ -1,5 +1,66 @@
 # Plan: CI & Release Supply-Chain Hardening
 
+## P0 Grype caller follow-up
+
+The approved portfolio rollout adds advisory resolved Python/Cargo inventory
+scans and Critical publication gates, using the immutable shared scanner.
+Python release paths inspect the normalized wheel's actual embedded Rust SBOM
+and a separately resolved installed Python runtime; retained hashes bind the
+inventories and publication subjects. Root, games and validated vendor lock
+inventories retain their distinct scope. Existing cargo-audit/cargo-deny,
+repository policy, privacy checks and scientific release holds remain in place.
+
+Local validation passed three wheel-inventory extraction controls, eleven
+existing release-workflow tests and the repository-policy check. Workflow lint
+and Python lint/format checks passed. These results do not establish a native
+build, live repository policy or hosted publication acceptance. The scheduled
+lane is explicitly current-source monitoring until the first qualified release
+retains an immutable SBOM asset. Hosted caller qualification remains open.
+
+### Grype PR #693 reconciliation — 29 November 2026
+
+This bounded follow-up belongs to the existing public Grype PR
+[#693](https://github.com/edithatogo/innovate/pull/693), originally at
+`b852775fb835876795a211aee56913f97a86b3fe`. The observed receiving main is
+`850ae266c049d5f22fbad9198bd8ae31b16db124`; the original PR base was
+`fd7e259bb9a685d620f80907c6815d4837da3e53`. A three-way Git merge
+identified one content conflict, caused by the independently appended temporal
+history and this Grype section in this file. The repair moves the original Grype section and this receipt to the start
+of this plan so that main's independently appended history merges unchanged.
+Only this plan changes in the follow-up commit; there is no base-branch merge
+or modification of executable files, release/deployment settings, dependency
+inputs, scientific acceptance or another PR.
+
+Ownership was checked against the open PRs, changed paths, reviews and comments.
+PR #716 retains production dependency updates; #684 retains documentation and
+policy/scientific evidence; #694 retains its bounded fuzz campaign; #690
+retains its StepSecurity changes. The retained source and temporal history is
+preserved as received, not requalified by this documentation repair.
+
+The prior [source scan](https://github.com/edithatogo/innovate/actions/runs/44609561286)
+passed on the old PR head and synthetic merge
+`d1d0782da3f356a67e70f66102a9bee273d4509b`. Its 3 Python and 465 Cargo
+identities, zero matches and database-age receipt remain historical evidence.
+The old RustSec and 38-obligation readiness failures likewise describe that
+old candidate; neither result establishes the new main's dependency or
+scientific state. The existing acceptance owners must assess new results.
+
+Live branch protection and rulesets require `lint`, `package`, `CodeQL`,
+`Secret Scan`, `Workflow and policy lint`, `Python quality harness`,
+`unit-tests-base (3.15.1)`, `Analyze (python)` and `Analyze (rust)`, with
+strict branch freshness and a separate CodeQL high-or-higher/errors rule.
+The required context names are recorded as observed, including the 3.15.1
+label; this repair does not change them. The repository's native, RustSec,
+privacy and scientific readiness checks remain independent obligations.
+
+Verification for this plan-only repair is preservation of
+both histories, the single-file diff, whitespace validation, a clean
+three-way merge against the observed main, and independent read-only review.
+Record the actual commit and fresh hosted results in the rollout ledger and
+PR description after they exist. Keep #693 draft until current qualification,
+integration and the existing acceptance gates are satisfied; do not promote
+historical, queued, skipped or cancelled results into passes.
+
 ## Alert 44 isolated intake — 16 November 2026
 
 Chat `01a1e448-3a28-7653-a681-cd3fdb41f498` owns the bounded candidate in
