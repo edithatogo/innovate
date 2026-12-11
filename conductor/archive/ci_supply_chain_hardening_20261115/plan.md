@@ -411,3 +411,152 @@ documentation contract tests passed, as did the JOSS snapshot and migration
 policy tests and generated API reference check on Python 3.15.2. The draft
 remains in review. The release command still fails closed with the same 38
 scientific obligations.
+
+## QODANA-20261130 — separate applicable-profile source supplement
+
+Status: local receiving qualification completed; advisory-finding triage,
+exact published-head checks and coordinator integration remain open. The
+preparation record below is followed by the actual local execution receipt.
+
+The user requested incorporation of the pinned Qodana OpenGrep rules, one
+repository at a time. The receiving base is
+`d324dd1def8c172071d6fcdf17d7280302f34357`, tree
+`18d75cb5e21dc69f1e5868a5ca3f1b2aa03e6ab1`.
+Allowed paths are the new `.github/workflows/opengrep-qodana.yml` and this
+dated evidence-plan addition. Existing source/security owners and the sole
+integration coordinator in #624 retain their ownership. This record does not
+reopen or close the archived track's historical acceptance.
+
+The new advisory job uses the corrected shared action
+`edithatogo/repository-standards/.github/actions/opengrep-qodana-profiles@4057d1a05f862b62abba308c4eced9e0018ac180`.
+It verifies the complete 393-rule snapshot from
+`qodana/opengrep-sast-rules@ef50bd41b9200455901676fa816c9597e5b3b3a0`,
+including retained licence/NOTICE material. Full manifest SHA-256:
+`9a3be44a7c0f48e6220784fcc303bcbe54e4cfbd1e55f7826676f7689298993b`.
+Provider-recorded temporary Python selector and C# lambda adapters preserve the
+original upstream bytes; provider qualification is distinct from receiver results.
+
+The exact standalone Linux X64 engine is OpenGrep 2.0.0, SHA-256
+`37e93f4da5fd04a18c5c1febbdd12f7e98dfccd4d0c9cf2593bcb25eeb462da0`,
+161,274,624 bytes, acquired with a 192 MiB bound before executable permission.
+The repository's existing
+`astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2` action selects
+qualified uv 0.13.6 with caching disabled. It provisions a fresh repo-local
+Python 3.15.2 environment; existing-directory/symlink refusal and actual
+interpreter-version/virtual-environment-prefix checks remain enforced. No
+Actions setting or allowlist permission is changed or inferred. Checkout and
+the new job are read-only, with no persisted credentials, submodule recursion,
+findings/artifact upload, deployment or release operation.
+
+The base Git inventory selects 244 applicable rules over 177 tracked targets:
+153 Python, 23 JavaScript/TypeScript and one C source. One TypeScript target has
+the `.cts` extension; the selected CLI version supports that target form.
+These preparation counts were inventory evidence; the complete scan is
+recorded below. No Qodana Rust, Julia or R profile exists in this snapshot. The existing native/scientific and
+offline security controls retain their scopes and acceptance conditions.
+
+New finding counts are advisory. Exact rule and target identities, complete
+parsing, skipped-rule/target checks and corrected stderr diagnostic checks remain
+strict failures. No finding is accepted risk merely because it is advisory.
+Raw diagnostics stay private for normal security triage; record only value-free
+aggregate evidence.
+
+Before publishing, record the exact receiving candidate and actual commands,
+exits and tool identities for workflow lint, policy and release-workflow
+regressions, Conductor hygiene, normal pre-commit hooks and a complete receiver
+scan. Inspect poutine's findings as well as its exit: the existing invocation
+does not use `--fail-on-violation`, so zero is not a clean-findings claim.
+Scratch Actionlint 1.7.9 and both Bash syntax checks passed the corrected
+proposal. No bootstrap execution, application scan, ordinary hook run or hosted
+check is claimed by that preparation.
+
+Preserve `.github/workflows/offline-ai-security.yml` byte-for-byte, including
+its dedicated Apple-container runner, policy/image/config/lock identities,
+existing receipts and conditional qualification. Keep release readiness,
+scientific obligations, live protection and exact-head hosted gates. This
+supplement does not qualify the offline image or change those holds.
+
+The new workflow is absent from all 17 inspected open PR filename inventories.
+PR693, head `be58c66f4f39f9c0f583b636ecc0ec6d3a1e9ec0`, owns another
+addition to this plan; preserve both as distinct receipts. PR742 retains its
+existing workflow pin updates, PR690 its normal-hook changes, and PR684 its
+security integration record. The coordinator receives the immutable head/base,
+two-path diff, exact local/hosted evidence, independent review and limitations
+before normal protected integration. Preserve the generic task-summary Git note
+requirement; no note or phase-completion review was executed during preparation.
+
+Rollback removes the supplemental workflow through the ordinary reviewed route
+and records the reverted source here. Existing security and release controls
+remain unchanged.
+
+### Local execution receipt — 30 November 2026
+
+The frozen workflow is Git blob
+`c4a2d1065e9307104820652358fcd8a94f375103`, SHA-256
+`2141affbb5e10effcad2cabf7ee4489beaf2e3e3a3f6d97bb0e8b32297b26867`.
+All 177 selected source blobs still equal the receiving base. The sorted
+path/mode/blob inventory has SHA-256
+`21f11f5e4a807faf425c660ac5b0592b7b57858a174d7f2bf84e81c607a4a31b`.
+Only the new workflow and this appended plan record change. The earlier plan
+bytes, native sources, locks, normal hooks and offline workflow are preserved.
+
+The provider export was verified against published commit `4057d1a`, tree
+`6bc93ca223f780784f6b248a0194b41d5f40d415`. Its
+`opengrep/scan_qodana_profiles.py` ran from this repository with
+`--engine <digest-verified-2.0.0> --engine-version 2.0.0
+--engine-sha256 37e93f4da5fd04a18c5c1febbdd12f7e98dfccd4d0c9cf2593bcb25eeb462da0
+--source . --profiles auto`, using the actual repo-local CPython 3.15.2.
+Exit **0**: **244 rules**, **177/177 targets**, **209 advisory matches**,
+**zero analysis errors or skipped rules/targets**. All 393 bundled rule files
+and retained licence/NOTICE material were verified before profile execution.
+
+| Profile | Rules loaded | Scanned / tracked | Advisory matches |
+| --- | ---: | ---: | ---: |
+| Python | 68 | 153 / 153 | 203 |
+| JavaScript / TypeScript | 114 | 23 / 23 | 3 |
+| C / C++ | 62 | 1 / 1 | 3 |
+
+The Python pass used the recorded selector-compatibility derivative. Six exact
+version-qualified option notices were accepted; no ignored-rule-field warning
+was accepted. The aggregate JSON SHA-256 is
+`8f03ec702ab14fc919579f84ee94f2b20c4c312f77dd19cbec9f29434f8526b8`.
+Raw reports were temporary and removed by the provider. These are candidate
+matches pending normal private triage, not confirmed vulnerabilities, accepted
+risk or a clean-scan claim. Semantic detection coverage and historical registry
+parity remain unestablished.
+
+Actual bounded checks used `.venv-policy/bin/python` (CPython 3.15.2) and the
+exact qualified workflow-tool versions. Every command below exited **0**:
+
+| Command | Observed result |
+| --- | --- |
+| `python -m unittest discover -s tests/workflows -p test_repository_policy.py -v` | 21 tests passed |
+| `python -m unittest discover -s tests/workflows -p test_release_workflows.py -v` | 11 tests passed |
+| `node --test tests/workflows/*.test.cjs` | 16 tests passed; actual Node 24.22.3 |
+| `python scripts/check_repository_policy.py --json` | Local policy passed; live enforcement not checked |
+| `python scripts/conductor_registry_hygiene.py --json` | 119 registry entries, eight active directories; no missing/stale/orphan/link errors |
+| `actionlint -color` | Qualified 1.7.9; all workflows passed |
+| `zizmor --offline .github/workflows/*.yml` | Qualified 1.32.0; zero unsuppressed findings, two ignored and 68 existing suppressed findings |
+| `poutine analyze_local . --format json` | Qualified 1.1.4; 82 creator-status notes and one self-hosted-runner warning |
+| `python -m pre_commit run --files .github/workflows/opengrep-qodana.yml conductor/archive/ci_supply_chain_hardening_20261115/plan.md` | Pre-commit 4.7.0; all applicable declared hooks passed; other selectors had no matching files |
+
+Normal hooks ran with `UV_PROJECT_ENVIRONMENT` selecting this existing owned
+`.venv-policy` and qualified Go 1.27.4 for their ordinary tool acquisition.
+No hook configuration, installer, skip flag or repository setting changed.
+Poutine's two notices on the new workflow identify the existing pinned
+`astral-sh/setup-uv` action and the reviewed pinned shared provider. Its warning
+belongs to the unchanged offline-security workflow and remains with that owner.
+No new suppression or policy exception was introduced, and poutine's exit is
+not represented as a clean report. These Node workflow tests do not qualify
+the separate Node 26 documentation build.
+
+The coordinating agent independently performed the repository-selected
+`conductor-review` source review against the frozen workflow, applicable
+Conductor instructions and style guide, with no concrete finding. This is
+source review evidence; hosted execution and receiving acceptance remain open.
+The local scan used the already verified owned Python environment. The new
+workflow's fresh uv 0.13.6 bootstrap has syntax/static review evidence only;
+actual exact-head hosted bootstrap and action-resolution evidence are pending.
+The normal scoped commit and task-summary Git note bind this receipt to the
+candidate. No track/phase, release, native/scientific or offline acceptance is
+closed by this work.
