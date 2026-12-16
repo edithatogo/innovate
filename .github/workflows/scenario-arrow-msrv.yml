@@ -122,7 +122,8 @@ jobs:
           persist-credentials: false
       - uses: dtolnay/rust-toolchain@4be7066ada62dd38de10e7b70166bc74ed198c30
         with:
-          toolchain: 1.100.1
+          # Keep this lane at the declared minimum; general CI qualifies newer Rust.
+          toolchain: 1.99.1
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0
         with:
           shared-key: minimum-rust-1.99.1
@@ -134,6 +135,7 @@ jobs:
           sha256sum Cargo.toml Cargo.lock >> "$RUNNER_TEMP/minimum-rust/source.txt"
           rustc --version > "$RUNNER_TEMP/minimum-rust/toolchain.txt"
           cargo --version >> "$RUNNER_TEMP/minimum-rust/toolchain.txt"
+          test "$(rustc --version | cut -d ' ' -f 2)" = '1.99.1'
       - name: Compile all workspace targets at the declared minimum
         run: |
           set -o pipefail
