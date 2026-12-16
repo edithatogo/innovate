@@ -294,3 +294,22 @@ Under the existing CPython 3.15.2 repair environment,
 source and three edition inputs valid. It retains `submission_ready: false`,
 `scientific_qualification_performed: false` and `git_revision_verified: false`.
 No provider submission, scientific release hold or author declaration changes.
+
+## PR #716 source-evidence follow-up — 17 December 2026
+
+The current claim register records the deliberate provider dependency
+reassessment at source `8399cb3885b25ff10b7f5fd9490c9eb1667e56f8`.
+The fourteen tracked inputs were compared; only the root Cargo lock and core
+manifest differ from the prior assessment. Their identities and the current
+paper/claim edition fingerprints are updated after reviewing C01/C05/C06/C07.
+Historical manifests and receipts retain their identities. No accepted provider
+parity, scientific qualification, official render or release status is promoted.
+
+The source and registry metadata checker remain structural checks. Existing
+installed-consumer identity, retained checkpoint replay, provider parity,
+documentation and current-head hosted gates remain required before merge.
+
+Observed validation on the prepared edition using CPython 3.15.2: the JOSS
+checker passed all fourteen source and three edition inputs, the 50 JOSS
+readiness regressions passed, and `git diff --check` passed. These results
+qualify the metadata guard only; native provider execution remains pending.

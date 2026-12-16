@@ -1,7 +1,7 @@
 # JOSS working-draft claim register
 
-Edition: 18 November 2026; source baseline
-`20fe0b41b815bc926fc3d61b9672c3d4b2feb289`; development version `0.7.0a1`.
+Edition: 17 December 2026; source baseline
+`8399cb3885b25ff10b7f5fd9490c9eb1667e56f8`; development version `0.7.0a1`.
 Applies to [paper.md](paper.md) and [paper.bib](paper.bib), not the legacy
 manuscript or an eventual submitted version. Relevant input bytes and this
 manuscript edition are identified in [source-snapshot.json](source-snapshot.json).
@@ -30,6 +30,31 @@ Hash equality preserves identity, not truth or scientific acceptance.
 | P04 | More than six months of publicly available iterative development has been established for submission | Public availability and development chronology with releases/issues/PRs and dates; a repository creation timestamp alone is insufficient. |
 | P05 | Author list, affiliation, funding, conflicts, rights and human AI review are confirmed | Authors' own factual declarations. The current metadata are provisional; this draft cannot attest on their behalf. |
 | P06 | SWH archival, RRID approval, JOSS submission/acceptance or archive DOI is complete | Actual provider/editorial records and identifier resolution under [readiness.json](../readiness.json). Local validation and structurally plausible identifiers are insufficient. |
+
+## Provider dependency reassessment: 17 December 2026
+
+PR #716 advances the five direct Kairos Git pins and six selected lock entries
+to `ca2d11de1aa69d727b5174d721ce6fc40c95e369`; its optional games graph also
+selects a new Paignia source. All fourteen tracked inputs were compared: only
+the core manifest and root Cargo lock differ from the preceding snapshot.
+The two historical replay manifests were restored to their original PR-base
+contents, and current runtime metadata now identifies the selected Kairos
+revision. The checkpoint compatibility namespace remains separate.
+
+C01 retains Rust ownership and thin-interface scope. C05 retains copying IPC
+and the existing transport/distribution limits. C06 retains the dependency
+reuse and provider-acceptance boundary: the new provider contains real source
+changes, including scheduler and hazard-clock changes, and has not acquired
+accepted parity merely through lock resolution or the metadata correction.
+C07's model-specific validation wording remains bounded; installed consumer,
+retained checkpoint replay and provider/consumer parity checks are still
+required on this revision. No former provider receipt is reattributed.
+
+C02's sixteen-family inventory and all 38 migration obligations are unchanged.
+C01–C08 retain their bounded wording and P01–P06 remain withheld. Current-head
+hosted execution, conflict reconciliation and a new official manuscript render
+with visual review remain pending. Earlier PDF and evidence receipts retain
+their original source and output identities.
 
 ## Source-to-claim reassessment: 18 November 2026
 
