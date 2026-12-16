@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "state": "unapproved_working_draft",
-  "software_revision": "62328bd07c3ab904f5d560a3301540eb62c7a1e8",
+  "software_revision": "512a8662c2f3f87976611aced4fb08374a157eb3",
   "software_version": "0.7.0a1",
   "submission_ready": false,
   "source_sha256": {
@@ -9,8 +9,8 @@
     "CITATION.cff": "76d7e12849ce6db83e0e7585fe628652f65f035989ade25390b7421d9f417384",
     "LICENSE": "7a6194e77d58636a4bf07388d4ce05b615c34a3ff9a7c1f0bd0c8d434832a648",
     "pyproject.toml": "087de747fd99a9988e1decf4bec5b95848dee772448f014d1cfcad8ad89c8688",
-    "Cargo.toml": "32bec5c53a910a912972bf20b216a6a84f888ccc34277ee138ad031162f48e74",
-    "Cargo.lock": "6e345af2a975e00558bcaa08868303ef325cff70f178115917467f659530d94d",
+    "Cargo.toml": "638676b32cc3a6bce6e96e09b341623f8d10581e458315ef6d4e4d100e4cdd6a",
+    "Cargo.lock": "1e8b25f62f9379ae8a7e3b2cac19428e221a8a68749ec4c0409ebcf5457f12ad",
     "migration-ledger.json": "124bd8fdd1ac4158b4e41d8e307cf3f6b4b28c231730ee0311a06459636923d5",
     "conductor/product.md": "a69206d611af99b8a9e0c7d685f5fecd8b36570804b30ac63afd7908dba0f9e7",
     "conductor/release-gates-20261107.md": "e2e7cb2795cb33fe9c8568e760817c8b051aa196c261985ff22fbb675717788a",
@@ -21,9 +21,9 @@
     ".github/workflows/ci.yml": "4dccab8e766ceb007c5ab1507900f7dc2ca4ffb63a453e69c542b32955cc3e0e"
   },
   "edition_sha256": {
-    "conductor/tracks/research_software_registry_readiness_20260721/joss/paper.md": "b44e873746be5fb68ca915aa89c2042fa187bb0c8f1510a00c891a6625e13465",
+    "conductor/tracks/research_software_registry_readiness_20260721/joss/paper.md": "d3bcbc8f6089b1e7fdb7f3e677081f48dc361517d19d2df81f10573e804547bb",
     "conductor/tracks/research_software_registry_readiness_20260721/joss/paper.bib": "69ebbb5d1d7a1fe5ef8bb35d51a411573f07441584333e94fd09bf926d00969d",
-    "conductor/tracks/research_software_registry_readiness_20260721/joss/claim-evidence.md": "9bb1da0882a1fa54c8f03d851424986ad1dec4b50429360cd4e3ffacfa6be559"
+    "conductor/tracks/research_software_registry_readiness_20260721/joss/claim-evidence.md": "57b517bd4b03c4e6d4fbd897777b01cac2e2357a90cf97e73f4e57b23ec09808"
   },
   "limitations": [
     "Source hashes bind this scoped assessment, not complete implementation coverage or scientific validity.",
