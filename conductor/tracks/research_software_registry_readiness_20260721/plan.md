@@ -294,3 +294,32 @@ Under the existing CPython 3.15.2 repair environment,
 source and three edition inputs valid. It retains `submission_ready: false`,
 `scientific_qualification_performed: false` and `git_revision_verified: false`.
 No provider submission, scientific release hold or author declaration changes.
+
+## PR #800 bounded dependency follow-up — 17 December 2026
+
+Base reviewed: `62c81b0cbf61ee7c8211996f940f583bf026096a`. The allowed changes for this
+follow-up are the current JOSS paper/claim/snapshot metadata and this plan, plus registry readiness input identity.
+Historical evidence, release gates and author/provider states remain unchanged.
+
+The development-only Ruff pin changes from 0.17.6 to 0.17.7. Comparison of
+all fourteen tracked source inputs found only pyproject.toml changed; the
+runtime dependency declarations, native ownership, model inventory, binding
+contracts and migration ledger remain as recorded. C01–C08 therefore retain
+their bounded wording. A lint-tool update supplies no new scientific or
+provider-acceptance evidence.
+
+The registry assessment records the new manifest identity without changing
+any destination, author or external-provider state. P01–P06 remain withheld
+and all 38 migration obligations remain required. Current-head locked
+installation, lint, formatting and hosted qualification remain required;
+this source reassessment does not claim those checks passed. Historical PDF
+and render receipts retain their original identities; this edition still
+requires its own official render and visual review.
+
+Validation observed: all fourteen source fingerprints were independently
+recomputed from the exact PR head; 1 input differs from the previous
+snapshot. The changed supporting text and claim dispositions were reviewed
+before updating the fingerprints. No native build, runtime,
+scientific qualification, official PDF render or current-head hosted pass is
+claimed by this metadata follow-up. Those applicable checks remain required
+before merge or release; pending scientific acceptance remains pending.

@@ -1,7 +1,7 @@
 # JOSS working-draft claim register
 
-Edition dated 26 November 2026. Source baseline
-`62328bd07c3ab904f5d560a3301540eb62c7a1e8` and development version `0.7.0a1`.
+Edition dated 17 December 2026. Source baseline
+`62c81b0cbf61ee7c8211996f940f583bf026096a` and development version `0.7.0a1`.
 Applies to [paper.md](paper.md) and [paper.bib](paper.bib), not the legacy
 manuscript or an eventual submitted version. Relevant input bytes and this
 manuscript edition are identified in [source-snapshot.json](source-snapshot.json).
@@ -30,6 +30,27 @@ Hash equality preserves identity, not truth or scientific acceptance.
 | P04 | More than six months of publicly available iterative development has been established for submission | Public availability and development chronology with releases/issues/PRs and dates; a repository creation timestamp alone is insufficient. |
 | P05 | Author list, affiliation, funding, conflicts, rights and human AI review are confirmed | Authors' own factual declarations. The current metadata are provisional; this draft cannot attest on their behalf. |
 | P06 | SWH archival, RRID approval, JOSS submission/acceptance or archive DOI is complete | Actual provider/editorial records and identifier resolution under [readiness.json](../readiness.json). Local validation and structurally plausible identifiers are insufficient. |
+
+## Ruff dependency reassessment on 17 December 2026
+
+The development-only Ruff pin changes from 0.17.6 to 0.17.7. Comparison of
+all fourteen tracked source inputs found only pyproject.toml changed; the
+runtime dependency declarations, native ownership, model inventory, binding
+contracts and migration ledger remain as recorded. C01–C08 therefore retain
+their bounded wording. A lint-tool update supplies no new scientific or
+provider-acceptance evidence.
+
+The registry assessment records the new manifest identity without changing
+any destination, author or external-provider state. P01–P06 remain withheld
+and all 38 migration obligations remain required. Current-head locked
+installation, lint, formatting and hosted qualification remain required;
+this source reassessment does not claim those checks passed. Historical PDF
+and render receipts retain their original identities; this edition still
+requires its own official render and visual review.
+
+[PR #800](https://github.com/edithatogo/innovate/pull/800) assesses source commit
+`62c81b0cbf61ee7c8211996f940f583bf026096a`. The unchanged tracked inputs were compared byte-for-byte
+using their normalized UTF-8 SHA-256 fingerprints.
 
 ## Actions dependency reassessment on 27 November 2026
 
