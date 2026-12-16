@@ -12,9 +12,10 @@ use kairo_ecs_rng::{
 use kairo_ecs_types::{EntityId, EventKind, ScheduleRequest, SimTime, StepOutcome};
 use serde_json::{Value, json};
 use sha2::{Digest, Sha256};
-pub(crate) const REV: &str = "a1f6283575ad26918230adc122a99b5c08fc4da3";
-// The provider's scheduler, RNG and state crates are identical at these two
-// revisions. Keep the digest namespace stable so existing checkpoints replay.
+pub(crate) const REV: &str = "ca2d11de1aa69d727b5174d721ce6fc40c95e369";
+// This compatibility namespace is distinct from the emitted provider revision.
+// Each provider update must pass the retained replay fixtures and installed
+// consumer identity checks before its checkpoint compatibility is accepted.
 pub(crate) const CHECKPOINT_PROVIDER: &str = "d56863505d938feb069af88a737eb7668113d14b";
 struct AdoptionClock {
     rng: DeterministicStream,

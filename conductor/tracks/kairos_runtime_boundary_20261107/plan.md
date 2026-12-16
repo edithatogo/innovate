@@ -231,3 +231,11 @@ and both sets of dispositions. Scoped `git diff --check` and staged
 `git diff --cached --check` passed. No runtime tests were run for these
 documentation-only changes. Remote publication, upstream-document availability
 and hosted checks remain pending integration.
+
+## PR #716 metadata repair — 17 December 2026
+
+The [bounded dependency follow-up](dependency-review-20261217.md) records the
+historical-manifest restoration and runtime provider-identity correction.
+It changes no checkpoint namespace or acceptance assertion. The existing
+three-engine installed-consumer regression and retained replay fixtures must
+pass on the new candidate; I07/I10 and broader scientific gates remain open.
