@@ -294,3 +294,32 @@ Under the existing CPython 3.15.2 repair environment,
 source and three edition inputs valid. It retains `submission_ready: false`,
 `scientific_qualification_performed: false` and `git_revision_verified: false`.
 No provider submission, scientific release hold or author declaration changes.
+
+## PR #707 bounded dependency follow-up — 17 December 2026
+
+Base reviewed: `83f232e8f15fb4f0ba18ac76c3d21b865775faf1`. The allowed changes for this
+follow-up are the current JOSS paper/claim/snapshot metadata and this plan, plus registry readiness input identity.
+Historical evidence, release gates and author/provider states remain unchanged.
+
+The development-only Hypothesis pin changes from 6.170.15 to 6.170.24.
+Comparison of all fourteen tracked source inputs found only pyproject.toml
+changed. Runtime dependency declarations, native ownership, model inventory,
+binding contracts and the migration ledger remain as recorded. C01–C08
+retain their bounded wording; a property-test dependency update does not
+establish new test outcomes, scientific qualification or provider acceptance.
+
+The registry assessment records the new manifest identity without changing
+any destination, author or external-provider state. P01–P06 remain withheld
+and all 38 migration obligations remain required. Current-head locked
+installation and property/native tests remain required; this source
+reassessment does not claim those checks passed. Historical PDF and render
+receipts retain their original identities; this edition still requires its
+own official render and visual review.
+
+Validation observed: all fourteen source fingerprints were independently
+recomputed from the exact PR head; 1 input differs from the previous
+snapshot. The changed supporting text and claim dispositions were reviewed
+before updating the fingerprints. No native build, runtime,
+scientific qualification, official PDF render or current-head hosted pass is
+claimed by this metadata follow-up. Those applicable checks remain required
+before merge or release; pending scientific acceptance remains pending.
