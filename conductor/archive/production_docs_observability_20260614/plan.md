@@ -62,3 +62,23 @@ scientific-documentation or release gates. The temporary resolution job will
 be removed after the generated lock is retrieved and committed. Current-head
 Actions and the generated artifact are pending; no native resolution or
 browser acceptance is claimed yet. Previous receipts retain their identities.
+
+### Native lock generation completed
+
+The workspace became available and the lock was generated natively with
+Node 26.15.0 and the manifest-declared pnpm 12.23.0:
+
+- `pnpm install --lockfile-only --ignore-scripts` passed, including the
+  package manager's 561-entry supply-chain policy verification.
+- `pnpm install --frozen-lockfile --lockfile-only --ignore-scripts` passed
+  against the generated result without changing it.
+- `git diff --check` passed.
+
+The reviewed 38-line lock diff aligns @axe-core/playwright with 4.14.1 and
+@playwright/test, playwright and playwright-core with the already-declared
+1.66.0. No other resolved dependency changes. Generated lock SHA-256:
+`47af194fb47b1d6a120fd0277bba5853f63809344d579b7d1095b7937713d90f`.
+
+The temporary draft resolution job is removed. Full installed documentation,
+browser and current-head hosted qualification remain pending; lock generation
+and frozen resolution alone do not establish those outcomes.

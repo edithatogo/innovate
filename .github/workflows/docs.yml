@@ -16,51 +16,6 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
-  resolve-lock:
-    name: Resolve draft documentation lock
-    if: github.event_name == 'pull_request' && github.event.pull_request.draft
-    runs-on: ubuntu-latest
-    timeout-minutes: 20
-    defaults:
-      run:
-        working-directory: docs/astro-site
-    steps:
-      - name: Harden the runner (Audit all outbound calls)
-        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
-        with:
-          egress-policy: audit
-      - uses: actions/checkout@6026fb2ad3aa556d78b517cf65c8c1f832075860
-        with:
-          ref: ${{ github.event.pull_request.head.sha }}
-          persist-credentials: false
-      - uses: pnpm/action-setup@f40ffcd9367d9f12939873eb1018b921a783ffaa
-        with:
-          version: 12.23.0
-          run_install: false
-      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
-        with:
-          node-version: '26'
-      - name: Generate the lock with the declared package manager
-        run: |
-          pnpm install --lockfile-only --ignore-scripts
-          mkdir -p .reports
-          git rev-parse HEAD > .reports/native-lock-source.txt
-          node --version > .reports/native-lock-toolchain.txt
-          pnpm --version >> .reports/native-lock-toolchain.txt
-          sha256sum package.json pnpm-lock.yaml > .reports/native-lock-sha256.txt
-      - name: Retain the generated lock for guarded publication
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        with:
-          name: native-docs-lock-${{ github.event.pull_request.head.sha }}
-          path: |
-            docs/astro-site/pnpm-lock.yaml
-            docs/astro-site/.reports/native-lock-source.txt
-            docs/astro-site/.reports/native-lock-toolchain.txt
-            docs/astro-site/.reports/native-lock-sha256.txt
-          include-hidden-files: true
-          if-no-files-found: error
-          retention-days: 7
-
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 35
