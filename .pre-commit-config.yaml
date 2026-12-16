@@ -83,3 +83,4 @@ repos:
     rev: v10.8.0
     hooks:
       - id: eslint
+        files: ^(docs/astro-site/.*\.mjs|tests/workflows/.*\.cjs|eslint\.config\.mjs)$
