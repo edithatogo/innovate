@@ -522,3 +522,89 @@ and test were reconstructed with the exact previously tested hashes:
 Final-head hosted policy, documentation, locked graph, dependency audit,
 native and required protection checks remain necessary. Queued or missing
 results do not pass. No release, scientific or offline-security gate is waived.
+
+
+### Hosted source checks and documentation lock repair — 18 December 2026
+
+**Parent and scope.** Parent candidate
+`6bc96516bb6672242f97588444fddad40cafb3ee`, existing PR #796. This
+follow-up changes only `docs/astro-site/pnpm-lock.yaml` and this execution
+record. The receiving integrator remains the sole writer on the candidate.
+
+The [documentation build](https://github.com/edithatogo/innovate/actions/runs/50308929860/job/155181863924)
+passed the refreshed documentation consistency gates and then stopped at
+`ERR_PNPM_OUTDATED_LOCKFILE`: the manifest requested Playwright 1.66.0 while
+the lock retained 1.65.1. Main commit
+`85370e33895e7d3f0581c44e14be913a82816992` (#792) had changed only the
+manifest on 11 December; Renovate recorded the release-age guard refusing
+the newly published version at that time.
+
+Regenerated the lock from the current candidate manifest in an isolated
+temporary directory, with the repository's Node **26.15.0**, pnpm **12.23.0**,
+`minimumReleaseAge=1440` and `minimumReleaseAgeStrict=true`. All materialized
+manifest, configuration and vendor inputs matched their Git blob identities.
+The resulting lock changes only @playwright/test, playwright and
+playwright-core from 1.65.1 to 1.66.0, plus the matching peer resolution of
+the unchanged @axe-core/playwright 4.14.0. Its Playwright graph matches the
+previously generated graph in #740; that PR's separate axe update remains
+with its existing owner.
+
+Actual commands from `docs/astro-site`, invoking pnpm with the selected
+native Node executable:
+
+```sh
+node --version                                      # v26.15.0
+pnpm --version                                      # 12.23.0
+pnpm config get minimumReleaseAge                   # 1440
+pnpm config get minimumReleaseAgeStrict             # true
+pnpm install --lockfile-only --ignore-scripts
+pnpm install --frozen-lockfile --lockfile-only --ignore-scripts
+pnpm install --frozen-lockfile --ignore-scripts
+```
+
+All three installation commands exited zero. Generation checked 561 lock
+entries against the supply-chain policy; the actual frozen installation
+installed 470 packages. Both frozen operations preserved the generated
+lock bytes. Lifecycle scripts were disabled in this local dependency
+verification; the existing hosted documentation build and browser checks
+remain required evidence for their own scope.
+
+Generated lock: 190,822 bytes; SHA-256
+`3fb939faaaed52faafefba4700613c82de536cb71f092d35adbb64a8fffbf873`;
+Git blob `24cdaeb85b29bfff7eab6490c3faede7766806d9`. No source-review
+fingerprint changes arise from this lock correction: it is outside the
+14 JOSS source inputs and the 68 scientific/pedagogical review inputs.
+The earlier scoped JOSS source assessment remains bound to `48579b9a`.
+
+**Hosted evidence for parent 6bc96516.** The
+[Linux native job](https://github.com/edithatogo/innovate/actions/runs/50308929613/job/155181864907)
+succeeded, including the actual I07 replay and receipt upload, 481 passing
+Rust nextest cases (one skipped), three Rust documentation tests, 617 passing
+Python tests (five skipped; 15 subtests passed), and 69 source/capability
+guard tests. macOS native CI and all three Julia/R jobs also succeeded.
+The [workflow/policy job](https://github.com/edithatogo/innovate/actions/runs/50308929678/job/155181863953)
+passed the two I07 regressions. Package, Python quality, dependency review,
+secret scanning, installed Voiage/scenario Arrow consumers and the minimum
+Rust compile also passed. Windows native tests and Rust CodeQL were still
+running at this record; they are not represented as passed.
+
+The [RustSec job](https://github.com/edithatogo/innovate/actions/runs/50308929678/job/155181864060)
+succeeded, including locked fuzz metadata and all four active-lock audits.
+Root (286 dependencies) and fuzz (205) each reported the same nine heapless
+0.8.0 `unsound` advisory warnings and four yanked releases (pin-project-lite
+0.2.17 and serde/serde_core/serde_derive 1.0.229). Games (10 dependencies)
+and vendor inventory (18) had no warning/advisory entries. The three
+serde_json advisory IDs are absent from these active audit results.
+Success under the existing policy does not close the heapless migration:
+[#806](https://github.com/edithatogo/innovate/issues/806#issuecomment-7842611865)
+retains the exact observed dependency warnings and provider/consumer work.
+
+Independent source and metadata review of parent 6bc96516 found no
+actionable introduced defect; all 14 JOSS source and three edition hashes
+matched, along with the raw baseline, CI and regression-test hashes.
+The separate release-readiness job still fails on the 38 recorded scientific
+migration/acceptance obligations; offline-security remains unqualified.
+Required current-head checks, ordinary protected reception and the
+receiving-source Scorecard measurement remain outstanding. Their final
+results belong in PR #796 and repository-standards #56; this dated
+parent-head evidence must not be relabelled as final-head or release proof.
