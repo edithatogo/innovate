@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "state": "unapproved_working_draft",
-  "software_revision": "62328bd07c3ab904f5d560a3301540eb62c7a1e8",
+  "software_revision": "62c81b0cbf61ee7c8211996f940f583bf026096a",
   "software_version": "0.7.0a1",
   "submission_ready": false,
   "source_sha256": {
     "README.md": "9aba1db7cec72e9b47f4ebc9b3a788e80c2f3c9094b45cb55ab14d4869e19cc4",
     "CITATION.cff": "76d7e12849ce6db83e0e7585fe628652f65f035989ade25390b7421d9f417384",
     "LICENSE": "7a6194e77d58636a4bf07388d4ce05b615c34a3ff9a7c1f0bd0c8d434832a648",
-    "pyproject.toml": "087de747fd99a9988e1decf4bec5b95848dee772448f014d1cfcad8ad89c8688",
+    "pyproject.toml": "a82d660acec8f58e5baf70b666bae4b06bd36ce0191b46bb1e004c4dccedf9d5",
     "Cargo.toml": "32bec5c53a910a912972bf20b216a6a84f888ccc34277ee138ad031162f48e74",
     "Cargo.lock": "6e345af2a975e00558bcaa08868303ef325cff70f178115917467f659530d94d",
     "migration-ledger.json": "124bd8fdd1ac4158b4e41d8e307cf3f6b4b28c231730ee0311a06459636923d5",
@@ -21,9 +21,9 @@
     ".github/workflows/ci.yml": "4dccab8e766ceb007c5ab1507900f7dc2ca4ffb63a453e69c542b32955cc3e0e"
   },
   "edition_sha256": {
-    "conductor/tracks/research_software_registry_readiness_20260721/joss/paper.md": "b44e873746be5fb68ca915aa89c2042fa187bb0c8f1510a00c891a6625e13465",
+    "conductor/tracks/research_software_registry_readiness_20260721/joss/paper.md": "98c630c77fd85f459852d83a71a7ef44376e330b385f8a991956c8d776ae454b",
     "conductor/tracks/research_software_registry_readiness_20260721/joss/paper.bib": "69ebbb5d1d7a1fe5ef8bb35d51a411573f07441584333e94fd09bf926d00969d",
-    "conductor/tracks/research_software_registry_readiness_20260721/joss/claim-evidence.md": "9bb1da0882a1fa54c8f03d851424986ad1dec4b50429360cd4e3ffacfa6be559"
+    "conductor/tracks/research_software_registry_readiness_20260721/joss/claim-evidence.md": "22915963d70a24a400ef892842f517e1b85331a8d12f9f9cf0b883618e831075"
   },
   "limitations": [
     "Source hashes bind this scoped assessment, not complete implementation coverage or scientific validity.",
