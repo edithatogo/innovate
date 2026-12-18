@@ -294,3 +294,33 @@ Under the existing CPython 3.15.2 repair environment,
 source and three edition inputs valid. It retains `submission_ready: false`,
 `scientific_qualification_performed: false` and `git_revision_verified: false`.
 No provider submission, scientific release hold or author declaration changes.
+
+## PR #742 bounded dependency follow-up — 17 December 2026
+
+Base reviewed: `0f04ed815e85f70b43495572d383c25226afcdb7`. The allowed changes for this
+follow-up are the current JOSS paper/claim/snapshot metadata and this plan, plus the minimum-Rust workflow and Julia/R documentation inventory.
+Historical evidence, release gates and author/provider states remain unchanged.
+
+The native CI workflow changes immutable action pins and the general Rust
+runner from 1.100.0 to 1.100.1. Comparison of all fourteen tracked source
+inputs found only that workflow changed; its native commands and acceptance
+conditions are retained. C01, C05, C06 and C07 retain their source-architecture,
+IPC, dependency/provider and validation limits. Changed runner versions do
+not transfer any earlier execution receipt to this revision.
+
+The separate minimum-compiler job is restored to the declared Rust 1.99.1
+and asserts the selected compiler version before compilation. The Julia/R
+documentation inventory records the changed workflow bytes while retaining
+its structural-only scope and pending runtime qualification. C01–C08 retain
+their bounded wording, P01–P06 remain withheld and all 38 migration obligations
+remain required. Current-head hosted execution is still required. Historical
+PDF and render receipts retain their original identities; this edition still
+requires its own official render and visual review.
+
+Validation observed: all fourteen source fingerprints were independently
+recomputed from the exact PR head; 1 input differs from the previous
+snapshot. The changed supporting text and claim dispositions were reviewed
+before updating the fingerprints. The native workflow's command lines are unchanged; the inventory change is limited to its workflow source fingerprint. No native build, runtime,
+scientific qualification, official PDF render or current-head hosted pass is
+claimed by this metadata follow-up. Those applicable checks remain required
+before merge or release; pending scientific acceptance remains pending.
