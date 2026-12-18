@@ -324,3 +324,30 @@ before updating the fingerprints. No native build, runtime,
 scientific qualification, official PDF render or current-head hosted pass is
 claimed by this metadata follow-up. Those applicable checks remain required
 before merge or release; pending scientific acceptance remains pending.
+
+## PR #796 CI and active-fuzz source follow-up — 18 December 2026
+
+The bounded follow-up starts at `db013cab622d4963d045da50eb1ebdb3969e4af2`
+and assesses immutable source `48579b9a7c6ec929d72fe622488f9a3428df41af`.
+The existing dependency work package also carries the I07 cache-isolation
+repair already proposed in #684, active fuzz serializer lock alignment and
+the omitted fuzz dependency audit. Historical inputs and scientific gates
+are unchanged.
+
+All fourteen JOSS source inputs were retrieved from that exact source and
+hashed after the documented UTF-8/CRLF normalization. Only the CI workflow
+differs from the previous edition. Review of its full diff found the same
+provider, native/numerical checks, locked install and receipt, with disposable
+Python/ontology paths moved away from the restored Rust cache. The Julia/R
+commands and their scope remain unchanged. The claim register records this
+assessment before the snapshot is refreshed. C01-C08 remain bounded,
+P01-P06 remain withheld, and this new edition still requires its own official
+render and visual review.
+
+The local Python 3.15.2 cache regression reproduced the old collision, then
+passed both fresh and restored-cache cases after repair. The execution
+environment disconnected before the complete final gates. Exact workflow/test
+SHA-256 values matched the reconstructed bytes; fourteen source fingerprints
+were independently recomputed through the GitHub connector. These are source
+and shell-orchestration checks, not new native, scientific or release acceptance.
+Final-head hosted validation remains required.

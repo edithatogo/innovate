@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "state": "unapproved_working_draft",
-  "software_revision": "512a8662c2f3f87976611aced4fb08374a157eb3",
+  "software_revision": "48579b9a7c6ec929d72fe622488f9a3428df41af",
   "software_version": "0.7.0a1",
   "submission_ready": false,
   "source_sha256": {
@@ -18,12 +18,12 @@
     "rust/crates/innovate-core/Cargo.toml": "e4d86f76917305ec56b55ef441fd0a220fa85008cec8b057132ba58883c5bf48",
     "rust/crates/innovate-tabular/Cargo.toml": "90d243b5711ee151b34584d18c7912f9650e5a56924c04cdbdfdce202032a664",
     "rust/crates/innovate-tabular/src/lib.rs": "d8fae4e66a9862f20eb28689b20b8eb66b5bac09f47927777ba3bbb593d56558",
-    ".github/workflows/ci.yml": "4dccab8e766ceb007c5ab1507900f7dc2ca4ffb63a453e69c542b32955cc3e0e"
+    ".github/workflows/ci.yml": "da4cd73bd897f559c4d7dd79e93084883f45fbfcbe5b5e3873e96825b06707f0"
   },
   "edition_sha256": {
-    "conductor/tracks/research_software_registry_readiness_20260721/joss/paper.md": "d3bcbc8f6089b1e7fdb7f3e677081f48dc361517d19d2df81f10573e804547bb",
+    "conductor/tracks/research_software_registry_readiness_20260721/joss/paper.md": "48582efb4caefabe3345ead604c72d92d9cf14e520cf65559bd0df7d80bfdea4",
     "conductor/tracks/research_software_registry_readiness_20260721/joss/paper.bib": "69ebbb5d1d7a1fe5ef8bb35d51a411573f07441584333e94fd09bf926d00969d",
-    "conductor/tracks/research_software_registry_readiness_20260721/joss/claim-evidence.md": "57b517bd4b03c4e6d4fbd897777b01cac2e2357a90cf97e73f4e57b23ec09808"
+    "conductor/tracks/research_software_registry_readiness_20260721/joss/claim-evidence.md": "fbd1ddfbae1eb92d36add6dc62b7f42c439e56a86ca3f709e64024a17891d679"
   },
   "limitations": [
     "Source hashes bind this scoped assessment, not complete implementation coverage or scientific validity.",

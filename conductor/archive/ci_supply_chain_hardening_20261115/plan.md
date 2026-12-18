@@ -411,3 +411,114 @@ documentation contract tests passed, as did the JOSS snapshot and migration
 policy tests and generated API reference check on Python 3.15.2. The draft
 remains in review. The release command still fails closed with the same 38
 scientific obligations.
+
+## Scorecard issue 56 dependency follow-up — 18 December 2026
+
+Canonical issue: [repository-standards #56](https://github.com/edithatogo/repository-standards/issues/56).
+The existing serializer security candidate [PR #796](https://github.com/edithatogo/innovate/pull/796)
+is the receiving work package. This continuation starts from its exact head
+`db013cab622d4963d045da50eb1ebdb3969e4af2`, with observed main
+`f6fbdd27b62cf6a363fbe0a8d598bd090e47d2c5`. One integrator owns the
+continuation; the test author, documentation writer and independent reviewer
+have bounded roles. The assessed source increment is
+`48579b9a7c6ec929d72fe622488f9a3428df41af`.
+
+Allowed source paths are `.github/workflows/ci.yml`,
+`.github/workflows/security-quality.yml`, `fuzz/Cargo.lock`, the I07
+workflow regression, existing documentation/JOSS freshness records and their
+owning plans, this plan and the single raw Scorecard evidence file. Preserve
+the existing root serializer upgrade, historical reproduction locks, provider
+revisions, native algorithms, required checks and separate scientific/release/
+offline-security holds.
+
+- [x] Capture the current published main report and inventory existing work.
+- [x] Align the active fuzz serializer version/checksum with #796's root lock;
+  add locked fuzz-graph validation and the previously omitted RustSec audit.
+- [x] Reuse #684's bounded I07 cache-isolation fix on this dependency candidate.
+- [x] Re-review the changed documentation inputs before refreshing fingerprints.
+- [~] Complete independent review and exact-head hosted source/lock/native gates.
+- [ ] Receive under ordinary protection, re-measure Scorecard and reconcile
+  issues against the resulting receipts.
+
+### Baseline and three owner actions
+
+The [raw baseline report](scorecard-20261218.json) identifies main
+`f6fbdd27b62cf6a363fbe0a8d598bd090e47d2c5` at
+`2026-12-18T06:10:47Z`, Scorecard v5.3.0, aggregate 7.1. Initial
+retrieval and normal cache revalidation returned the same bytes. It is a live
+retrieval of an existing published report, not a fresh local scan. The raw
+serialization was recovered after the executor disconnected and independently
+verified against its original SHA-256:
+`37f45de0f893001c9c32f94af88410aa8fc903d3af9897b346cad8211735def8`.
+Source: https://api.scorecard.dev/projects/github.com/edithatogo/innovate
+
+1. Finish the serializer security update on #796. Active root and fuzz
+   serde_json 1.0.154 match public advisories RUSTSEC-2026-0649, 0650 and 0659.
+   The root upgrade already exists; this continuation aligns the fuzz lock to
+   1.0.157 and its registry checksum, changing no other fuzz package or edge.
+2. Cover the active fuzz dependency graph in the existing Security and Quality
+   workflow. It now runs `cargo metadata --locked` for the fuzz manifest and
+   `cargo audit --file fuzz/Cargo.lock`, alongside root, games and vendor
+   audits. No new scanner, advisory ignore or workflow permission is added.
+3. Complete the parent dependency transition tracked in
+   [Innovate #806](https://github.com/edithatogo/innovate/issues/806).
+   Root and fuzz retain heapless 0.8.0 via Rstar 0.12.2/0.13.1 and Kairos/Geo.
+   Nine public advisories (RUSTSEC-2026-0574 through 0582) list >=0.9.4 as the
+   patched package range. Those inventory matches do not independently prove
+   reachability. Semver constraints require provider qualification; current
+   Kairos main still retains the Geo/Rstar 0.12 route. The provider integrator
+   owns that transition and Innovate owns accepted-revision consumer checks.
+   This remains open, without an accepted-risk dismissal or speculative pin.
+
+The Chrono unmaintained advisory RUSTSEC-2026-0543 is present in the two
+historical reproduction locks and absent from active root, fuzz, games and
+vendor audit locks. Historical inputs, including their serializer versions,
+retain their exact identities. They may remain visible to aggregate scanners;
+their presence must not be conflated with the active graph.
+
+### Current controls and residual decisions
+
+Current Python and Rust CodeQL analyses on the baseline SHA succeeded in
+[run 50237838863](https://github.com/edithatogo/innovate/actions/runs/50237838863).
+The published Scorecard snapshot predates both completions and reports 5/30
+historical commits checked. Keep the existing SAST integration and remeasure
+after completed receiving analysis; adding a duplicate scanner would not
+repair the historical sample.
+
+Token permissions, dependency pins, dangerous-workflow checks, fuzzing,
+packaging, CI tests and security policy already score 10. Zero mandatory
+human/code-owner approvals remain deliberate. The central repository's
+separate alert-specific Branch-Protection exception does not dismiss an
+Innovate alert. No badge application, contributor requirement, publication,
+signing service or extra fuzz infrastructure is added merely for the score.
+Signed-Releases is inconclusive (-1, no releases found); it does not establish
+unsigned current releases. Existing fuzz campaign #694, Grype draft #693,
+broader draft #684 and the 38 scientific obligations retain their gates.
+
+### Verification receipt and execution boundary
+
+The old I07 shell failed its restored-cache case with the same existing-
+directory error as hosted CI; its fresh case passed. After the repair,
+both inert-tool shell regressions passed under repo-local CPython 3.15.2.
+The shell retains the provider, hash-locked installation, interpreter
+assertion, Cargo target, numerical verifier and result receipt. No actual
+provider/numerical execution is claimed by this harness.
+
+The scoped documentation contract passed with 68 current source inputs,
+and seven contract regressions passed on CPython 3.15.2. Original independent
+review records and all bounded completion flags remain. All fourteen JOSS
+source inputs were independently retrieved and hashed at the assessed source;
+only the CI workflow changed from the preceding edition. The derived Julia/R
+inventory changes only that workflow fingerprint, with its commands unchanged.
+
+The executor disconnected before the complete final gates and local Cargo
+qualification. Verified Rust component downloads are not a successful
+toolchain setup, native build or dependency-graph check. The repaired workflow
+and test were reconstructed with the exact previously tested hashes:
+
+- CI workflow: `da4cd73bd897f559c4d7dd79e93084883f45fbfcbe5b5e3873e96825b06707f0`.
+- I07 test: `86e6dbf9c7cb00e58d9b139ba541034a0529c79b5f7ea5ad92796b398e615562`.
+
+Final-head hosted policy, documentation, locked graph, dependency audit,
+native and required protection checks remain necessary. Queued or missing
+results do not pass. No release, scientific or offline-security gate is waived.
