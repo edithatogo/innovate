@@ -1,5 +1,33 @@
 # Implementation plan
 
+## PR #684 documentation dependency reception — 19 December 2026
+
+- [x] Reconcile this plan when receiving main
+  `6555f4a6c5ef1b8dd83b37639c785c5deb60b65d` from PR #809. Retain the
+  CSS candidate receipt and all earlier integration/review histories without
+  reattributing their results. The integrator owns the workspace/lock conflict
+  resolution and current-head hosted qualification.
+- All fourteen JOSS source files remain byte-identical to immutable source
+  `8e8c04a297e68ddbb7e755b0e1f2f9cb69b2696f`, and all three edition hashes
+  and 71 scientific/pedagogical source hashes remain current. The existing
+  JOSS binding therefore remains accurate; no source or edition fingerprint
+  was changed. Dependency-free consistency checks passed with the available
+  CPython 3.12.16 interpreter as source-identity diagnostics. This does not
+  replace required-runtime, native, browser or final-head hosted checks.
+
+- [x] Validate the combined documentation dependency graph with the pinned
+  Node 26.15.1 and pnpm 12.23.0 in an isolated task workspace. Frozen lock-only
+  installation and normal lock regeneration both passed all 561 supply-chain
+  policy entries without changing the lock bytes. Retain css-what 8.1.0 for
+  both exact-parent overrides, both existing picomatch patches and hashes,
+  and the strict 1,440-minute minimum release age. Full current-head hosted
+  documentation and browser validation remains required.
+- [x] Install all 470 packages with the frozen lock and lifecycle scripts
+  disabled, then pass all 58 Node documentation tests with the verified
+  Node 26.15.1 / CPython 3.15.2 executables. Ordinary selector and SVGO
+  style-inlining checks pass through both consumers on css-what 8.1.0.
+  Package, workspace, lock and patch files remain byte-identical afterward.
+
 ## css-what security candidate — 19 December 2026
 
 - [x] Prepare a narrowly scoped local candidate for Dependabot alerts #197–199
@@ -23,6 +51,83 @@
   insertion conflicts and how to preserve its existing picomatch patches.
   No remote branch was changed by this candidate. Native alert closure,
   deployment and broader track acceptance remain unclaimed.
+
+## PR #684 provider refresh reconciliation — 19 December 2026
+
+- [x] Receive main `63b395c477ebec71dafe1d16397ae518a6cf8bfc` into the
+  previously checked PR head `20ec2e0e485807a50ed5853e82a068b1039b5e9d`.
+  The delegated writer retains ownership of this plan, the scoped review JSON
+  and the three JOSS edition files. Dependency graph resolution, source commits,
+  hosted execution and promotion remain with the integrator.
+- Preserved the provider #806 review alongside the #684 and #796 histories.
+  Reviewed the root Serde 1.0.230 update, unchanged serde_json 1.0.157 setting,
+  direct-state/core/RNG/types/DES provider pins and simulation metadata against
+  the existing Rust guide and Kairos tutorial. The checkpoint namespace and
+  AgentState/network implementations remain unchanged; replay stays limited to
+  the tested runtime. The resolved active graph contains 267 packages and omits
+  the unused ABM spatial closure. Refreshed only reviewed manifest/simulation
+  fingerprints; all 71 source paths are current. The JOSS edition is bound to
+  merged-source commit `8e8c04a297e68ddbb7e755b0e1f2f9cb69b2696f` after
+  comparing all fourteen declared inputs with that immutable Git object.
+  Only the root manifest/lock and core manifest changed relative to the earlier
+  source edition; the previous `e571b563` reassessment remains historical.
+- The restored repo-local CPython 3.15.2 environment passed both source-record
+  checkers and all 50 JOSS-readiness plus seven scoped-review regressions.
+  All fourteen source and three edition fingerprints are current, and the
+  six-section, 1,136-word working-draft structure remains intact.
+- Earlier local and hosted passes remain evidence for their recorded heads.
+  The current provider, installed-consumer and checkpoint compatibility checks
+  must qualify the newly combined source before promotion. No new scientific,
+  human, release or submission acceptance follows from metadata reconciliation.
+
+Validation commands for the provider refresh:
+
+```sh
+.venv-pr684/bin/python scripts/check_scientific_review_contract.py
+.venv-pr684/bin/python scripts/check_joss_readiness.py --json
+.venv-pr684/bin/python -m pytest -q tests/native/test_joss_readiness.py tests/test_scientific_review_contract.py
+```
+
+## PR #684 main reconciliation — 19 December 2026
+
+- [x] Reconcile the documentation and JOSS source records after receiving main
+  `bf6a8fd30e2f71b31d9797f9450f3d2a160e2b24` into PR head
+  `421143483ad12a6277e0362a17cb42470b9704a8`. The delegated documentation
+  writer owns this plan, the scientific/pedagogical review JSON, and the JOSS
+  paper, claim register and source snapshot only. Shared source, locks and
+  promotion remain with the integrator.
+- Preserved both the calendar/Kairos and December serde_json/I07 histories.
+  Reviewed the merged core manifest, Kairos state adapter, native guide,
+  migration ledger and active lock against the existing bounded claims. The
+  guide's event/state ownership wording matches the direct Kairos APIs; the
+  serde_json 1.0.157 requirement and current I07 workflow remain intact. The
+  adopter ledger has 38 required entries and one historical qualification;
+  no current-source scientific or release acceptance is added by this review.
+- The scientific/pedagogical source checker passed for all 71 declared inputs
+  and its seven standard-library regression tests passed under CPython 3.15.2.
+  Existing human-validation and scientific-acceptance flags remain unchanged.
+- Four declared JOSS source inputs change after reconciliation: the active
+  Cargo lock, migration ledger, native guide and core manifest. The JOSS
+  checker first rejected the stale source snapshot at `Cargo.lock`. After
+  the integrator created merged-source commit
+  `e571b563868e9bd701c4f3ff6f587181bf591461`, every one of the fourteen
+  source inputs was compared byte-for-byte with that immutable Git object.
+  The revised edition is bound to it; all fourteen source and three edition
+  hashes pass, with the six-section, 1,136-word working-draft contract intact.
+  Earlier source, PDF and render receipts keep their historical identities.
+- Final validation passed all 50 JOSS-readiness regressions and seven scoped
+  review-contract regressions under the repo-local CPython 3.15.2 environment.
+  This completes source-record reconciliation only. Current-head hosted
+  qualification, official rendering, scientific acceptance, author decisions
+  and submission retain their separate gates.
+
+Final validation commands:
+
+```sh
+.venv-pr684/bin/python scripts/check_scientific_review_contract.py
+.venv-pr684/bin/python scripts/check_joss_readiness.py --json
+.venv-pr684/bin/python -m pytest -q tests/native/test_joss_readiness.py tests/test_scientific_review_contract.py
+```
 
 ## PR #796 manifest review follow-up — 18 December 2026
 
@@ -59,6 +164,28 @@ Validation commands:
 .venv-policy/bin/python scripts/check_scientific_review_contract.py
 .venv-policy/bin/python -m unittest discover -s tests -p test_scientific_review_contract.py -v
 ```
+
+## Calendar dependency review for PR #684
+
+Chat `01a1e448-3a28-7653-a681-cd3fdb41f498` owns the documentation
+review update in the PR #684 worktree
+`/Users/doughnut/.codex/worktrees/innovate-pr671-ci-repair/innovate` from
+`60c0593988f522495bbc867d91db3949c8086f4c`. Scope is this plan and
+`docs/contracts/scientific-pedagogical-review.json`. The hosted docs build
+failed on stale fingerprints for the core module and scenario execution.
+Recheck the existing timestamp and replay claims against the calendar
+implementation before updating the record. The separate accessibility PR
+keeps its own source, browser runs and acceptance.
+
+The integrator reviewed the private calendar adapter, aggregation and scenario
+timestamp diff. UTC bucketing, the weekly anchor, the scenario import contract
+and the distinction between result replay and execution timestamps still match
+the guides. The four affected implementation fingerprints now cover both
+calendar modules as well as the core and scenario files.
+The exact locked Rust temporal suite passed all eight cases.
+On Python 3.15.2 the scoped source checker and seven contract tests passed.
+The frozen pnpm install, 58 content tests, 211-page Astro build, type check,
+and production artifact verification passed locally.
 
 ## PR #671 source-review follow-up — 17 November 2026
 
@@ -300,3 +427,31 @@ retains the 15 November implementation and verification history. This active
 successor carries DOC-01–08 and their unfinished acceptance after upstream #656
 archived the earlier directory. Archival is not browser, publication or scientific
 completion.
+
+## Offline SAST diagnostic privacy, 19 November 2026
+
+Chat `01a1e448-3a28-7653-a681-cd3fdb41f498` owns the active diagnostic-output
+repair in the PR #684 worktree at `12c58c52ca2caed38ad54b93e562c5c0f9a1d4a2`.
+Scope is the API checker, API reference generator, production documentation
+verifier, native benchmark CLI, and derived API manifest. The next operation
+is focused validation and an exact hosted rescan.
+
+Hosted diagnostic run `44423558250` scanned 174 non-Rust sources without
+parser errors and reported nine Python findings. Seven are in the four active
+scripts. Use fixed console outcomes and retain the existing structured report
+files and failure statuses. Two findings are in hash-bound JOSS PDF setup
+source evidence from #662. Keep the attested bytes and their original receipts.
+
+The three documentation contract test modules passed on Python 3.15.2.
+API generation and exact artifact verification, Ruff and repository-policy
+checks passed. The initial benchmark test run required an installed native
+wheel. Build it in scratch with Rust 1.100.0 and run the same affected benchmark
+cases through the installed package. The four CLI changes preserve detailed
+file receipts and exit outcomes. Console output carries only qualification
+status and the existing separation from native and live deployment evidence.
+
+Run `44424922110` rechecked all 174 non-Rust files. Six active findings
+cleared. The other active finding points to the duplicate benchmark receipt
+error, which included the caller's output path. Keep the refusal to overwrite
+and the original benchmark count summary. Report the duplicate with a fixed
+message. Both hash-bound JOSS findings remain.
