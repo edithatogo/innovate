@@ -441,3 +441,19 @@ validation, not configuration failures or passing evidence. The dedicated
 read-only hosted validator is intended to check local repository configuration
 with `--no-global`; it does not resolve or evaluate top-level inherited presets.
 It is deliberately not a required context because its triggers are path-filtered.
+
+## PR #690 review repair — 17 December 2026
+
+Bounded follow-up at `60fce5f196deec98493647f5b4a31858e57d6b51`: remove the
+new duplicate Dependabot version-update schedule and supply a scoped flat config
+for the proposed ESLint 10.8.0 hook. Existing hooks and all security, scientific
+and release gates remain enabled. Current Renovate PRs, including the active
+GitHub Actions group #742, establish the existing version-update owner's activity;
+this source change does not alter GitHub alerts or security-update settings.
+
+ESLint 10.8.0 passed on the owned JavaScript files under `docs/astro-site`, the
+workflow tests and the new config. The hook accepts those same JavaScript paths,
+leaving TypeScript to its existing tooling. With repo-local Python 3.15.2, the
+repository-policy checker and all 21 policy regression tests passed. Live settings
+were not checked by that local command. Required hosted checks remain pending on
+the resulting repair commit. Historical receipts above are unchanged.
