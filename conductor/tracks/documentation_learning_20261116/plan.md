@@ -2,7 +2,7 @@
 
 ## PR #684 provider refresh reconciliation — 19 December 2026
 
-- [~] Receive main `63b395c477ebec71dafe1d16397ae518a6cf8bfc` into the
+- [x] Receive main `63b395c477ebec71dafe1d16397ae518a6cf8bfc` into the
   previously checked PR head `20ec2e0e485807a50ed5853e82a068b1039b5e9d`.
   The delegated writer retains ownership of this plan, the scoped review JSON
   and the three JOSS edition files. Dependency graph resolution, source commits,
@@ -14,12 +14,27 @@
   AgentState/network implementations remain unchanged; replay stays limited to
   the tested runtime. The resolved active graph contains 267 packages and omits
   the unused ABM spatial closure. Refreshed only reviewed manifest/simulation
-  fingerprints; all 71 source paths are current. The final JOSS edition awaits
-  the integrator's immutable merged-source commit.
+  fingerprints; all 71 source paths are current. The JOSS edition is bound to
+  merged-source commit `8e8c04a297e68ddbb7e755b0e1f2f9cb69b2696f` after
+  comparing all fourteen declared inputs with that immutable Git object.
+  Only the root manifest/lock and core manifest changed relative to the earlier
+  source edition; the previous `e571b563` reassessment remains historical.
+- The restored repo-local CPython 3.15.2 environment passed both source-record
+  checkers and all 50 JOSS-readiness plus seven scoped-review regressions.
+  All fourteen source and three edition fingerprints are current, and the
+  six-section, 1,136-word working-draft structure remains intact.
 - Earlier local and hosted passes remain evidence for their recorded heads.
   The current provider, installed-consumer and checkpoint compatibility checks
   must qualify the newly combined source before promotion. No new scientific,
   human, release or submission acceptance follows from metadata reconciliation.
+
+Validation commands for the provider refresh:
+
+```sh
+.venv-pr684/bin/python scripts/check_scientific_review_contract.py
+.venv-pr684/bin/python scripts/check_joss_readiness.py --json
+.venv-pr684/bin/python -m pytest -q tests/native/test_joss_readiness.py tests/test_scientific_review_contract.py
+```
 
 ## PR #684 main reconciliation — 19 December 2026
 

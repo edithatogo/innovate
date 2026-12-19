@@ -23,7 +23,7 @@ bibliography: paper.bib
 > metadata are provisional, copied from the repository's citation record.
 > Research-use evidence, declarations, scientific qualification and release
 > acceptance remain outstanding. This draft describes development version
-> 0.7.0a1 at commit `e571b563868e9bd701c4f3ff6f587181bf591461`.
+> 0.7.0a1 at commit `8e8c04a297e68ddbb7e755b0e1f2f9cb69b2696f`.
 
 # Summary
 
