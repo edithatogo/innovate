@@ -27,7 +27,7 @@ jobs:
       pull-requests: write
     steps:
       - name: Harden the runner (Audit all outbound calls)
-        uses: step-security/harden-runner@1d88384fd173af6ecb012dfd0264a306b711241a # v2.22.4
+        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
         with:
           egress-policy: audit
 
@@ -45,7 +45,7 @@ jobs:
     timeout-minutes: 15
     steps:
       - name: Harden the runner (Audit all outbound calls)
-        uses: step-security/harden-runner@1d88384fd173af6ecb012dfd0264a306b711241a # v2.22.4
+        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
         with:
           egress-policy: audit
 
@@ -61,6 +61,10 @@ jobs:
         run: cargo audit --file Cargo.lock
       - name: Scan the games Rust lock
         run: cargo audit --file rust/crates/innovate-games/Cargo.lock
+      - name: Verify the locked fuzz dependency graph
+        run: cargo metadata --locked --manifest-path fuzz/Cargo.toml --format-version 1 > "$RUNNER_TEMP/innovate-fuzz-metadata.json"
+      - name: Scan the fuzz Rust lock
+        run: cargo audit --file fuzz/Cargo.lock
       - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2
       - name: Check the vendored advisory inventory
         run: |
@@ -71,12 +75,12 @@ jobs:
       - name: Audit vendored upstream crate versions
         run: cargo audit --file rust/vendor/Cargo.lock
       - name: Enforce cargo-deny supply-chain policy
-        uses: EmbarkStudios/cargo-deny-action@3c6349835b2b7b196a839186cb8b78e02f7b5f25 # v2.1.1
+        uses: EmbarkStudios/cargo-deny-action@17aeb3c839e42274e2b8adf721c8c65edfdc74dd # v2.1.3
         with:
           command: check
           arguments: --all-features --locked
       - name: Enforce banned dependencies in the games workspace
-        uses: EmbarkStudios/cargo-deny-action@3c6349835b2b7b196a839186cb8b78e02f7b5f25 # v2.1.1
+        uses: EmbarkStudios/cargo-deny-action@17aeb3c839e42274e2b8adf721c8c65edfdc74dd # v2.1.3
         with:
           manifest-path: rust/crates/innovate-games/Cargo.toml
           arguments: --all-features --locked
@@ -92,7 +96,7 @@ jobs:
       security-events: write
     steps:
       - name: Harden the runner (Audit all outbound calls)
-        uses: step-security/harden-runner@1d88384fd173af6ecb012dfd0264a306b711241a # v2.22.4
+        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
         with:
           egress-policy: audit
 
@@ -112,7 +116,7 @@ jobs:
     timeout-minutes: 15
     steps:
       - name: Harden the runner (Audit all outbound calls)
-        uses: step-security/harden-runner@1d88384fd173af6ecb012dfd0264a306b711241a # v2.22.4
+        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
         with:
           egress-policy: audit
 
@@ -156,6 +160,8 @@ jobs:
           rm -f poutine-report.txt
       - name: Test repository policy drift detection
         run: .venv-policy/bin/python -m unittest discover -s tests/workflows -p 'test_repository_policy.py' -v
+      - name: Test I07 cache isolation
+        run: .venv-policy/bin/python -m unittest discover -s tests/workflows -p 'test_i07_replay_isolation.py' -v
       - name: Test fail-closed release workflow controls
         run: .venv-policy/bin/python -m unittest discover -s tests/workflows -p 'test_release_workflows.py' -v
       - name: Lint repository policy tooling
@@ -205,7 +211,7 @@ jobs:
     timeout-minutes: 60
     steps:
       - name: Harden the runner (Audit all outbound calls)
-        uses: step-security/harden-runner@1d88384fd173af6ecb012dfd0264a306b711241a # v2.22.4
+        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
         with:
           egress-policy: audit
 

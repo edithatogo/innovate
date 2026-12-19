@@ -30,7 +30,7 @@ jobs:
     timeout-minutes: 15
     steps:
       - name: Harden the runner (Audit all outbound calls)
-        uses: step-security/harden-runner@1d88384fd173af6ecb012dfd0264a306b711241a # v2.22.4
+        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
         with:
           egress-policy: audit
 
@@ -42,4 +42,4 @@ jobs:
           # Renovate 44.239.0 supports ^24.11.0 or ^26.13.0.
           node-version: 24.22.1
       - name: Validate the local repository configuration
-        run: npx --yes --package=renovate@44.243.2 renovate-config-validator --strict --no-global .github/renovate.json
+        run: npx --yes --package=renovate@44.258.1 renovate-config-validator --strict --no-global .github/renovate.json

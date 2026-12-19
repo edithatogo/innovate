@@ -1,7 +1,7 @@
 # JOSS working-draft claim register
 
-Edition: 18 November 2026; source baseline
-`20fe0b41b815bc926fc3d61b9672c3d4b2feb289`; development version `0.7.0a1`.
+Edition dated 18 December 2026. Source baseline
+`48579b9a7c6ec929d72fe622488f9a3428df41af` and development version `0.7.0a1`.
 Applies to [paper.md](paper.md) and [paper.bib](paper.bib), not the legacy
 manuscript or an eventual submitted version. Relevant input bytes and this
 manuscript edition are identified in [source-snapshot.json](source-snapshot.json).
@@ -30,6 +30,123 @@ Hash equality preserves identity, not truth or scientific acceptance.
 | P04 | More than six months of publicly available iterative development has been established for submission | Public availability and development chronology with releases/issues/PRs and dates; a repository creation timestamp alone is insufficient. |
 | P05 | Author list, affiliation, funding, conflicts, rights and human AI review are confirmed | Authors' own factual declarations. The current metadata are provisional; this draft cannot attest on their behalf. |
 | P06 | SWH archival, RRID approval, JOSS submission/acceptance or archive DOI is complete | Actual provider/editorial records and identifier resolution under [readiness.json](../readiness.json). Local validation and structurally plausible identifiers are insufficient. |
+
+## CI and active-fuzz dependency reassessment on 18 December 2026
+
+The reviewed source is `48579b9a7c6ec929d72fe622488f9a3428df41af`, extending PR #796.
+All fourteen declared source inputs were retrieved at that immutable revision
+and their normalized UTF-8 hashes recomputed. Relative to the 17 December
+edition, only `.github/workflows/ci.yml` changes. Its I07 step now places the
+temporary Python environment and staged ontology in a unique runner temporary
+directory. Provider identity, locked dependency installation, interpreter
+assertion, numerical-verifier arguments, Cargo target and output receipt remain
+unchanged. The existing Julia/R commands and their qualification limits are
+unchanged.
+
+The separate active fuzz lock now uses the same serde_json 1.0.157 version and
+registry checksum as the active root lock. The Security and Quality workflow
+adds locked fuzz-graph validation and its previously omitted RustSec audit.
+Neither change alters a declared scientific implementation or supplies new
+numerical, empirical, release, author or provider acceptance. Historical
+reproduction inputs retain their exact prior bytes.
+
+C01-C08 retain their bounded wording; P01-P06 remain withheld and all 38
+migration obligations remain required. Two local inert-tool shell regressions
+passed on CPython 3.15.2 before the executor outage. The I07 workflow and test
+were reconstructed with matching recorded SHA-256 values. The final source
+still requires its hosted checks; no post-outage native or Cargo execution is
+claimed. This edition needs its own official render and visual review.
+
+## Serde JSON dependency reassessment on 17 December 2026
+
+The active workspace manifest and Cargo lock update serde_json from 1.0.154
+to 1.0.157. Comparison of all fourteen tracked source inputs found only those
+two inputs changed. C01 and C06 retain their architecture, dependency-reuse
+and provider-acceptance limits: a serializer patch does not establish native
+or scientific qualification. C02, C05 and C07 retain their inventory, IPC,
+binding and model-validation limits because their supporting implementation
+and ledger inputs are unchanged. The two historical Cargo manifests changed
+by the updater are restored to their recorded base contents; their old test
+and evidence receipts are not attributed to the new dependency.
+
+C01–C08 retain their bounded wording and P01–P06 remain withheld. All 38
+migration obligations remain required. Current-head native build, test and
+security Actions must still qualify the dependency update. Historical PDF
+and render receipts retain their original identities; this edition still
+requires its own official render and visual review.
+
+[PR #796](https://github.com/edithatogo/innovate/pull/796) assesses source commit
+`512a8662c2f3f87976611aced4fb08374a157eb3`. The unchanged tracked inputs were compared byte-for-byte
+using their normalized UTF-8 SHA-256 fingerprints.
+
+## Actions dependency reassessment on 27 November 2026
+
+The reviewed native CI workflow updates the pinned Harden Runner and
+tool-installer actions. The existing native test matrix, commands and
+acceptance conditions remain in effect. The other thirteen source
+fingerprints match the previous assessment. The claim dispositions retain
+their existing scope. [PR #711](https://github.com/edithatogo/innovate/pull/711)
+
+## Zizmor dependency reassessment on 26 November 2026
+
+The manifest updates the development-only Zizmor pin to `1.33.1`. The
+runtime dependency declarations and the other thirteen reviewed inputs
+match the previous assessment. The locked tool produced the same workflow
+audit result as `1.32.0` with the repository's existing configuration.
+The existing claim and evidence dispositions still apply.
+[PR #719](https://github.com/edithatogo/innovate/pull/719)
+
+## Ruff dependency reassessment on 26 November 2026
+
+The manifest changes the development-only Ruff pin to `0.17.6`, leaving
+the runtime dependency declarations and the other thirteen reviewed inputs
+as recorded. The locked install, lint and formatting checks passed on
+Python `3.15.2`. The existing claim and evidence dispositions still apply.
+[PR #710](https://github.com/edithatogo/innovate/pull/710)
+
+## Notebook hook dependency reassessment on 26 November 2026
+
+The notebook hook update changes one of the fourteen reviewed inputs. The
+manifest raises the development-only pin to `0.9.2`. The lock retains the
+tool's dependency on `nbformat`, and the runtime dependency declarations
+match the previous assessment. On Python `3.15.2`, the repository hook
+preserved notebook source and removed execution output and empty cells.
+C01–C08 and P01–P06 retain their existing scope. Registry outcomes and
+submission remain pending. The PDF receipt identifies its earlier edition.
+[PR #708](https://github.com/edithatogo/innovate/pull/708)
+
+## Source reassessment on 26 November 2026
+
+The [dependency follow-up](https://github.com/edithatogo/innovate/commit/55221e232836b5b3ab78543e3ee7bbe7d6f5c4f1)
+changes three of the fourteen reviewed inputs. The core manifest replaces
+Chrono with Jiff for calendar and scenario timestamps. The workspace manifest
+and lock select the vendored Polars Arrow and compute backport while retaining
+the five workspace members and the standalone games crate.
+
+C01 and C06 retain their Rust ownership, dependency reuse and registry
+publication limits. C05 retains its copying IPC, table validation and binding
+limits. The native calendar tests cover expanded Gregorian years, leap-second
+labels and fixed-offset UTC bucketing. The Rust IPC and installed Python checks
+exercise the affected interchange profile. C07 retains its model-time-grid
+and untrusted-input limits. The ledger still requires all 38 obligations.
+P01–P06 remain pending, and the render receipt remains tied to its earlier
+edition. [Dependency qualification](../../../archive/ci_supply_chain_hardening_20261115/plan.md#innovate-696-chrono-remediation--26-november-2026)
+
+## Source reassessment on 21 November 2026
+
+The [T17.10 consumer candidate](https://github.com/edithatogo/innovate/pull/696)
+at `5096bd3519a3a9503fefaf70af4da86656b11d3b` changes three
+of the fourteen inputs reviewed on 18 November. The other eleven match their
+recorded fingerprints.
+
+| Input | Claim disposition |
+| --- | --- |
+| `Cargo.lock` and `rust/crates/innovate-core/Cargo.toml` | The core now links the extracted native demand implementation through the local `innovate-demand` package. C01 and C06 retain their architecture and dependency scope. |
+| `.github/workflows/ci.yml` | The Linux job exercises the standalone pricing case and checks its dependency closure. The workflow declaration provides no receiving-head, research-use or release result. |
+
+The displayed source identity follows this review. The existing render receipt
+belongs to its dated source, and current rendering, author and release
+decisions are pending.
 
 ## Source-to-claim reassessment: 18 November 2026
 
