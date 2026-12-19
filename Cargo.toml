@@ -13,7 +13,7 @@ repository = "https://github.com/edithatogo/innovate"
 [workspace.dependencies]
 innovate-core = { path = "rust/crates/innovate-core", version = "0.7.0-alpha.1" }
 serde = { version = "=1.0.229", features = ["derive"] }
-serde_json = { version = "=1.0.154", features = ["float_roundtrip"] }
+serde_json = { version = "=1.0.157", features = ["float_roundtrip"] }
 
 [patch.crates-io]
 polars-arrow = { path = "rust/vendor/polars-arrow-0.55.2" }

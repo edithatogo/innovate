@@ -1,5 +1,41 @@
 # Implementation plan
 
+## PR #796 manifest review follow-up — 18 December 2026
+
+- Scope: refresh the source-review record for the existing serde_json security
+  update. Base: PR #796 head `db013cab622d4963d045da50eb1ebdb3969e4af2`;
+  comparison main: `f6fbdd27b62cf6a363fbe0a8d598bd090e47d2c5`.
+  The delegated writer owns only `docs/contracts/scientific-pedagogical-review.json`
+  and this plan. Shared CI, locks, manuscript evidence and promotion remain with
+  the existing integrator.
+- Reproduced the review-record failure: the only stale declared source was
+  `Cargo.toml`. Independently compared the complete manifest with the immutable
+  main copy returned by GitHub. Its sole change is the exact serde_json version,
+  1.0.154 to 1.0.157; `float_roundtrip`, workspace members and exclusions, local
+  paths, patches, toolchain requirement and profiles remain unchanged.
+- Re-read the Rust guide and relevant crate manifests. The five explicit root
+  members plus the demand path dependency still match the guide; standalone
+  games retains its own workspace and locked test command. No guide prose, scientific
+  claim, historical review or completion flag was changed. Refreshed only the
+  reviewed manifest fingerprint and appended a source-scoped verification note.
+- The seven scientific-review contract regressions passed with repo-local
+  CPython 3.15.2. The preliminary failure was observed with Python 3.12.16;
+  it is not a claim of testing in the required runtime. The final source-review
+  gate passed with all 68 declared inputs current; all seven regression tests
+  passed again with CPython 3.15.2 after the metadata edit.
+- This follow-up does not exercise native serialization, numerical behavior,
+  installed consumers, browser/reader tasks or release acceptance. Existing
+  scientific, security, release and deployment gates retain their own evidence
+  requirements; historical independent review remains bound to its original
+  revisions.
+
+Validation commands:
+
+```sh
+.venv-policy/bin/python scripts/check_scientific_review_contract.py
+.venv-policy/bin/python -m unittest discover -s tests -p test_scientific_review_contract.py -v
+```
+
 ## PR #671 source-review follow-up — 17 November 2026
 
 - Final source-to-claim discrepancy: the Browser quality table still advertised version-selector interactions after removal of the selector. Verified the maintained browser spec asserts selector absence and tests current navigation, retirement routes and keyboard search, then corrected the claim and its 66-input scientific-review fingerprint. The previous exact-head 164/164 browser run stays scoped to 1771dffb; the amended guide needs its own hosted qualification. No native or scientific acceptance claim was added.

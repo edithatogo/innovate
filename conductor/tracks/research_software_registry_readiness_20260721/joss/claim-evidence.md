@@ -1,7 +1,7 @@
 # JOSS working-draft claim register
 
-Edition dated 26 November 2026. Source baseline
-`62328bd07c3ab904f5d560a3301540eb62c7a1e8` and development version `0.7.0a1`.
+Edition dated 18 December 2026. Source baseline
+`48579b9a7c6ec929d72fe622488f9a3428df41af` and development version `0.7.0a1`.
 Applies to [paper.md](paper.md) and [paper.bib](paper.bib), not the legacy
 manuscript or an eventual submitted version. Relevant input bytes and this
 manuscript edition are identified in [source-snapshot.json](source-snapshot.json).
@@ -30,6 +30,54 @@ Hash equality preserves identity, not truth or scientific acceptance.
 | P04 | More than six months of publicly available iterative development has been established for submission | Public availability and development chronology with releases/issues/PRs and dates; a repository creation timestamp alone is insufficient. |
 | P05 | Author list, affiliation, funding, conflicts, rights and human AI review are confirmed | Authors' own factual declarations. The current metadata are provisional; this draft cannot attest on their behalf. |
 | P06 | SWH archival, RRID approval, JOSS submission/acceptance or archive DOI is complete | Actual provider/editorial records and identifier resolution under [readiness.json](../readiness.json). Local validation and structurally plausible identifiers are insufficient. |
+
+## CI and active-fuzz dependency reassessment on 18 December 2026
+
+The reviewed source is `48579b9a7c6ec929d72fe622488f9a3428df41af`, extending PR #796.
+All fourteen declared source inputs were retrieved at that immutable revision
+and their normalized UTF-8 hashes recomputed. Relative to the 17 December
+edition, only `.github/workflows/ci.yml` changes. Its I07 step now places the
+temporary Python environment and staged ontology in a unique runner temporary
+directory. Provider identity, locked dependency installation, interpreter
+assertion, numerical-verifier arguments, Cargo target and output receipt remain
+unchanged. The existing Julia/R commands and their qualification limits are
+unchanged.
+
+The separate active fuzz lock now uses the same serde_json 1.0.157 version and
+registry checksum as the active root lock. The Security and Quality workflow
+adds locked fuzz-graph validation and its previously omitted RustSec audit.
+Neither change alters a declared scientific implementation or supplies new
+numerical, empirical, release, author or provider acceptance. Historical
+reproduction inputs retain their exact prior bytes.
+
+C01-C08 retain their bounded wording; P01-P06 remain withheld and all 38
+migration obligations remain required. Two local inert-tool shell regressions
+passed on CPython 3.15.2 before the executor outage. The I07 workflow and test
+were reconstructed with matching recorded SHA-256 values. The final source
+still requires its hosted checks; no post-outage native or Cargo execution is
+claimed. This edition needs its own official render and visual review.
+
+## Serde JSON dependency reassessment on 17 December 2026
+
+The active workspace manifest and Cargo lock update serde_json from 1.0.154
+to 1.0.157. Comparison of all fourteen tracked source inputs found only those
+two inputs changed. C01 and C06 retain their architecture, dependency-reuse
+and provider-acceptance limits: a serializer patch does not establish native
+or scientific qualification. C02, C05 and C07 retain their inventory, IPC,
+binding and model-validation limits because their supporting implementation
+and ledger inputs are unchanged. The two historical Cargo manifests changed
+by the updater are restored to their recorded base contents; their old test
+and evidence receipts are not attributed to the new dependency.
+
+C01–C08 retain their bounded wording and P01–P06 remain withheld. All 38
+migration obligations remain required. Current-head native build, test and
+security Actions must still qualify the dependency update. Historical PDF
+and render receipts retain their original identities; this edition still
+requires its own official render and visual review.
+
+[PR #796](https://github.com/edithatogo/innovate/pull/796) assesses source commit
+`512a8662c2f3f87976611aced4fb08374a157eb3`. The unchanged tracked inputs were compared byte-for-byte
+using their normalized UTF-8 SHA-256 fingerprints.
 
 ## Actions dependency reassessment on 27 November 2026
 
