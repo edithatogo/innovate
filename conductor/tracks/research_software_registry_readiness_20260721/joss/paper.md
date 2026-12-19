@@ -15,7 +15,7 @@ authors:
 affiliations:
   - name: Victoria University of Wellington
     index: 1
-date: 18 November 2026
+date: 18 December 2026
 bibliography: paper.bib
 ---
 
@@ -23,7 +23,7 @@ bibliography: paper.bib
 > metadata are provisional, copied from the repository's citation record.
 > Research-use evidence, declarations, scientific qualification and release
 > acceptance remain outstanding. This draft describes development version
-> 0.7.0a1 at commit `084c31fc3cbb7eeb50d46429f3135db28d48c7b6`.
+> 0.7.0a1 at commit `48579b9a7c6ec929d72fe622488f9a3428df41af`.
 
 # Summary
 

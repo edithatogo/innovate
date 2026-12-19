@@ -4,7 +4,7 @@ COPY --from=rust-toolchain /usr/local/cargo /usr/local/cargo
 COPY --from=rust-toolchain /usr/local/rustup /usr/local/rustup
 ENV CARGO_HOME=/usr/local/cargo RUSTUP_HOME=/usr/local/rustup
 ENV PATH=/usr/local/cargo/bin:$PATH
-COPY --from=ghcr.io/astral-sh/uv:latest@sha256:d3b601f0c7b118bc1753febf7c41cc80981df678445e0254284eecf84db79a7d /uv /bin/uv
+COPY --from=ghcr.io/astral-sh/uv:latest@sha256:63f073253f2826c7776cfd6072c08003422c4ada0ed87c7edc734ad2358f2c7f /uv /bin/uv
 RUN apt-get update && apt-get install -y --no-install-recommends build-essential pkg-config && rm -rf /var/lib/apt/lists/*
 WORKDIR /app
 COPY pyproject.toml uv.lock Cargo.toml Cargo.lock README.md LICENSE THIRD-PARTY-LICENSES ./
@@ -19,7 +19,7 @@ COPY rust/ rust/
 ENV CARGO_BUILD_JOBS=2
 RUN cargo build --locked --release -p innovate-core --bin innovate-remote-worker
 
-FROM debian:trixie-slim@sha256:a72b4433de1cf7d6bae0c4cee74d0547f58601a643b3375f070c51600d63b6b2 AS remote-worker
+FROM debian:trixie-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0 AS remote-worker
 COPY --from=remote-worker-build /app/LICENSE /usr/local/share/doc/innovate/LICENSE
 COPY --from=remote-worker-build /app/THIRD-PARTY-LICENSES /usr/local/share/doc/innovate/THIRD-PARTY-LICENSES
 COPY --from=remote-worker-build /app/target/release/innovate-remote-worker /usr/local/bin/

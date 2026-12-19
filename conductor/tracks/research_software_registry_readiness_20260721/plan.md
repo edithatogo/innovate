@@ -401,3 +401,60 @@ Under the existing CPython 3.15.2 repair environment,
 source and three edition inputs valid. It retains `submission_ready: false`,
 `scientific_qualification_performed: false` and `git_revision_verified: false`.
 No provider submission, scientific release hold or author declaration changes.
+
+## PR #796 bounded dependency follow-up — 17 December 2026
+
+Base reviewed: `512a8662c2f3f87976611aced4fb08374a157eb3`. The allowed changes for this
+follow-up are the current JOSS paper/claim/snapshot metadata and this plan, plus the two historical Cargo manifests restored to their base contents.
+Historical evidence, release gates and author/provider states remain unchanged.
+
+The active workspace manifest and Cargo lock update serde_json from 1.0.154
+to 1.0.157. Comparison of all fourteen tracked source inputs found only those
+two inputs changed. C01 and C06 retain their architecture, dependency-reuse
+and provider-acceptance limits: a serializer patch does not establish native
+or scientific qualification. C02, C05 and C07 retain their inventory, IPC,
+binding and model-validation limits because their supporting implementation
+and ledger inputs are unchanged. The two historical Cargo manifests changed
+by the updater are restored to their recorded base contents; their old test
+and evidence receipts are not attributed to the new dependency.
+
+C01–C08 retain their bounded wording and P01–P06 remain withheld. All 38
+migration obligations remain required. Current-head native build, test and
+security Actions must still qualify the dependency update. Historical PDF
+and render receipts retain their original identities; this edition still
+requires its own official render and visual review.
+
+Validation observed: all fourteen source fingerprints were independently
+recomputed from the exact PR head; 2 inputs differ from the previous
+snapshot. The changed supporting text and claim dispositions were reviewed
+before updating the fingerprints. No native build, runtime,
+scientific qualification, official PDF render or current-head hosted pass is
+claimed by this metadata follow-up. Those applicable checks remain required
+before merge or release; pending scientific acceptance remains pending.
+
+## PR #796 CI and active-fuzz source follow-up — 18 December 2026
+
+The bounded follow-up starts at `db013cab622d4963d045da50eb1ebdb3969e4af2`
+and assesses immutable source `48579b9a7c6ec929d72fe622488f9a3428df41af`.
+The existing dependency work package also carries the I07 cache-isolation
+repair already proposed in #684, active fuzz serializer lock alignment and
+the omitted fuzz dependency audit. Historical inputs and scientific gates
+are unchanged.
+
+All fourteen JOSS source inputs were retrieved from that exact source and
+hashed after the documented UTF-8/CRLF normalization. Only the CI workflow
+differs from the previous edition. Review of its full diff found the same
+provider, native/numerical checks, locked install and receipt, with disposable
+Python/ontology paths moved away from the restored Rust cache. The Julia/R
+commands and their scope remain unchanged. The claim register records this
+assessment before the snapshot is refreshed. C01-C08 remain bounded,
+P01-P06 remain withheld, and this new edition still requires its own official
+render and visual review.
+
+The local Python 3.15.2 cache regression reproduced the old collision, then
+passed both fresh and restored-cache cases after repair. The execution
+environment disconnected before the complete final gates. Exact workflow/test
+SHA-256 values matched the reconstructed bytes; fourteen source fingerprints
+were independently recomputed through the GitHub connector. These are source
+and shell-orchestration checks, not new native, scientific or release acceptance.
+Final-head hosted validation remains required.

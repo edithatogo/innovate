@@ -1,5 +1,74 @@
 # Implementation plan
 
+## PR #684 main reconciliation — 19 December 2026
+
+- [~] Reconcile the documentation and JOSS source records after receiving main
+  `bf6a8fd30e2f71b31d9797f9450f3d2a160e2b24` into PR head
+  `421143483ad12a6277e0362a17cb42470b9704a8`. The delegated documentation
+  writer owns this plan, the scientific/pedagogical review JSON, and the JOSS
+  paper, claim register and source snapshot only. Shared source, locks and
+  promotion remain with the integrator.
+- Preserved both the calendar/Kairos and December serde_json/I07 histories.
+  Reviewed the merged core manifest, Kairos state adapter, native guide,
+  migration ledger and active lock against the existing bounded claims. The
+  guide's event/state ownership wording matches the direct Kairos APIs; the
+  serde_json 1.0.157 requirement and current I07 workflow remain intact. The
+  adopter ledger has 38 required entries and one historical qualification;
+  no current-source scientific or release acceptance is added by this review.
+- The scientific/pedagogical source checker passed for all 71 declared inputs
+  and its seven standard-library regression tests passed under CPython 3.15.2.
+  Existing human-validation and scientific-acceptance flags remain unchanged.
+- Four declared JOSS source inputs change after reconciliation: the active
+  Cargo lock, migration ledger, native guide and core manifest. The JOSS
+  checker correctly rejects the stale source snapshot at `Cargo.lock`.
+  Bind the revised edition to the integrator's immutable merged-source commit
+  after it exists, then verify all source and edition hashes before pushing.
+  Earlier source, PDF and render receipts keep their historical identities.
+
+Validation commands used the installed CPython 3.15.2 interpreter:
+
+```sh
+python scripts/check_scientific_review_contract.py
+python -m unittest discover -s tests -p test_scientific_review_contract.py -v
+python scripts/check_joss_readiness.py --json
+```
+
+## PR #796 manifest review follow-up — 18 December 2026
+
+- Scope: refresh the source-review record for the existing serde_json security
+  update. Base: PR #796 head `db013cab622d4963d045da50eb1ebdb3969e4af2`;
+  comparison main: `f6fbdd27b62cf6a363fbe0a8d598bd090e47d2c5`.
+  The delegated writer owns only `docs/contracts/scientific-pedagogical-review.json`
+  and this plan. Shared CI, locks, manuscript evidence and promotion remain with
+  the existing integrator.
+- Reproduced the review-record failure: the only stale declared source was
+  `Cargo.toml`. Independently compared the complete manifest with the immutable
+  main copy returned by GitHub. Its sole change is the exact serde_json version,
+  1.0.154 to 1.0.157; `float_roundtrip`, workspace members and exclusions, local
+  paths, patches, toolchain requirement and profiles remain unchanged.
+- Re-read the Rust guide and relevant crate manifests. The five explicit root
+  members plus the demand path dependency still match the guide; standalone
+  games retains its own workspace and locked test command. No guide prose, scientific
+  claim, historical review or completion flag was changed. Refreshed only the
+  reviewed manifest fingerprint and appended a source-scoped verification note.
+- The seven scientific-review contract regressions passed with repo-local
+  CPython 3.15.2. The preliminary failure was observed with Python 3.12.16;
+  it is not a claim of testing in the required runtime. The final source-review
+  gate passed with all 68 declared inputs current; all seven regression tests
+  passed again with CPython 3.15.2 after the metadata edit.
+- This follow-up does not exercise native serialization, numerical behavior,
+  installed consumers, browser/reader tasks or release acceptance. Existing
+  scientific, security, release and deployment gates retain their own evidence
+  requirements; historical independent review remains bound to its original
+  revisions.
+
+Validation commands:
+
+```sh
+.venv-policy/bin/python scripts/check_scientific_review_contract.py
+.venv-policy/bin/python -m unittest discover -s tests -p test_scientific_review_contract.py -v
+```
+
 ## Calendar dependency review for PR #684
 
 Chat `01a1e448-3a28-7653-a681-cd3fdb41f498` owns the documentation
