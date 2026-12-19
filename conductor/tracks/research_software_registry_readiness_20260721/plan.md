@@ -351,3 +351,35 @@ SHA-256 values matched the reconstructed bytes; fourteen source fingerprints
 were independently recomputed through the GitHub connector. These are source
 and shell-orchestration checks, not new native, scientific or release acceptance.
 Final-head hosted validation remains required.
+
+## Dependency source supplement — Innovate #806, 19 December 2026
+
+This source-to-claim reassessment follows the narrow 22 November input
+supplement procedure. It reviews the consumer refresh from
+`bf6a8fd30e2f71b31d9797f9450f3d2a160e2b24` to accepted Kairos provider
+`7f0cbe78fe18b792a8d3342d9075c6d26ce72465`. The root Serde requirement
+becomes 1.0.230; all five declared Kairos revisions change together, and
+Cargo regenerates the active root/fuzz dependency graphs normally.
+
+The three JOSS inputs reassessed here are `Cargo.toml`, `Cargo.lock` and
+`rust/crates/innovate-core/Cargo.toml`. C01 and C06 retain Rust scientific
+ownership, dependency reuse and bounded provider evidence. The explicit
+workspace members plus demand path member, isolated games workspace,
+vendored patches, compiler requirement, profiles, serializer behavior
+configuration and unpublished core remain unchanged. Unchanged inventory,
+implementation and ledger sources preserve C02, C05 and C07.
+
+Only the three corresponding `source_sha256` entries are refreshed.
+`software_revision = 48579b9a7c6ec929d72fe622488f9a3428df41af`, the
+working-draft edition, all manuscript/bibliography/claim-register bytes and
+all three edition hashes remain unchanged. This supplement creates no new
+render, participant evaluation, empirical research-use or submission claim.
+C01–C08 retain their bounded wording; P01–P06 remain withheld.
+
+The companion scientific/pedagogical record reassesses its root manifest,
+core manifest and simulation revision metadata. Its original review dates,
+base/source commits, independent receipts and completion flags remain
+unchanged. New runtime compatibility must come from the existing native,
+retained-checkpoint and installed-consumer checks; a refreshed hash does
+not supply that qualification. Actual checks and reception belong to the
+[owning consumer plan](../kairos_runtime_boundary_20261107/plan.md).
