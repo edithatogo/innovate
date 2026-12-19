@@ -13,8 +13,8 @@ name = "innovate_core"
 path = "../../../rust/crates/innovate-core/src/lib.rs"
 
 [dependencies]
-serde = { version = "=1.0.229", features = ["derive"] }
-serde_json = { version = "=1.0.154", features = ["float_roundtrip"] }
+serde = { version = "=1.0.230", features = ["derive"] }
+serde_json = { version = "=1.0.157", features = ["float_roundtrip"] }
 ureq = { version = "=3.5.2", default-features = false, features = ["rustls"] }
 libm = "=0.2.16"
 sha2 = "=0.11.1"
