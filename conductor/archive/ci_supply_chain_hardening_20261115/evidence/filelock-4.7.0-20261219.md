@@ -167,3 +167,14 @@ completion of full Nox sessions, or closure of a GitHub alert. Required hosted
 checks must run on the actual receiving source and normal protection must
 remain enforced. Existing PR #808 owns the separate Rust dependency migration;
 its work and all historical evidence locks remain outside this candidate.
+
+### Receiving baseline refresh — 19 December 2026
+
+After the local qualification above, main advanced through PR #808 to
+`63b395c477ebec71dafe1d16397ae518a6cf8bfc`. Its changes do not intersect the
+three filelock candidate files. Those files were preserved and reapplied on
+local branch `fix/filelock-security-main63-20261219` at that receiving base;
+the filelock lock identity remains unchanged. No dependency or runtime checks
+were rerun during this refresh: the preceding results remain evidence for
+the original `bf6a8fd3` qualification. Required hosted checks must qualify
+the actual receiving source, including the now-merged #808 changes.
