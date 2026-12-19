@@ -97,7 +97,7 @@ jobs:
     env:
       NETWORK_CONTEXT: conductor/archive/rust_network_petgraph_20261115/evidence
       SCENARIO_CONTEXT: conductor/tracks/scientific_ecosystem_alignment_20261029/evidence/scenario-parity-20261113
-      CARGO_TARGET_DIR: ${{ runner.temp }}/innovate-historical-analysis-target
+      CARGO_TARGET_DIR: target/innovate-historical-analysis
       CARGO_BUILD_JOBS: "2"
     steps:
       - name: Harden the runner (Audit all outbound calls)

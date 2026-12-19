@@ -723,3 +723,10 @@ the new historical-analysis job, current CodeQL, and actual receiving-main
 Scorecard/native-alert readback before any claim that #44 is fixed. Final
 receiving results belong in the follow-up PR and the existing issue receipts;
 this helper receipt is not relabelled as final-source hosted qualification.
+
+**Workflow validation correction.** GitHub rejected initial candidate
+`25e1a3abd0f208267cbaf2d7635b59b19ba598dc` before job creation because
+`runner.temp` is unavailable in job-level `env`. The target directory is now
+an isolated path relative to the checked-out repository, shared only by this
+job's two Cargo contexts. No command, permission or acceptance gate changed.
+The corrected candidate requires fresh hosted validation.
