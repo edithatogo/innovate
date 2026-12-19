@@ -1,0 +1,62 @@
+name: Alert 44 analysis lock qualification
+
+on:
+  push:
+    branches: [codex/innovate-alert44-lock-generation-20261219]
+
+permissions:
+  contents: read
+
+jobs:
+  qualify:
+    name: Generate and qualify historical analysis locks
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      CARGO_BUILD_JOBS: "2"
+    steps:
+      - name: Harden the runner
+        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
+        with:
+          egress-policy: audit
+      - name: Checkout qualification source
+        uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd
+        with:
+          persist-credentials: false
+      - name: Select Rust
+        uses: dtolnay/rust-toolchain@4be7066ada62dd38de10e7b70166bc74ed198c30
+        with:
+          toolchain: 1.100.0
+      - name: Generate constrained analysis locks
+        shell: bash
+        run: |
+          cargo --version
+          rustc --version
+          cargo update --manifest-path conductor/archive/rust_network_petgraph_20261115/evidence/Cargo.toml -p serde_json --precise 1.0.157
+          cargo update --manifest-path conductor/tracks/scientific_ecosystem_alignment_20261029/evidence/scenario-parity-20261113/Cargo.toml -p serde_json --precise 1.0.157
+          git diff --stat
+          python3 - <<'PY'
+          import hashlib
+          import json
+          from pathlib import Path
+
+          locks = {}
+          for name, directory in [["network","conductor/archive/rust_network_petgraph_20261115/evidence"],["scenario","conductor/tracks/scientific_ecosystem_alignment_20261029/evidence/scenario-parity-20261113"]]:
+              content = (Path(directory) / "Cargo.lock").read_text(encoding="utf-8")
+              locks[name] = {"content": content, "sha256": hashlib.sha256(content.encode()).hexdigest()}
+          print("ALERT44_GENERATED_LOCKS=" + json.dumps(locks, separators=(",", ":")))
+          PY
+      - name: Resolve locked network analysis graph
+        run: cargo metadata --locked --manifest-path conductor/archive/rust_network_petgraph_20261115/evidence/Cargo.toml --format-version 1 > "$RUNNER_TEMP/innovate-network-analysis-metadata.json"
+      - name: Resolve locked scenario analysis graph
+        run: cargo metadata --locked --manifest-path conductor/tracks/scientific_ecosystem_alignment_20261029/evidence/scenario-parity-20261113/Cargo.toml --format-version 1 > "$RUNNER_TEMP/innovate-scenario-analysis-metadata.json"
+      - name: Compile historical network context without running the probe
+        run: cargo check --locked --manifest-path conductor/archive/rust_network_petgraph_20261115/evidence/Cargo.toml --bin replay-probe
+      - name: Compile historical scenario context without running the experiment
+        run: cargo check --locked --manifest-path conductor/tracks/scientific_ecosystem_alignment_20261029/evidence/scenario-parity-20261113/Cargo.toml --tests
+      - name: Install Cargo Audit
+        run: cargo install cargo-audit --version 0.22.2 --locked
+      - name: Audit maintained historical analysis locks
+        run: |
+          cargo audit --deny warnings --file conductor/archive/rust_network_petgraph_20261115/evidence/Cargo.lock
+          cargo audit --deny warnings --file conductor/tracks/scientific_ecosystem_alignment_20261029/evidence/scenario-parity-20261113/Cargo.lock
