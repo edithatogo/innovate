@@ -1,7 +1,7 @@
 # JOSS working-draft claim register
 
-Edition dated 18 December 2026. Source baseline
-`48579b9a7c6ec929d72fe622488f9a3428df41af` and development version `0.7.0a1`.
+Edition dated 19 December 2026. Source baseline
+`8e8c04a297e68ddbb7e755b0e1f2f9cb69b2696f` and development version `0.7.0a1`.
 Applies to [paper.md](paper.md) and [paper.bib](paper.bib), not the legacy
 manuscript or an eventual submitted version. Relevant input bytes and this
 manuscript edition are identified in [source-snapshot.json](source-snapshot.json).
@@ -30,6 +30,69 @@ Hash equality preserves identity, not truth or scientific acceptance.
 | P04 | More than six months of publicly available iterative development has been established for submission | Public availability and development chronology with releases/issues/PRs and dates; a repository creation timestamp alone is insufficient. |
 | P05 | Author list, affiliation, funding, conflicts, rights and human AI review are confirmed | Authors' own factual declarations. The current metadata are provisional; this draft cannot attest on their behalf. |
 | P06 | SWH archival, RRID approval, JOSS submission/acceptance or archive DOI is complete | Actual provider/editorial records and identifier resolution under [readiness.json](../readiness.json). Local validation and structurally plausible identifiers are insufficient. |
+
+## Provider refresh reassessment on 19 December 2026
+
+This edition assesses source `8e8c04a297e68ddbb7e755b0e1f2f9cb69b2696f`,
+which receives main `63b395c477ebec71dafe1d16397ae518a6cf8bfc` into the
+previously checked PR head `20ec2e0e485807a50ed5853e82a068b1039b5e9d`.
+All fourteen declared source inputs were compared byte-for-byte with that
+immutable commit. Three inputs change from the earlier `e571b563` edition:
+
+- The root manifest updates Serde to 1.0.230 and preserves serde_json 1.0.157,
+  `float_roundtrip`, the workspace/standalone boundaries and vendored patches.
+- The core manifest preserves the direct Kairos scheduler, state, RNG, types
+  and DES roles at provider `7f0cbe78fe18b792a8d3342d9075c6d26ce72465`.
+  The direct-state adapter remains the implementation described by the native
+  guide; the unused ABM wrapper is not restored.
+- The resolved active lock contains 267 packages and preserves the provider
+  and dependency updates received from main. Its unused ABM spatial closure
+  remains absent. A smaller dependency closure does not establish scientific
+  or release acceptance.
+
+The separately reviewed simulation source changes only its reported provider
+and the checkpoint-compatibility comment. The checkpoint namespace remains
+`d56863505d938feb069af88a737eb7668113d14b`; the implementation no longer
+claims the old and new provider sources are identical. Existing DES, ABM and
+network checkpoint fixtures and installed-consumer checks must qualify this
+receiving source. The unchanged tutorial limits replay to the tested runtime.
+
+C01-C08 retain their bounded wording and P01-P06 remain withheld. Earlier
+hosted, numerical, rendering and source-review evidence retains its original
+revision; none is reassigned to this provider update. The source hashes and
+manuscript integrity checks establish identity and preparation consistency,
+while scientific, human, release and submission decisions remain outstanding.
+
+## Earlier merged-source reassessment on 19 December 2026
+
+The earlier edition assessed merged source
+`e571b563868e9bd701c4f3ff6f587181bf591461`, receiving main
+`bf6a8fd30e2f71b31d9797f9450f3d2a160e2b24` into the PR #684 source
+`421143483ad12a6277e0362a17cb42470b9704a8`. The fourteen declared source
+inputs were compared with that immutable Git commit. Ten retain their previous
+fingerprints; the four changed inputs were reviewed against C01-C08:
+
+- The active Cargo lock and core manifest add the existing adopter algorithm's
+  `num-bigint` dependency and replace the unused Kairos ABM wrapper with direct
+  pinned scheduler/state APIs. The source still delegates entity storage,
+  components and event dispatch to Kairos. Removing the wrapper's spatial
+  dependency closure does not establish a new provider or security qualification.
+  The current serde_json 1.0.157 requirement remains intact.
+- The native guide describes Kairos entity state and event dispatch without
+  naming the unused ABM wrapper. Its admission, waiting-order, replay, IPC and
+  binding limitations retain their existing scope.
+- The migration ledger marks adopter classification qualified against its
+  retained November scientific receipt. That historical receipt keeps its
+  original source and scope. All 38 entries remain required; this manuscript
+  review adds no current-source scientific acceptance, and the release gate
+  remains closed while other obligations are incomplete.
+
+The current CI source is unchanged from the recorded I07 temporary-environment
+repair. C01-C08 retain their bounded wording and P01-P06 remain withheld.
+The source and edition fingerprints identify this reassessment only. Hosted
+checks must qualify the receiving PR head; historical PDFs, renders and test
+receipts are not transferred to the new edition. Official rendering, visual
+review, research use, author decisions and submission remain outstanding.
 
 ## CI and active-fuzz dependency reassessment on 18 December 2026
 
@@ -79,6 +142,14 @@ requires its own official render and visual review.
 `512a8662c2f3f87976611aced4fb08374a157eb3`. The unchanged tracked inputs were compared byte-for-byte
 using their normalized UTF-8 SHA-256 fingerprints.
 
+## Reconciled security source reassessment on 27 November 2026
+
+The combined source retains the reviewed Kairos state and scheduler integration,
+the current development tools and the native CI workflow. The regenerated fuzz
+lockfile follows the same core dependency graph. The draft's existing claim
+limits and all 38 release obligations still apply.
+[PR #684](https://github.com/edithatogo/innovate/pull/684)
+
 ## Actions dependency reassessment on 27 November 2026
 
 The reviewed native CI workflow updates the pinned Harden Runner and
@@ -114,6 +185,16 @@ preserved notebook source and removed execution output and empty cells.
 C01–C08 and P01–P06 retain their existing scope. Registry outcomes and
 submission remain pending. The PDF receipt identifies its earlier edition.
 [PR #708](https://github.com/edithatogo/innovate/pull/708)
+
+## Security integration source reassessment on 26 November 2026
+
+Four of the fourteen source inputs changed since the dependency follow-up.
+The core manifest and lock retain the Jiff and Polars backports and narrow the
+Kairos dependency to the existing entity state and scheduler crates. The
+native guide describes that same ownership boundary. The ledger still
+requires all 38 obligations and preserves the earlier adopter receipts at
+their recorded source. C01, C05, C06 and C07 retain their scope. The other
+ten source inputs retain their previous fingerprints. P01–P06 remain pending.
 
 ## Source reassessment on 26 November 2026
 
