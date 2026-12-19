@@ -2,7 +2,7 @@
 
 ## PR #684 main reconciliation — 19 December 2026
 
-- [~] Reconcile the documentation and JOSS source records after receiving main
+- [x] Reconcile the documentation and JOSS source records after receiving main
   `bf6a8fd30e2f71b31d9797f9450f3d2a160e2b24` into PR head
   `421143483ad12a6277e0362a17cb42470b9704a8`. The delegated documentation
   writer owns this plan, the scientific/pedagogical review JSON, and the JOSS
@@ -20,17 +20,25 @@
   Existing human-validation and scientific-acceptance flags remain unchanged.
 - Four declared JOSS source inputs change after reconciliation: the active
   Cargo lock, migration ledger, native guide and core manifest. The JOSS
-  checker correctly rejects the stale source snapshot at `Cargo.lock`.
-  Bind the revised edition to the integrator's immutable merged-source commit
-  after it exists, then verify all source and edition hashes before pushing.
+  checker first rejected the stale source snapshot at `Cargo.lock`. After
+  the integrator created merged-source commit
+  `e571b563868e9bd701c4f3ff6f587181bf591461`, every one of the fourteen
+  source inputs was compared byte-for-byte with that immutable Git object.
+  The revised edition is bound to it; all fourteen source and three edition
+  hashes pass, with the six-section, 1,136-word working-draft contract intact.
   Earlier source, PDF and render receipts keep their historical identities.
+- Final validation passed all 50 JOSS-readiness regressions and seven scoped
+  review-contract regressions under the repo-local CPython 3.15.2 environment.
+  This completes source-record reconciliation only. Current-head hosted
+  qualification, official rendering, scientific acceptance, author decisions
+  and submission retain their separate gates.
 
-Validation commands used the installed CPython 3.15.2 interpreter:
+Final validation commands:
 
 ```sh
-python scripts/check_scientific_review_contract.py
-python -m unittest discover -s tests -p test_scientific_review_contract.py -v
-python scripts/check_joss_readiness.py --json
+.venv-pr684/bin/python scripts/check_scientific_review_contract.py
+.venv-pr684/bin/python scripts/check_joss_readiness.py --json
+.venv-pr684/bin/python -m pytest -q tests/native/test_joss_readiness.py tests/test_scientific_review_contract.py
 ```
 
 ## PR #796 manifest review follow-up — 18 December 2026

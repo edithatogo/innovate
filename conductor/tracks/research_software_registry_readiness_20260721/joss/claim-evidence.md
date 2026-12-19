@@ -1,7 +1,7 @@
 # JOSS working-draft claim register
 
-Edition dated 18 December 2026. Source baseline
-`48579b9a7c6ec929d72fe622488f9a3428df41af` and development version `0.7.0a1`.
+Edition dated 19 December 2026. Source baseline
+`e571b563868e9bd701c4f3ff6f587181bf591461` and development version `0.7.0a1`.
 Applies to [paper.md](paper.md) and [paper.bib](paper.bib), not the legacy
 manuscript or an eventual submitted version. Relevant input bytes and this
 manuscript edition are identified in [source-snapshot.json](source-snapshot.json).
@@ -30,6 +30,37 @@ Hash equality preserves identity, not truth or scientific acceptance.
 | P04 | More than six months of publicly available iterative development has been established for submission | Public availability and development chronology with releases/issues/PRs and dates; a repository creation timestamp alone is insufficient. |
 | P05 | Author list, affiliation, funding, conflicts, rights and human AI review are confirmed | Authors' own factual declarations. The current metadata are provisional; this draft cannot attest on their behalf. |
 | P06 | SWH archival, RRID approval, JOSS submission/acceptance or archive DOI is complete | Actual provider/editorial records and identifier resolution under [readiness.json](../readiness.json). Local validation and structurally plausible identifiers are insufficient. |
+
+## Merged-source reassessment on 19 December 2026
+
+This edition assesses merged source
+`e571b563868e9bd701c4f3ff6f587181bf591461`, receiving main
+`bf6a8fd30e2f71b31d9797f9450f3d2a160e2b24` into the PR #684 source
+`421143483ad12a6277e0362a17cb42470b9704a8`. The fourteen declared source
+inputs were compared with that immutable Git commit. Ten retain their previous
+fingerprints; the four changed inputs were reviewed against C01-C08:
+
+- The active Cargo lock and core manifest add the existing adopter algorithm's
+  `num-bigint` dependency and replace the unused Kairos ABM wrapper with direct
+  pinned scheduler/state APIs. The source still delegates entity storage,
+  components and event dispatch to Kairos. Removing the wrapper's spatial
+  dependency closure does not establish a new provider or security qualification.
+  The current serde_json 1.0.157 requirement remains intact.
+- The native guide describes Kairos entity state and event dispatch without
+  naming the unused ABM wrapper. Its admission, waiting-order, replay, IPC and
+  binding limitations retain their existing scope.
+- The migration ledger marks adopter classification qualified against its
+  retained November scientific receipt. That historical receipt keeps its
+  original source and scope. All 38 entries remain required; this manuscript
+  review adds no current-source scientific acceptance, and the release gate
+  remains closed while other obligations are incomplete.
+
+The current CI source is unchanged from the recorded I07 temporary-environment
+repair. C01-C08 retain their bounded wording and P01-P06 remain withheld.
+The source and edition fingerprints identify this reassessment only. Hosted
+checks must qualify the receiving PR head; historical PDFs, renders and test
+receipts are not transferred to the new edition. Official rendering, visual
+review, research use, author decisions and submission remain outstanding.
 
 ## CI and active-fuzz dependency reassessment on 18 December 2026
 
