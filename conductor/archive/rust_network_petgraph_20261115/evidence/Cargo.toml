@@ -12,6 +12,6 @@ name = "replay-probe"
 path = "replay_probe.rs"
 
 [dependencies]
-baseline = { package = "innovate-core", git = "https://github.com/edithatogo/innovate.git", rev = "0eda3d0670116348fcdc9b3241ea21ad6b66ec3e" }
-candidate = { package = "innovate-codeql-historical-network-candidate", git = "https://github.com/edithatogo/innovate.git", rev = "62f2210df27c956795118ab4f417239d0079c225" }
-serde_json = { version = "=1.0.154", features = ["float_roundtrip"] }
+baseline = { package = "innovate-core", git = "https://github.com/edithatogo/innovate.git", rev = "dcec3d4d291afd3e33130ba6e7744f2570650402" }
+candidate = { package = "innovate-codeql-historical-network-candidate", git = "https://github.com/edithatogo/innovate.git", rev = "f5e378ac6a74fb62e518768030671aee04716d9b" }
+serde_json = { version = "=1.0.157", features = ["float_roundtrip"] }
