@@ -630,3 +630,30 @@ wheel/disk limitations encountered before successful installation. These are
 local dependency results. Current-source hosted checks and normal protected
 reception remain required; this entry does not close an alert, bypass checks,
 qualify scientific/release gates or alter the separately owned #808 migration.
+
+### Combined dependency-security receiving candidate — 19 December 2026
+
+The receiving integrator combines PR #757 head
+`b2682bc055518ddef679e0627efbbad0b578ddc3` and PR #809 head
+`3300613aaf2484dd17375db3f52f24ac28adfb9e` over main
+`63b395c477ebec71dafe1d16397ae518a6cf8bfc`, through existing PR #757.
+The three filelock paths and four CSS paths are disjoint. The complete
+seven-file scope is:
+
+- `uv.lock`
+- `conductor/archive/ci_supply_chain_hardening_20261115/plan.md`
+- `conductor/archive/ci_supply_chain_hardening_20261115/evidence/filelock-4.7.0-20261219.md`
+- `docs/astro-site/pnpm-lock.yaml`
+- `docs/astro-site/pnpm-workspace.yaml`
+- `conductor/tracks/documentation_learning_20261116/plan.md`
+- `conductor/tracks/documentation_learning_20261116/evidence-20261219/css-what-8.1.0.md`
+
+Production source and workflow files remain unchanged relative to that base.
+PR #809's hosted documentation result, including 164 of 164 passing browser
+cases, belongs to `3300613aaf2484dd17375db3f52f24ac28adfb9e`; it is historical
+evidence for that candidate, not a result for the combined receiving head.
+The combined head must complete its own required hosted gates under normal
+protection. Keep PR #809 and duplicate filelock PR #798 open until verified
+reception, then close them as superseded. Earlier receipts retain their
+original source attribution; no scientific, release or offline-security
+acceptance is advanced by this consolidation.

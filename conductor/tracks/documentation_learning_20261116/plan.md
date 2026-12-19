@@ -1,5 +1,29 @@
 # Implementation plan
 
+## css-what security candidate — 19 December 2026
+
+- [x] Prepare a narrowly scoped local candidate for Dependabot alerts #197–199
+  on base `bf6a8fd30e2f71b31d9797f9450f3d2a160e2b24`. The two exact-parent
+  overrides resolve css-what 8.1.0 for SVGO 4.1.0 and css-select 6.0.0.
+  The strict release-age policy and every other dependency remain unchanged.
+  Authorized files are the documentation workspace/lock, this plan and the
+  [candidate receipt](evidence-20261219/css-what-8.1.0.md).
+- [x] Qualify ordinary ESM/CommonJS consumer paths with Node 26.15.1 and
+  execute the normal local documentation checks with pnpm 12.23.0 and
+  CPython 3.15.2: 56 Node tests, 249 Python contract tests, the 211-page build,
+  type checks, 11,361 local-link checks, API/polyglot/review/content-ratchet
+  gates and repository policy all passed. The registry audit reported zero
+  advisories. These results are scoped to this isolated candidate.
+- [ ] Complete the exact-source hosted checks, including all 164 browser
+  cases. Discovery passed, but the pinned Chromium download returned HTTP
+  403 and the browser suite was not executed locally. No check is waived.
+- [ ] Integrate through a narrow main-based CSS PR and coordinate with the
+  active documentation/security owner in PR #684. Its exact inspected head
+  is `20ec2e0e485807a50ed5853e82a068b1039b5e9d`; the receipt records the two
+  insertion conflicts and how to preserve its existing picomatch patches.
+  No remote branch was changed by this candidate. Native alert closure,
+  deployment and broader track acceptance remain unclaimed.
+
 ## PR #796 manifest review follow-up — 18 December 2026
 
 - Scope: refresh the source-review record for the existing serde_json security
