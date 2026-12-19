@@ -1,5 +1,26 @@
 # Implementation plan
 
+## PR #684 provider refresh reconciliation — 19 December 2026
+
+- [~] Receive main `63b395c477ebec71dafe1d16397ae518a6cf8bfc` into the
+  previously checked PR head `20ec2e0e485807a50ed5853e82a068b1039b5e9d`.
+  The delegated writer retains ownership of this plan, the scoped review JSON
+  and the three JOSS edition files. Dependency graph resolution, source commits,
+  hosted execution and promotion remain with the integrator.
+- Preserved the provider #806 review alongside the #684 and #796 histories.
+  Reviewed the root Serde 1.0.230 update, unchanged serde_json 1.0.157 setting,
+  direct-state/core/RNG/types/DES provider pins and simulation metadata against
+  the existing Rust guide and Kairos tutorial. The checkpoint namespace and
+  AgentState/network implementations remain unchanged; replay stays limited to
+  the tested runtime. The resolved active graph contains 267 packages and omits
+  the unused ABM spatial closure. Refreshed only reviewed manifest/simulation
+  fingerprints; all 71 source paths are current. The final JOSS edition awaits
+  the integrator's immutable merged-source commit.
+- Earlier local and hosted passes remain evidence for their recorded heads.
+  The current provider, installed-consumer and checkpoint compatibility checks
+  must qualify the newly combined source before promotion. No new scientific,
+  human, release or submission acceptance follows from metadata reconciliation.
+
 ## PR #684 main reconciliation — 19 December 2026
 
 - [x] Reconcile the documentation and JOSS source records after receiving main
