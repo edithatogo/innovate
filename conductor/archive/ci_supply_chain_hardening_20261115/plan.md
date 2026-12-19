@@ -657,3 +657,76 @@ protection. Keep PR #809 and duplicate filelock PR #798 open until verified
 reception, then close them as superseded. Earlier receipts retain their
 original source attribution; no scientific, release or offline-security
 acceptance is advanced by this consolidation.
+
+### Alert #44 maintained historical serializer correction — 19 December 2026
+
+**Base and scope.** PR #684 received its historical-context migration at
+`05fe59da671ad0ea53a44f885770ff066e0ad5f8` while this bounded qualification
+was running. Continue from that new main on
+`fix/alert44-historical-serializer-20261219`. All seven affected input blobs
+match reviewed PR #684 source `98a0f1ad1277c776b4e6aca2ea3fe7a039c57707`. The bounded source scope is the
+two maintained analysis manifest/lock pairs, `tools/codeql-evidence/README.md`,
+`.github/workflows/security-quality.yml` and this plan. The original manifest
+and lock pairs remain at `cc2e4da4af9c848043b31f1191c9d96212048276`. Probe,
+fixture, scheduler and scientific-receipt identities remain unchanged.
+
+Three additive commits on the existing retained backport branches update only
+the relevant dependency manifests to serde_json 1.0.157 and Serde 1.0.230,
+retaining `float_roundtrip`:
+
+- Network baseline: `dcec3d4d291afd3e33130ba6e7744f2570650402`.
+- Network candidate: `f5e378ac6a74fb62e518768030671aee04716d9b`.
+- Historical scenario: `91fbd8b059905b20bde0e85ae0e2565cf85ef67d`.
+
+The 1.0.229 Serde family is yanked; 1.0.230 is the already received maintained
+version. The old historical Kairos dependency requirements permit it. These
+are analysis-package backports: the old whole-repository locks inside the
+support commits do not qualify whole historical repository checkouts.
+
+The bounded [Cargo generation job](https://github.com/edithatogo/innovate/actions/runs/50479411025)
+uses helper source `bd941bb43c9dab91401709432d456818630926c3` and the preceding analysis
+locks. It runs a targeted `cargo update -p serde_json --precise 1.0.157` in
+each workspace, then locked metadata, compile-only checks and strict audits.
+The job completed successfully on Rust/Cargo **1.100.0**; both compile-only
+commands and both `cargo audit --deny warnings` invocations passed. The
+network graph has **87** dependencies and the scenario graph **47**. Neither
+project audit emitted an advisory or warning. The tool-installation warning
+about cargo-audit's own pinned build dependencies is separate from those graphs.
+
+The generated locks were compared with the preceding locks: changes are
+exactly the three Innovate source pins and the four Serde/serializer package
+records. All other packages and edges are byte-identical. Received generated
+lock identities are:
+
+| Context | Bytes | SHA-256 |
+| --- | ---: | --- |
+| Network | 20,165 | `b37b4d2a3c444d0d82ae25a29c87ce47a06c7959c24df1cd955e3f0f5dae0da1` |
+| Scenario | 10,938 | `5b31967a8b6febfafadbda49c743abc5b3d59eb230898bb9c5867b5152edb5a9` |
+
+Independent source review confirmed the additive backport manifests, retained
+features, unchanged probe blobs, and workflow syntax/control preservation.
+The temporary helper workflow is not part of the receiver.
+
+The permanent Security and Quality job covers both historical analysis
+graphs explicitly, using the existing pinned Rust/actions and free public
+Ubuntu runner. `cargo audit --deny warnings` fails on advisory, unsound,
+unmaintained and yanked-package warnings. Locked metadata and compile-only
+checks detect invalid manifests or stale locks. No historical experiment is
+executed. The job preserves lock bytes and introduces no scanner exclusions,
+advisory exceptions, credentials, permissions or protection changes.
+
+The owner-approved retention of the original inventory through 19 March 2027
+and closure of issues #806/repository-standards#56 remain recorded in those
+issues. That disposition does not accept these new contexts or waive their
+validation. Source reception still requires all ordinary protected checks,
+the new historical-analysis job, current CodeQL, and actual receiving-main
+Scorecard/native-alert readback before any claim that #44 is fixed. Final
+receiving results belong in the follow-up PR and the existing issue receipts;
+this helper receipt is not relabelled as final-source hosted qualification.
+
+**Workflow validation correction.** GitHub rejected initial candidate
+`25e1a3abd0f208267cbaf2d7635b59b19ba598dc` before job creation because
+`runner.temp` is unavailable in job-level `env`. The target directory is now
+an isolated path relative to the checked-out repository, shared only by this
+job's two Cargo contexts. No command, permission or acceptance gate changed.
+The corrected candidate requires fresh hosted validation.

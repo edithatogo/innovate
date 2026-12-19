@@ -87,6 +87,53 @@ jobs:
           command: check
           command-arguments: bans
 
+  historical-analysis:
+    name: Historical Rust analysis contexts
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: bash
+    env:
+      NETWORK_CONTEXT: conductor/archive/rust_network_petgraph_20261115/evidence
+      SCENARIO_CONTEXT: conductor/tracks/scientific_ecosystem_alignment_20261029/evidence/scenario-parity-20261113
+      CARGO_TARGET_DIR: target/innovate-historical-analysis
+      CARGO_BUILD_JOBS: "2"
+    steps:
+      - name: Harden the runner (Audit all outbound calls)
+        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
+        with:
+          egress-policy: audit
+
+      - uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd
+        with:
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@4be7066ada62dd38de10e7b70166bc74ed198c30
+        with:
+          toolchain: 1.100.0
+      - name: Record analysis source and toolchain
+        run: |
+          git rev-parse HEAD
+          rustc --version
+          cargo --version
+          sha256sum "$NETWORK_CONTEXT/Cargo.lock" "$SCENARIO_CONTEXT/Cargo.lock"
+      - name: Verify both locked analysis dependency graphs
+        run: |
+          cargo metadata --locked --manifest-path "$NETWORK_CONTEXT/Cargo.toml" --format-version 1 > "$RUNNER_TEMP/innovate-network-analysis-metadata.json"
+          cargo metadata --locked --manifest-path "$SCENARIO_CONTEXT/Cargo.toml" --format-version 1 > "$RUNNER_TEMP/innovate-scenario-analysis-metadata.json"
+      - name: Install Cargo Audit
+        run: cargo install cargo-audit --version 0.22.2 --locked
+      - name: Audit the network analysis lock
+        run: cargo audit --deny warnings --file "$NETWORK_CONTEXT/Cargo.lock"
+      - name: Audit the scenario analysis lock
+        run: cargo audit --deny warnings --file "$SCENARIO_CONTEXT/Cargo.lock"
+      - name: Check the historical network analysis target
+        run: cargo check --locked --manifest-path "$NETWORK_CONTEXT/Cargo.toml" --bin replay-probe
+      - name: Check the historical scenario analysis targets
+        run: cargo check --locked --manifest-path "$SCENARIO_CONTEXT/Cargo.toml" --tests
+      - name: Verify analysis locks remain unchanged
+        run: git diff --exit-code -- "$NETWORK_CONTEXT/Cargo.lock" "$SCENARIO_CONTEXT/Cargo.lock"
+
   secret-scan:
     name: Secret Scan
     runs-on: ubuntu-latest
