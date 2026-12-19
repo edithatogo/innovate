@@ -2,3 +2,10 @@
 # Direct version candidates are qualified after the guard admits them.
 minimumReleaseAge: 1440
 minimumReleaseAgeStrict: true
+
+# These exact consumers still require css-what 7; 8.1.0 fixes its reported
+# advisories and retains their public API on the supported Node 26 runtime.
+# Remove each override when its upstream parent admits the patched version.
+overrides:
+  'css-select@6.0.0>css-what': 8.1.0
+  'svgo@4.1.0>css-what': 8.1.0
