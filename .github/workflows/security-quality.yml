@@ -152,6 +152,10 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
+      - name: Scan with Presidio and Gitleaks
+        uses: edithatogo/repository-standards/.github/actions/privacy-secrets@c8ca38b069c7388303863fdc2d80080303dca2f9
+        with:
+          profile: repository
 
   workflow-lint:
     name: Workflow and policy lint
@@ -192,10 +196,6 @@ jobs:
           uv pip install --python .venv-policy/bin/python zizmor==1.32.0 ruff==0.17.4
       - name: Audit GitHub Actions security posture
         run: .venv-policy/bin/zizmor .github/workflows/*.yml
-      - name: Print poutine audit report
-        run: |
-          cat poutine-report.txt
-          rm -f poutine-report.txt
       - name: Test repository policy drift detection
         run: .venv-policy/bin/python -m unittest discover -s tests/workflows -p 'test_repository_policy.py' -v
       - name: Test I07 cache isolation
