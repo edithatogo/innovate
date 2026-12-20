@@ -67,17 +67,6 @@ jobs:
           grep -qE '^LH:[1-9][0-9]*$' coverage/rust.lcov
       - name: Enforce the native line-coverage floor
         run: cargo llvm-cov report -p innovate-core -p innovate-demand -p innovate-tabular -p innovate-ffi --fail-under-lines 80
-      - name: Upload native line coverage with OIDC
-        if: ${{ !cancelled() && steps.report.outcome == 'success' }}
-        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
-        with:
-          version: v11.3.2
-          use_oidc: true
-          files: coverage/rust.lcov
-          flags: rust-native
-          name: rust-native
-          disable_search: true
-          fail_ci_if_error: true
       - name: Retain the native coverage evidence
         if: ${{ !cancelled() && hashFiles('coverage/*') != '' }}
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
@@ -147,17 +136,6 @@ jobs:
           PY
       - name: Enforce the binding line-coverage floor
         run: uv run --no-sync coverage report --fail-under=80
-      - name: Upload Python binding line coverage with OIDC
-        if: ${{ !cancelled() && steps.report.outcome == 'success' }}
-        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
-        with:
-          version: v11.3.2
-          use_oidc: true
-          files: coverage/python.xml
-          flags: python-binding
-          name: python-binding
-          disable_search: true
-          fail_ci_if_error: true
       - name: Retain the Python binding coverage evidence
         if: ${{ !cancelled() && hashFiles('coverage/*') != '' }}
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
