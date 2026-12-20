@@ -58,9 +58,21 @@ def protocol():
 
 
 def test_labels_without_source_qualification_are_not_empirical_acceptance(protocol):
+    assert [
+        (c["id"], c["observation_kind"], c["allow_relabel_as_new_adopters"])
+        for c in protocol["cohorts"]
+    ] == [
+        ("chat_cer_ev", "Share", False),
+        ("ibm_dimora_tech", "NewAdoption", True),
+        ("pubmed_attention", "Attention", False),
+    ]
     errors = validate_cross_domain_protocol(protocol)
-    assert sum("source identity, rights, semantics and coverage" in error for error in errors) == 3
-    assert any("comparative empirical results" in error for error in errors)
+    assert errors == [
+        "cohorts[0] source identity, rights, semantics and coverage are not qualified",
+        "cohorts[1] source identity, rights, semantics and coverage are not qualified",
+        "cohorts[2] source identity, rights, semantics and coverage are not qualified",
+        "frozen splits and comparative empirical results are not qualified",
+    ]
 
 
 def test_self_declared_metadata_does_not_establish_source_qualification(protocol):
