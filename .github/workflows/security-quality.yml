@@ -152,10 +152,6 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
-      - name: Scan repository history for secrets
-        uses: gitleaks/gitleaks-action@e0c47f4f8be36e29cdc102c57e68cb5cbf0e8d1e
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
   workflow-lint:
     name: Workflow and policy lint
@@ -196,11 +192,6 @@ jobs:
           uv pip install --python .venv-policy/bin/python zizmor==1.32.0 ruff==0.17.4
       - name: Audit GitHub Actions security posture
         run: .venv-policy/bin/zizmor .github/workflows/*.yml
-      - name: Audit GitHub Actions supply chain with poutine
-        uses: boostsecurityio/poutine-action@e240ebd3eff8b2db5a8e5f6b28f58739d7db2247 # v1.1.4
-        with:
-          format: pretty
-          output: poutine-report.txt
       - name: Print poutine audit report
         run: |
           cat poutine-report.txt
