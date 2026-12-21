@@ -18,7 +18,7 @@ receipts, generated headings and a successful build do not establish completenes
 | Content | Every page and example is discovered and explicitly classified; current tutorials have outcomes, prerequisites, steps, expected results, interpretation and limitations | Pedagogical quality and scientific correctness cannot be inferred from headings |
 | Execution | Python runs the exact displayed sources with assertions and expected output; Julia/R runners execute every inventoried native example and record observed assertion counts | Receipts establish source and outcome consistency, not authenticated provenance or scientific validity; Python isolation is not a security sandbox |
 | Artifact | Rendered local links and fragments, canonical paths, sitemap, search index, semantics and size are inspected from the build output | Browser interaction, assistive-technology testing and live deployment |
-| Browser | Every current page is tested in Chromium at desktop and mobile sizes; checks cover automated accessibility findings, keyboard/search/version interactions, overflow, resource integrity and byte/request budgets | Human assistive-technology use, usability trials, other browser engines, real-user performance and live deployment |
+| Browser | Every current page is tested in Chromium at desktop and mobile sizes; checks cover automated accessibility findings, keyboard/search/current-navigation and retirement interactions, overflow, resource integrity and byte/request budgets | Human assistive-technology use, usability trials, other browser engines, real-user performance and live deployment |
 | Scientific review record | Reviewed inputs are fingerprinted; findings, primary references, worked reader tasks and scope claims must remain internally consistent | A consistent review record does not establish empirical validity or prove that readers can complete the tasks |
 
 The versioned machine-readable contracts live in 
@@ -34,6 +34,13 @@ command means the inventory was produced; its report can still say incomplete.
 bound to specific source hashes and violations. Fixing an entry requires removing
 its stale exception; duplicate and resolved exceptions fail the check. A passing
 ratchet never establishes complete documentation.
+
+API reports fingerprint unqualified export names and unmatched docstring
+parameter names in gap details and IDs, and fingerprint stale gap and removed
+symbol IDs supplied by a baseline. Current file and documented-symbol identities
+remain visible. An external API ratchet baseline made with the earlier raw gap
+IDs may report those entries as new and stale; review and refresh it explicitly.
+Fingerprints preserve distinct identities but do not make guessable names secret.
 
 **Strict completion** rejects unresolved current obligations and cannot substitute
 classification for execution. Python documentation completion, current-content

@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import copy
 import importlib.util
+import json
 import tempfile
 import textwrap
 import unittest
@@ -96,6 +97,7 @@ class DocumentationConventionTests(unittest.TestCase):
                 self.assertEqual(report["gaps"], [])
                 self.assertTrue(report["python_complete"])
                 self.assertFalse(report["complete"])
+                self.assertEqual(report["rust_workspace_scope"]["status"], "not_inspected")
                 self.assertEqual(self.runtime_report(doc)["gaps"], [])
 
     def test_aliased_sections_cannot_overwrite_an_earlier_contract(self):
@@ -186,6 +188,114 @@ class DocumentationConventionTests(unittest.TestCase):
             changed["language_conventions"][language]["structurally_enforced"][rule] = False
             with self.assertRaisesRegex(ValueError, "language conventions"):
                 self.source.audit(self.root, changed)
+
+
+class RustWorkspaceScopeTests(unittest.TestCase):
+    """Reject scope drift without pretending to compile the fixture crates."""
+
+    def setUp(self):
+        self.source = load_checker("check_api_documentation")
+        self.contract = self.source.default_contract()
+        self.temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temporary.cleanup)
+        self.root = Path(self.temporary.name)
+        self.members = [
+            "rust/crates/innovate-kairos",
+            "rust/crates/innovate-core",
+            "rust/crates/innovate-ffi",
+            "rust/crates/innovate-python",
+            "rust/crates/innovate-tabular",
+        ]
+        # Construct the fixture from the explicit reviewed exclusions. The
+        # directory name is not necessarily the Cargo package name (e.g. qd).
+        excluded = self.contract["rust"]["excluded_crates"]
+        self.excluded = [Path(manifest).parent.as_posix() for manifest in excluded.values()]
+        package_names = {Path(manifest).parent.as_posix(): name for name, manifest in excluded.items()}
+        for directory in self.members + self.excluded:
+            path = self.root / directory / "Cargo.toml"
+            path.parent.mkdir(parents=True)
+            name = package_names.get(directory, Path(directory).name)
+            path.write_text(f'[package]\nname = "{name}"\nversion = "0.1.0"\n', encoding="utf-8")
+        self.write_workspace()
+        package = self.root / "bindings/python/innovate/__init__.py"
+        package.parent.mkdir(parents=True)
+        package.write_text('"""Provide a documented module for structural scope testing."""\n', encoding="utf-8")
+
+    def write_workspace(self):
+        """Publish explicit fixture membership independently of the API policy."""
+        (self.root / "Cargo.toml").write_text(
+            f"[workspace]\nmembers = {json.dumps(self.members)}\nexclude = {json.dumps(self.excluded)}\n",
+            encoding="utf-8",
+        )
+
+    def test_actual_workspace_and_fixture_membership_remain_unexecuted(self):
+        for root in (ROOT, self.root):
+            with self.subTest(root=root):
+                report = self.source.audit(root, self.contract)
+                scope = report["rust_workspace_scope"]
+                self.assertEqual(scope["status"], "source_membership_matches")
+                self.assertEqual(len(scope["workspace_crates"]), 5)
+                self.assertIn("innovate-kairos", scope["workspace_crates"])
+                self.assertNotIn("innovate-games", scope["workspace_crates"])
+                self.assertEqual(scope["excluded_crates"], self.contract["rust"]["excluded_crates"])
+                self.assertNotIn("innovate-games", scope["workspace_crates"])
+                self.assertEqual(len(scope["excluded_crates"]), 19)
+                self.assertEqual(scope["excluded_crates_qualification"], "not_qualified_by_workspace_commands")
+                self.assertEqual(scope["compiler_and_doctests"], "not_executed")
+                self.assertEqual(report["rust_status"], "not_executed")
+                self.assertFalse(report["complete"])
+
+    def test_stale_four_crate_contract_or_phantom_member_fails(self):
+        for names in (
+            [name for name in self.contract["rust"]["required_crates"] if name != "innovate-kairos"],
+            [*self.contract["rust"]["required_crates"], "innovate-unlisted"],
+        ):
+            with self.subTest(names=names):
+                changed = copy.deepcopy(self.contract)
+                changed["rust"]["required_crates"] = names
+                with self.assertRaisesRegex(ValueError, "required_crates differ"):
+                    self.source.audit(self.root, changed)
+
+    def test_package_name_comes_from_manifest_not_directory(self):
+        path = self.root / "rust/crates/innovate-kairos/Cargo.toml"
+        path.write_text('[package]\nname = "renamed-kairos"\nversion = "0.1.0"\n', encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "required_crates differ"):
+            self.source.audit(self.root, self.contract)
+
+    def test_standalone_crate_cannot_disappear_or_be_promoted_by_policy(self):
+        changed = copy.deepcopy(self.contract)
+        changed["rust"]["excluded_crates"] = {}
+        with self.assertRaisesRegex(ValueError, "excluded_crates differ"):
+            self.source.audit(self.root, changed)
+        changed["rust"]["required_crates"].append("innovate-games")
+        with self.assertRaisesRegex(ValueError, "required_crates differ"):
+            self.source.audit(self.root, changed)
+        changed = copy.deepcopy(self.contract)
+        changed["rust"]["excluded_crates_qualification"] = "passed"
+        with self.assertRaisesRegex(ValueError, "separate compiler gates"):
+            self.source.audit(self.root, changed)
+
+    def test_changed_workspace_membership_and_unsupported_globs_fail(self):
+        self.members.remove("rust/crates/innovate-kairos")
+        self.write_workspace()
+        with self.assertRaisesRegex(ValueError, "required_crates differ"):
+            self.source.audit(self.root, self.contract)
+        self.members = ["rust/crates/*"]
+        self.write_workspace()
+        with self.assertRaisesRegex(ValueError, "without globs or traversal"):
+            self.source.audit(self.root, self.contract)
+
+    def test_duplicate_scope_and_weakened_compiler_commands_fail(self):
+        for field, value in (
+            ("required_crates", [*self.contract["rust"]["required_crates"], "innovate-kairos"]),
+            ("command", "cargo doc --workspace --no-deps --locked"),
+            ("doctest_command", "cargo test --doc -p innovate-core --locked"),
+        ):
+            with self.subTest(field=field):
+                changed = copy.deepcopy(self.contract)
+                changed["rust"][field] = value
+                with self.assertRaisesRegex(ValueError, "Rust documentation"):
+                    self.source.audit(self.root, changed)
 
 
 if __name__ == "__main__":

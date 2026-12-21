@@ -792,7 +792,7 @@
     "examples/native_reingestion.py": "47222251bb96cfa982e090d532672f02dbb932c1e54d501a516158efbb7020f3",
     "examples/native_scenarios.py": "7d983c373d46757c53e9c03e0db6b1f264a16b835046767def85d66ea3876a8d",
     "rust/crates/innovate-core/src/discovery.json": "935a5f0ca05209f6f74e859d629356b4f7dda338e38208f21e7a695abd31ff2b",
-    "scripts/generate_learning_catalogue.py": "1db28459a8a9f50b59bde1a5a33a5cc3f84bbd0d1996ba4dfd2aaa29ddbba982"
+    "scripts/generate_learning_catalogue.py": "cd3f4df8289632ec8fecca12d6b77fca65d57f98d5832d61848e6afafb330152"
   },
   "tutorials": [
     {

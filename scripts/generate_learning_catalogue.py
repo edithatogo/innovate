@@ -194,7 +194,10 @@ def build_catalogue(root: Path) -> dict[str, Any]:
     for relative, declared in sorted(pages.items()):
         identifier, route = _route(relative)
         if not isinstance(declared, dict) or declared.get("kind") not in {
-            "index", "reference", "tutorial", "historical"
+            "index",
+            "reference",
+            "tutorial",
+            "historical",
         }:
             raise ValueError(f"{relative}: unknown page classification")
         if declared["kind"] == "historical":
@@ -271,7 +274,7 @@ def generate(root: Path, *, check: bool = False) -> bool:
     if check:
         return output.is_file() and output.read_bytes() == rendered.encode("utf-8")
     output.parent.mkdir(parents=True, exist_ok=True)
-    output.write_text(rendered, encoding="utf-8")
+    output.write_bytes(rendered.encode("utf-8"))
     return True
 
 

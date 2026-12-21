@@ -1,6 +1,6 @@
 import path from 'node:path';
 import { budgets, darkEntryRoutes, loadInventory, measureArtifact, retirementEntryRoutes, siteRoot } from '../../scripts/browser-contract.mjs';
-import { test, expect, openPage, assertNoOverflow, assertTableKeyboardScroll, scanAccessibility, assertTransferBudget, attachJson, focusWithTab, showMobileMenu } from './support.mjs';
+import { test, expect, openPage, assertNoOverflow, assertTableKeyboardScroll, scanAccessibility, assertTransferBudget, assertOriginalPrefetchCapture, attachJson, focusWithTab, showMobileMenu } from './support.mjs';
 
 const inventory = loadInventory();
 const currentRoutes = new Set(inventory.pages.map((entry) => entry.route));
@@ -14,6 +14,7 @@ for (const entry of inventory.pages) {
     await assertNoOverflow(page);
     await assertTableKeyboardScroll(page, testInfo);
     await scanAccessibility(page, testInfo, 'light-page');
+    if (entry.route === '/innovate/') await assertOriginalPrefetchCapture(page, runtime, testInfo);
     await assertTransferBudget(runtime, testInfo);
     await attachJson(testInfo, 'classified-page', entry);
   });

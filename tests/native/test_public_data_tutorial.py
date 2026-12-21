@@ -6,6 +6,7 @@ import hashlib
 import importlib.util
 import json
 import shutil
+import subprocess
 from pathlib import Path
 from unittest.mock import patch
 
@@ -66,6 +67,33 @@ def test_corrupted_frozen_bytes_fail_before_fitting(example, dataset_copy):
         stream.write("\n")
     with pytest.raises(ValueError, match="checksum mismatch"):
         example.load_observations(dataset_copy)
+
+
+def test_frozen_dataset_survives_git_checkout_with_crlf_defaults(example, tmp_path):
+    """Exercise actual Git checkout conversion while retaining hashed data bytes."""
+    repository = tmp_path / "checkout"
+    repository.mkdir()
+    git = ["git", "-c", "core.autocrlf=true", "-c", "core.safecrlf=false", "-C", str(repository)]
+    subprocess.run([*git, "init", "--quiet", "--template="], check=True, capture_output=True, timeout=30)
+    relative = DATASET.relative_to(ROOT)
+    checked_out = repository / relative
+    checked_out.parent.mkdir(parents=True)
+    shutil.copytree(DATASET, checked_out)
+    attributes = DATASET.parent / ".gitattributes"
+    if attributes.exists():
+        shutil.copyfile(attributes, checked_out.parent / attributes.name)
+    # The control proves CRLF conversion is active even when the snapshot opts out.
+    control = repository / "ordinary.txt"
+    control.write_bytes(b"first\nsecond\n")
+    subprocess.run([*git, "add", "--all"], check=True, capture_output=True, timeout=30)
+    for path in [control, *checked_out.iterdir()]:
+        path.unlink()
+    subprocess.run([*git, "checkout-index", "--all", "--force"], check=True, capture_output=True, timeout=30)
+    assert control.read_bytes() == b"first\r\nsecond\r\n"
+    frame, manifest = example.load_observations(checked_out)
+    assert frame.height == 36 and manifest["observed_rows"] == 32
+    for name in ("manifest.json", "raw.json", "observations.csv"):
+        assert (checked_out / name).read_bytes() == (DATASET / name).read_bytes()
 
 
 @pytest.mark.parametrize(

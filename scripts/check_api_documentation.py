@@ -15,6 +15,7 @@ import json
 import re
 import sys
 import textwrap
+import tomllib
 from pathlib import Path
 from typing import Any
 
@@ -23,6 +24,11 @@ CONTRACT_PATH = ROOT / "docs/contracts/api-documentation.json"
 CALLABLES = (ast.FunctionDef, ast.AsyncFunctionDef)
 DEFINITIONS = (*CALLABLES, ast.ClassDef)
 SECTION_ALIASES = {"args": "parameters", "arguments": "parameters", "yields": "returns"}
+RUST_DOC_COMMAND = (
+    "RUSTDOCFLAGS='-D missing_docs -D rustdoc::broken_intra_doc_links "
+    "-D rustdoc::invalid_codeblock_attributes' cargo doc --workspace --no-deps --locked"
+)
+RUST_DOCTEST_COMMAND = "cargo test --workspace --doc --locked"
 LANGUAGE_CONVENTIONS = {
     "python": {
         "style": "PEP 257 with Google sections",
@@ -48,7 +54,7 @@ LANGUAGE_CONVENTIONS = {
             "rustdoc::broken_intra_doc_links",
             "rustdoc::invalid_codeblock_attributes",
         ],
-        "doctest_command": "cargo test --workspace --doc --locked",
+        "doctest_command": RUST_DOCTEST_COMMAND,
         "review_requirements": {
             "Errors": "Fallible operations describe error cases and their returned representation.",
             "Safety": "Unsafe APIs describe caller preconditions, lifetimes and ownership.",
@@ -101,6 +107,79 @@ def _same_policy(actual: Any, expected: Any) -> bool:
 def _digest(node: ast.AST) -> str:
     """Hash syntax without line offsets so formatting cannot invalidate evidence."""
     return hashlib.sha256(ast.dump(node, include_attributes=False).encode()).hexdigest()
+
+
+def rust_workspace_scope(root: Path, policy: dict[str, Any]) -> dict[str, Any]:
+    """Bind explicit Cargo membership without claiming compiler qualification.
+
+    Python-only fixture roots may omit Cargo.toml; that scope is not inspected.
+    A present workspace must use the reviewed explicit virtual-workspace form.
+    This source check does not resolve dependencies or execute Cargo metadata.
+    """
+    root = root.resolve()
+    manifest = root / policy["workspace_manifest"]
+    if not manifest.exists():
+        return {"status": "not_inspected", "reason": "No Cargo workspace manifest in the audited source root."}
+    source_files = {}
+
+    def read_manifest(path: Path) -> dict[str, Any]:
+        resolved = path.resolve()
+        if not resolved.is_relative_to(root):
+            raise ValueError("Rust documentation manifest escapes the audited source root")
+        text = path.read_text(encoding="utf-8")
+        source_files[path.relative_to(root).as_posix()] = hashlib.sha256(text.encode("utf-8")).hexdigest()
+        return tomllib.loads(text)
+
+    def crates(entries: Any) -> dict[str, str]:
+        if not isinstance(entries, list) or not all(isinstance(entry, str) for entry in entries):
+            raise ValueError("Rust documentation scope requires explicit Cargo member and exclude lists")
+        if len(entries) != len(set(entries)):
+            raise ValueError("Rust documentation scope contains duplicate Cargo paths")
+        result = {}
+        for entry in entries:
+            relative = Path(entry)
+            if (
+                not re.fullmatch(r"[A-Za-z0-9_./-]+", entry)
+                or relative.is_absolute()
+                or ".." in relative.parts
+                or relative.as_posix() != entry
+            ):
+                raise ValueError("Rust documentation scope requires relative Cargo paths without globs or traversal")
+            path = root / relative / "Cargo.toml"
+            package = read_manifest(path).get("package")
+            name = package.get("name") if isinstance(package, dict) else None
+            if not isinstance(name, str) or not re.fullmatch(r"[A-Za-z0-9_-]+", name) or name in result:
+                raise ValueError("Rust documentation scope requires unique explicit Cargo package names")
+            result[name] = path.relative_to(root).as_posix()
+        return dict(sorted(result.items()))
+
+    parsed = read_manifest(manifest)
+    if "package" in parsed or not isinstance(parsed.get("workspace"), dict):
+        raise ValueError("Rust documentation scope requires an explicit virtual Cargo workspace")
+    workspace = parsed["workspace"]
+    included = crates(workspace.get("members"))
+    excluded = crates(workspace.get("exclude", []))
+    if not included or set(included) & set(excluded):
+        raise ValueError("Rust documentation workspace membership is empty or overlaps its exclusions")
+    if set(policy["required_crates"]) != set(included):
+        raise ValueError("Rust documentation required_crates differ from explicit Cargo workspace members")
+    if policy["excluded_crates"] != excluded:
+        raise ValueError("Rust documentation excluded_crates differ from explicit Cargo workspace exclusions")
+    return {
+        "status": "source_membership_matches",
+        "workspace_crates": included,
+        "excluded_crates": excluded,
+        "excluded_crates_qualification": "not_qualified_by_workspace_commands",
+        "compiler_and_doctests": "not_executed",
+        "source_files": dict(sorted(source_files.items())),
+        "hashing": "SHA-256 of UTF-8 manifest text with CRLF and CR normalized to LF.",
+        "limitations": (
+            "Explicit manifest membership only; dependency resolution and compiler qualification are separate."
+        ),
+    }
+def _diagnostic_fingerprint(value: str) -> str:
+    """Retain a stable identity without copying unverified diagnostic text."""
+    return "sha256:" + hashlib.sha256(value.encode("utf-8", errors="surrogatepass")).hexdigest()
 
 
 def _substantive(value: str) -> bool:
@@ -266,18 +345,47 @@ def _validate_contract(contract: dict[str, Any]) -> None:
         raise ValueError(
             "the language conventions must match their implemented checkers and separate Rust review gates"
         )
+    rust = contract.get("rust")
+    if not isinstance(rust, dict) or any(
+        rust.get(name) != value
+        for name, value in {
+            "status": "compiler_qualification_required",
+            "workspace_manifest": "Cargo.toml",
+            "command": RUST_DOC_COMMAND,
+            "doctest_command": RUST_DOCTEST_COMMAND,
+            "excluded_crates_qualification": "not_qualified_by_workspace_commands",
+        }.items()
+    ):
+        raise ValueError("Rust documentation policy must retain its workspace scope and separate compiler gates")
+    required = rust.get("required_crates")
+    excluded = rust.get("excluded_crates")
+    if (
+        not isinstance(required, list)
+        or not required
+        or not all(isinstance(name, str) and re.fullmatch(r"[A-Za-z0-9_-]+", name) for name in required)
+        or len(required) != len(set(required))
+        or not isinstance(excluded, dict)
+        or not all(isinstance(name, str) and isinstance(path, str) for name, path in excluded.items())
+        or set(required) & set(excluded)
+    ):
+        raise ValueError("Rust documentation crate membership must be unique and distinguish excluded crates")
 
 
 def audit(root: Path, contract: dict[str, Any]) -> dict[str, Any]:
     """Return source-derived gaps, preserving incomplete and unexecuted states."""
     _validate_contract(contract)
     root = root.resolve()
+    rust_scope = rust_workspace_scope(root, contract["rust"])
     symbols: list[dict[str, Any]] = []
     gaps: list[dict[str, Any]] = []
     files: dict[str, str] = {}
     seen: set[str] = set()
 
     def gap(symbol: dict[str, Any], rule: str, detail: str = "") -> None:
+        # Unqualified export names and unmatched docstring labels are source
+        # text. Keep stable distinct gap identities without publishing the text.
+        if detail and rule in {"unresolved_export", "imported_export", "unknown_parameter"}:
+            detail = _diagnostic_fingerprint(detail)
         gaps.append(
             {
                 "id": f"{symbol['id']}::{rule}" + (f":{detail}" if detail else ""),
@@ -422,6 +530,7 @@ def audit(root: Path, contract: dict[str, Any]) -> dict[str, Any]:
         "inventory_valid": inventory_valid,
         "python_complete": inventory_valid and not gaps,
         "rust_status": "not_executed",
+        "rust_workspace_scope": rust_scope,
         "language_conventions": contract["language_conventions"],
         "complete": False,
         "qualification": (
@@ -539,8 +648,10 @@ def evaluate_ratchet(report: dict[str, Any], baseline: Any) -> dict[str, Any]:
     actual = {gap["id"]: gap["source_sha256"] for gap in report["gaps"]}
     result["new_gaps"] = sorted(actual.keys() - accepted.keys())
     result["changed_gaps"] = sorted(key for key in actual.keys() & accepted.keys() if actual[key] != accepted[key])
-    result["stale_gaps"] = sorted(accepted.keys() - actual.keys())
-    result["removed_symbols"] = sorted(set(symbols) - {symbol["id"] for symbol in report["symbols"]})
+    result["stale_gaps"] = sorted(_diagnostic_fingerprint(value) for value in accepted.keys() - actual.keys())
+    result["removed_symbols"] = sorted(
+        _diagnostic_fingerprint(value) for value in set(symbols) - {symbol["id"] for symbol in report["symbols"]}
+    )
     if not report["inventory_valid"]:
         result["errors"].append("inventory is incomplete or unresolved")
     result["passed"] = not any(
@@ -556,7 +667,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--contract", type=Path, default=CONTRACT_PATH)
     parser.add_argument("--mode", choices=("strict", "audit", "ratchet"), default="strict")
     parser.add_argument("--baseline", type=Path, default=ROOT / "docs/contracts/api-baseline.json")
-    parser.add_argument("--output", type=Path)
+    parser.add_argument("--output", type=Path, help="Save the full structured report to this file.")
     args = parser.parse_args(argv)
     try:
         report = audit(args.root, json.loads(args.contract.read_text(encoding="utf-8")))
@@ -568,16 +679,16 @@ def main(argv: list[str] | None = None) -> int:
             passed = report["inventory_valid"] if args.mode == "audit" else report["python_complete"]
         report["mode"] = args.mode
         report["command_passed"] = passed
-        encoded = json.dumps(report, indent=2, sort_keys=True) + "\n"
         if args.output:
             args.output.parent.mkdir(parents=True, exist_ok=True)
-            args.output.write_text(encoded, encoding="utf-8")
-            print(
-                f"API docs {args.mode}: command_passed={passed}; python_complete={report['python_complete']}; "
-                f"gaps={report['counts']['gaps']}; Rust=not_executed; complete=False"
-            )
-        else:
-            print(encoded, end="")
+            args.output.write_text(json.dumps(report, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+        summary = {"mode": args.mode, "command_passed": False, "python_complete": False,
+                   "rust_status": "not_executed", "complete": False}
+        if passed:
+            summary["command_passed"] = True
+        if report["python_complete"]:
+            summary["python_complete"] = True
+        print(json.dumps(summary, sort_keys=True))
         return 0 if passed else 1
     except (OSError, ValueError, TypeError) as error:
         report = {
@@ -588,14 +699,13 @@ def main(argv: list[str] | None = None) -> int:
             "python_complete": False,
             "rust_status": "not_executed",
             "complete": False,
-            "errors": [{"code": "invalid_input", "detail": str(error)}],
+            "errors": [{"code": "invalid_input", "detail": _diagnostic_fingerprint(str(error))}],
         }
         if args.output:
             args.output.parent.mkdir(parents=True, exist_ok=True)
             args.output.write_text(json.dumps(report, indent=2, sort_keys=True) + "\n", encoding="utf-8")
-        else:
-            print(json.dumps(report, indent=2, sort_keys=True))
-        print(f"API documentation qualification failed: {error}", file=sys.stderr)
+        print('{"command_passed": false, "python_complete": false, "rust_status": "not_executed", "complete": false}')
+        print("API documentation qualification failed (invalid_input).", file=sys.stderr)
         return 2
 
 
