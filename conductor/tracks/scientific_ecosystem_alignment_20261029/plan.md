@@ -1,5 +1,35 @@
 # Plan
 
+## PR #686 check repair — 19 December 2026
+
+Task: receive the existing main-branch repairs for the Serde assessment PR.
+Starting head: `49882b9ac571461402e6676d28dffb9dfb90f221`; received main:
+`bf6a8fd30e2f71b31d9797f9450f3d2a160e2b24`. The only additional owned edit
+is this plan entry; the original specification addendum is preserved and
+main's source, manifests, locks, workflows and acceptance policy are consumed
+unchanged. The separate dependency qualification in #808 retains its owner.
+
+- [x] Diagnose the original checks: unit/native/binding/documentation/coverage
+  jobs passed. RustSec job `134705933252` failed because cargo-deny rejected
+  the Chrono/Chrono-tz paths through Polars; main already received their repair
+  through #696 and passed RustSec job `155212222175` in run `50317750904`.
+- [x] Prepare a history-preserving merge and validate on isolated Python 3.15.2.
+  `check_repository_policy.py`, `conductor_registry_hygiene.py --json`,
+  `check_migration.py`, `sync_versions.py --check` and `check_vendor_audit.py`
+  pass. Focused pytest execution of `test_migration_policy.py`,
+  `test_conductor_workflow_docs.py`, `test_repository_policy.py` and
+  `test_vendor_audit.py` passes 48 tests and 79 subtests. `git diff --check`
+  and independent scope review pass; `check_migration.py --release` returns
+  the expected exit 1 for all 38 obligations. The initial system-Python 3.12
+  migration attempt was rejected by its interpreter guard, then rerun on 3.15.2.
+- [ ] Inspect the new hosted checks after publication; the inherited main
+  receipts and local checks do not establish execution on the updated PR head.
+- [ ] Scientific release acceptance remains open: readiness job `134705942976`
+  correctly failed on the 38 required migration obligations. Preserve
+  `check_migration.py --release`, the ledger and all acceptance thresholds.
+- [ ] Offline scanner qualification remains open. The old job was cancelled;
+  a queued or unexecuted replacement does not establish a passing scan.
+
 ## Separate evidence and integration acquisition — 16 November 2026
 
 Base PR head `d36c33f6b4fb480828ddb9aae0121f3379667015`; main
