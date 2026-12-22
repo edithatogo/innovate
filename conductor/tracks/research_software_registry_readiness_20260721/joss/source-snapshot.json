@@ -18,7 +18,7 @@
     "rust/crates/innovate-core/Cargo.toml": "17350c2d597535635b48831289bc621c709cb623dedbad7849feb87cde7ae298",
     "rust/crates/innovate-tabular/Cargo.toml": "90d243b5711ee151b34584d18c7912f9650e5a56924c04cdbdfdce202032a664",
     "rust/crates/innovate-tabular/src/lib.rs": "d8fae4e66a9862f20eb28689b20b8eb66b5bac09f47927777ba3bbb593d56558",
-    ".github/workflows/ci.yml": "da4cd73bd897f559c4d7dd79e93084883f45fbfcbe5b5e3873e96825b06707f0"
+    ".github/workflows/ci.yml": "ce8c65a7f7c5295f90ab3c3dbf11318a9e7946591d00bea59b2dbd1a996f20bd"
   },
   "edition_sha256": {
     "conductor/tracks/research_software_registry_readiness_20260721/joss/paper.md": "70edd0dbbe68b6533120e2a77b72a7ff59c407269c15709623aec28a0678f1c6",
