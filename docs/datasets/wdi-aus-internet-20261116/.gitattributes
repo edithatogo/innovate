@@ -1,0 +1,3 @@
+# These two source artifacts are byte-addressed by manifest.json.
+raw.json -text
+observations.csv -text
