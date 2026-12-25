@@ -1,9 +1,9 @@
 //! Finite-population Bass pure-birth process. Kairos owns time, dispatch and RNG.
+use crate::agent_state::AgentState;
 use crate::validation::{numeric_array_from_aliases, object_section, required_f64};
 use crate::{
     KERNEL_SCHEMA_VERSION, KernelBindingError, KernelOperation, KernelRequest, KernelResponse,
 };
-use kairo_ecs_abm::ABMContext;
 use kairo_ecs_core::Scheduler;
 use kairo_ecs_rng::{
     DeterministicStream, RngCheckpoint,
@@ -12,9 +12,9 @@ use kairo_ecs_rng::{
 use kairo_ecs_types::{EntityId, EventKind, ScheduleRequest, SimTime, StepOutcome};
 use serde_json::{Value, json};
 use sha2::{Digest, Sha256};
-pub(crate) const REV: &str = "a1f6283575ad26918230adc122a99b5c08fc4da3";
-// The provider's scheduler, RNG and state crates are identical at these two
-// revisions. Keep the digest namespace stable so existing checkpoints replay.
+pub(crate) const REV: &str = "7f0cbe78fe18b792a8d3342d9075c6d26ce72465";
+// Compatibility with earlier providers is gated by retained DES, ABM and
+// network checkpoint fixtures. Keep the digest namespace stable for replay.
 pub(crate) const CHECKPOINT_PROVIDER: &str = "d56863505d938feb069af88a737eb7668113d14b";
 struct AdoptionClock {
     rng: DeterministicStream,
@@ -231,7 +231,7 @@ pub(crate) fn execute(r: &KernelRequest) -> Result<KernelResponse, KernelBinding
         Sha256::digest(configuration.to_string()).iter().map(|byte| format!("{byte:02x}")).collect()
     });
     let mut scheduler = Scheduler::new();
-    let mut abm = (engine == "kairos_abm").then(|| ABMContext::new(seed));
+    let mut abm = (engine == "kairos_abm").then(AgentState::new);
     let agents: Vec<_> = if let Some(context) = abm.as_mut() {
         (0..population)
             .map(|_| {
