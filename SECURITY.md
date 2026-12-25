@@ -37,6 +37,28 @@ We prefer all communications to be in English.
 
 ## Configured security controls
 
+The P0 Grype rollout adds advisory resolved-dependency checks and Critical gates
+before the existing Python, crates.io and binding publication steps. The shared
+action is pinned to an immutable commit. Scanner, database, inventory and
+evidence failures block both modes; existing cargo-audit, cargo-deny, privacy and
+scientific checks remain required.
+
+Python publication inventories the exact normalized wheel's embedded Cargo SBOM
+and its frozen installed Python runtime graph. The extraction helper refuses
+missing, ambiguous or non-Cargo embedded documents without modifying the wheel.
+Publication receipts bind both inventories and the exact wheel/sdist hashes.
+Crates publication separately inventories the root and validated vendor locks;
+the advisory lane also covers the games workspace. These are source/package
+dependency inventories, not complete platform-native or operating-system scans.
+
+Scan evidence and caller-owned subject receipts are retained on failure. The
+scheduled advisory lane currently monitors resolved source dependencies: this
+prerelease branch has no qualified retained release SBOM to rescan. Immutable
+released-asset monitoring remains pending that first qualified release; a
+fresh source inventory must not be described as evidence about published bytes.
+The migration ledger and the explicit binding release-readiness hold remain
+unchanged. No clean scan closes the outstanding scientific release obligations.
+
 [Security and Quality](.github/workflows/security-quality.yml) runs on pull
 requests and pushes targeting `main` or `work`, a weekly schedule and manual
 dispatch. It configures dependency review for pull requests, a RustSec audit of
@@ -49,8 +71,14 @@ The separate [Privacy and secrets](.github/workflows/privacy-secrets.yml) workfl
 uses the pinned shared Presidio/Gitleaks action. [OpenSSF
 Scorecard](.github/workflows/scorecard.yml) records repository posture. These
 workflow definitions describe configured controls; only completed runs on the
-relevant source establish their outcomes. A queued offline-security job or a
-draft rollout is not completed security evidence.
+relevant source establish their outcomes.
+
+The [offline AI security check](.github/workflows/offline-ai-security.yml)
+uses the pinned scanner image in Apple Container on local Linux x86-64.
+The scanner has no network access and mounts the source and policy read-only.
+A job-specific GitHub Actions runner verifies the scan receipt for its run,
+attempt and source. It checks the image inventory, all-layer advisory report
+and Wolfi disposition. Unresolved findings fail the check.
 
 Python dependencies use `uv.lock`, Rust uses `Cargo.lock` with explicit upstream
 revisions, and documentation dependencies use the documentation workspace lock.

@@ -144,6 +144,11 @@ def validate_contract(contract: object) -> None:
         raise ValueError("exclude_source_parts must contain single path components")
     if type(contract.get("max_html_bytes")) is not int or contract["max_html_bytes"] <= 0:
         raise ValueError("max_html_bytes must be a positive integer")
+    if (
+        "retired_documentation" in contract
+        and contract["retired_documentation"] != "docs/contracts/retired-documentation.json"
+    ):
+        raise ValueError("retired_documentation must name the canonical retirement contract")
 
 
 def ensure_contained_path(path: Path, root: Path) -> None:
@@ -193,6 +198,22 @@ def route_for(path: Path, dist: Path, base: str) -> str:
     return base + relative
 
 
+def public_diagnostic(error: dict) -> dict:
+    """Fingerprint artifact-supplied URLs before they enter public receipts or logs."""
+
+    def fingerprint(value: str | None) -> str | None:
+        if value is None:
+            return None
+        return "sha256:" + hashlib.sha256(value.encode("utf-8", errors="surrogatepass")).hexdigest()
+
+    result = dict(error)
+    if "url" in result:
+        result["url"] = fingerprint(result["url"])
+    if result["code"] == "canonical":
+        result["actual"] = [fingerprint(value) for value in result["actual"]]
+    return result
+
+
 def verify_artifact(root: Path, dist: Path, contract: dict) -> dict:
     """Check built pages, destinations, canonical URLs, search and sitemap."""
     validate_contract(contract)
@@ -234,7 +255,11 @@ def verify_artifact(root: Path, dist: Path, contract: dict) -> dict:
     checked_links = 0
 
     def destination(url, source):
-        parsed = urlsplit(urljoin(origin + source, url))
+        try:
+            parsed = urlsplit(urljoin(origin + source, url))
+        except ValueError:
+            errors.append({"code": "invalid_url", "source": source, "url": url})
+            return None, None
         if parsed.scheme not in {"http", "https"}:
             return None, None
         if f"{parsed.scheme}://{parsed.netloc}" != origin:
@@ -293,7 +318,11 @@ def verify_artifact(root: Path, dist: Path, contract: dict) -> dict:
                 if target is None:
                     errors.append({"code": "sitemap_index", "url": node.text})
                 continue
-            parsed = urlsplit(node.text)
+            try:
+                parsed = urlsplit(node.text)
+            except ValueError:
+                errors.append({"code": "sitemap_route", "url": node.text})
+                continue
             if f"{parsed.scheme}://{parsed.netloc}" != origin or parsed.path not in pages:
                 errors.append({"code": "sitemap_route", "url": node.text})
             else:
@@ -302,10 +331,37 @@ def verify_artifact(root: Path, dist: Path, contract: dict) -> dict:
     for route in sorted(required_sitemap - sitemap_routes):
         errors.append({"code": "sitemap_missing", "route": route})
 
+    retirement_report = None
+    if "retired_documentation" in contract:
+        # The general page checks remain in force for migration notices. This
+        # additional gate binds every old URL to its source and search exclusion.
+        result = subprocess.run(
+            [
+                sys.executable,
+                str(root / "scripts/check_retired_documentation.py"),
+                "--root",
+                str(root),
+                "--dist",
+                str(dist),
+                "--json",
+            ],
+            cwd=root,
+            capture_output=True,
+            text=True,
+            timeout=60,
+        )
+        try:
+            retirement_report = json.loads(result.stdout)
+        except json.JSONDecodeError:
+            retirement_report = {"status": "failed", "error": result.stderr or "missing retirement receipt"}
+        if result.returncode != 0 or retirement_report.get("status") != "passed":
+            errors.append({"code": "retired_documentation", "detail": retirement_report})
+
     source_hash, source_files = source_digest(root, contract)
     artifact_hash, artifact_files = digest_files(safe, dist)
+    errors = [public_diagnostic(error) for error in errors]
     return {
-        "schema_version": 2,
+        "schema_version": 3,
         "status": "failed" if errors else "passed",
         "generated_at": datetime.now(UTC).isoformat(),
         "source_sha256": source_hash,
@@ -319,6 +375,7 @@ def verify_artifact(root: Path, dist: Path, contract: dict) -> dict:
             "errors": len(errors),
         },
         "errors": errors,
+        "retired_documentation": retirement_report,
         "content_complete": False,
         "live_deployment_verified": False,
         "browser_accessibility_verified": False,
@@ -338,7 +395,8 @@ def main() -> int:
     parser.add_argument("--dist", type=Path)
     parser.add_argument("--contract", type=Path)
     parser.add_argument("--output", type=Path)
-    parser.add_argument("--json", action="store_true")
+    parser.add_argument("--json", action="store_true",
+                        help="Print the qualification status as JSON. The full report is saved separately.")
     args = parser.parse_args()
     root = args.root.resolve()
     dist = args.dist or root / "docs/astro-site/dist"
@@ -350,11 +408,11 @@ def main() -> int:
         report["contract_sha256"] = hashlib.sha256(contract_path.read_bytes()).hexdigest()
         commit = subprocess.run(["git", "rev-parse", "HEAD"], cwd=root, text=True, capture_output=True, timeout=10)
         report["commit"] = commit.stdout.strip() if commit.returncode == 0 else None
-    except (OSError, ValueError, TypeError, KeyError, subprocess.SubprocessError) as error:
+    except OSError, ValueError, TypeError, KeyError, subprocess.SubprocessError:
         report = {
-            "schema_version": 2,
+            "schema_version": 3,
             "status": "failed",
-            "errors": [{"code": "invalid_input", "detail": str(error)}],
+            "errors": [{"code": "invalid_input", "detail": "Input or artifact could not be verified."}],
             "content_complete": False,
             "live_deployment_verified": False,
             "browser_accessibility_verified": False,
@@ -362,13 +420,18 @@ def main() -> int:
         }
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(json.dumps(report, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    passed = report["status"] == "passed"
     if args.json:
-        print(json.dumps(report, indent=2, sort_keys=True))
+        summary = {"status": "passed" if passed else "failed"}
+        for field in ("content_complete", "live_deployment_verified",
+                      "browser_accessibility_verified", "source_artifact_binding_verified"):
+            summary[field] = True if report.get(field) is True else False
+        print(json.dumps(summary, sort_keys=True))
+    elif passed:
+        print("Documentation artifact verification passed. The full report was saved.")
     else:
-        print(f"Documentation artifact: {report['status']}; {len(report['errors'])} errors; report: {output}")
-        for error in report["errors"][:20]:
-            print(json.dumps(error, sort_keys=True))
-    return 0 if report["status"] == "passed" else 1
+        print("Documentation artifact verification failed. The full report was saved.")
+    return 0 if passed else 1
 
 
 if __name__ == "__main__":
