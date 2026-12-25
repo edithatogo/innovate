@@ -1,5 +1,61 @@
 # Plan
 
+## PR #686 check repair — 19 December 2026
+
+Task: receive the existing main-branch repairs for the Serde assessment PR.
+Starting head: `49882b9ac571461402e6676d28dffb9dfb90f221`; received main:
+`bf6a8fd30e2f71b31d9797f9450f3d2a160e2b24`. The only additional owned edit
+is this plan entry; the original specification addendum is preserved and
+main's source, manifests, locks, workflows and acceptance policy are consumed
+unchanged. The separate dependency qualification in #808 retains its owner.
+
+- [x] Diagnose the original checks: unit/native/binding/documentation/coverage
+  jobs passed. RustSec job `134705933252` failed because cargo-deny rejected
+  the Chrono/Chrono-tz paths through Polars; main already received their repair
+  through #696 and passed RustSec job `155212222175` in run `50317750904`.
+- [x] Prepare a history-preserving merge and validate on isolated Python 3.15.2.
+  `check_repository_policy.py`, `conductor_registry_hygiene.py --json`,
+  `check_migration.py`, `sync_versions.py --check` and `check_vendor_audit.py`
+  pass. Focused pytest execution of `test_migration_policy.py`,
+  `test_conductor_workflow_docs.py`, `test_repository_policy.py` and
+  `test_vendor_audit.py` passes 48 tests and 79 subtests. `git diff --check`
+  and independent scope review pass; `check_migration.py --release` returns
+  the expected exit 1 for all 38 obligations. The initial system-Python 3.12
+  migration attempt was rejected by its interpreter guard, then rerun on 3.15.2.
+- [ ] Inspect the new hosted checks after publication; the inherited main
+  receipts and local checks do not establish execution on the updated PR head.
+- [ ] Scientific release acceptance remains open: readiness job `134705942976`
+  correctly failed on the 38 required migration obligations. Preserve
+  `check_migration.py --release`, the ledger and all acceptance thresholds.
+- [ ] Offline scanner qualification remains open. The old job was cancelled;
+  a queued or unexecuted replacement does not establish a passing scan.
+
+## Separate evidence and integration acquisition — 16 November 2026
+
+Base PR head `d36c33f6b4fb480828ddb9aae0121f3379667015`; main
+`b29a1d27f54fdd08d77881ee999772fceab7c03a`. The isolated merge is
+`2748084292e5e57c181c1665a686ad3a291145bf` (tree
+`787eb4cd175b7343026cdad88143e8879e0b3062`). This packet answers the user's
+request to acquire remaining evidence and integration.
+
+- [x] ALIGN-02f: provide and execute an owned build-record helper and a complete
+  recurring Arrow/MSRV workflow candidate for the existing integrator; bind a
+  fresh installed qualification to the current native inputs.
+  The 178-input fresh wheel passed all 42 cases, including four optional
+  Arrow cases; the independent Rust 1.99.1 compile also passed. The helper has
+  24 guard tests, and the combined preparation suite has 208 passes/no skips.
+- [x] ALIGN-04c: replace pending hosted observations with completed exact-source
+  platform/coverage/consumer receipts, and reconcile main's documentation repair
+  with the active documentation owner in #671 (superseding closed #659).
+- [ ] Integrator adoption of the candidate root workflow and final promotion.
+
+Allowed edits: this track's `integration/`, evidence and records; the companion
+journal/registry track; and `tests/native/test_scenario_wheel_build.py` for
+negative tests of the new track-local executor. Existing native source, tests,
+shared workflows/manifests, provider pins and migration obligations are retained.
+The workflow candidate is inert until #624 adopts it; local execution is not
+hosted adoption or release acceptance.
+
 ## Requalification after the main advance — 16 November 2026
 
 Main advanced through #656 to `57d2916586d107c8affe90355e453abe27f01c26`

@@ -1,0 +1,17 @@
+[workspace]
+
+[package]
+name = "innovate-historical-network-replay-analysis"
+version = "0.0.0"
+edition = "2024"
+publish = false
+license = "Apache-2.0"
+
+[[bin]]
+name = "replay-probe"
+path = "replay_probe.rs"
+
+[dependencies]
+baseline = { package = "innovate-core", git = "https://github.com/edithatogo/innovate.git", rev = "dcec3d4d291afd3e33130ba6e7744f2570650402" }
+candidate = { package = "innovate-codeql-historical-network-candidate", git = "https://github.com/edithatogo/innovate.git", rev = "f5e378ac6a74fb62e518768030671aee04716d9b" }
+serde_json = { version = "=1.0.157", features = ["float_roundtrip"] }

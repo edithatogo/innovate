@@ -1,29 +1,29 @@
 {
   "schema_version": 1,
   "state": "unapproved_working_draft",
-  "software_revision": "57d2916586d107c8affe90355e453abe27f01c26",
+  "software_revision": "8e8c04a297e68ddbb7e755b0e1f2f9cb69b2696f",
   "software_version": "0.7.0a1",
   "submission_ready": false,
   "source_sha256": {
-    "README.md": "35c86f3d89d6187cffe62a37ccb67d061f530ec2616768c5aae008ba2cf309be",
+    "README.md": "9aba1db7cec72e9b47f4ebc9b3a788e80c2f3c9094b45cb55ab14d4869e19cc4",
     "CITATION.cff": "76d7e12849ce6db83e0e7585fe628652f65f035989ade25390b7421d9f417384",
     "LICENSE": "7a6194e77d58636a4bf07388d4ce05b615c34a3ff9a7c1f0bd0c8d434832a648",
-    "pyproject.toml": "888cfd6e4611a6e8c526db96e34b0d85167fb20f3dea6fb37b537fe6dd6ee395",
-    "Cargo.toml": "932605b7548277a68fc86b8ca840aedb5ef174a14574094dc32940c6bac050fe",
-    "Cargo.lock": "2fbada0a3db416e66a1fb338ce82c4e77a53cecfed5529c20b98cc3228f00a44",
-    "migration-ledger.json": "124bd8fdd1ac4158b4e41d8e307cf3f6b4b28c231730ee0311a06459636923d5",
-    "conductor/product.md": "20c3ed89c5afd4c097555dded6169ee1c01e0c6777b02ad2d0ffdab62b8def27",
+    "pyproject.toml": "087de747fd99a9988e1decf4bec5b95848dee772448f014d1cfcad8ad89c8688",
+    "Cargo.toml": "803612b35c1e907b87d4133aaf1eb52ca4a9f4c7344f4e3493213ef985be9ebd",
+    "Cargo.lock": "8e50f0f37b5b0414e1cc083653bfd3df4cc765b94351ca01f4bc379cd8e9ccaf",
+    "migration-ledger.json": "11bb28221b15d8ed96994631070b96d6f590ca1160823be153c32e95248b48cd",
+    "conductor/product.md": "a69206d611af99b8a9e0c7d685f5fecd8b36570804b30ac63afd7908dba0f9e7",
     "conductor/release-gates-20261107.md": "e2e7cb2795cb33fe9c8568e760817c8b051aa196c261985ff22fbb675717788a",
-    "docs/astro-site/src/content/docs/native-migration.md": "910c20cd2335669d6d82807cf56a3ce5a2f82bf1e104af6782743c85e6c07d3f",
-    "rust/crates/innovate-core/Cargo.toml": "4501622aed726cb198b00e79d87a27ca393f46abf1cf40d408da56c7aa34c764",
+    "docs/astro-site/src/content/docs/native-migration.md": "246dd3391f10ceb155e99f1e832e94e90a15376c33ec7c3a8973d34e61a1564b",
+    "rust/crates/innovate-core/Cargo.toml": "17350c2d597535635b48831289bc621c709cb623dedbad7849feb87cde7ae298",
     "rust/crates/innovate-tabular/Cargo.toml": "90d243b5711ee151b34584d18c7912f9650e5a56924c04cdbdfdce202032a664",
-    "rust/crates/innovate-tabular/src/lib.rs": "8ad9814f9aa80d7778b00f8c7eb57814b6e5c01935ea232c7334bb54950f59d9",
-    ".github/workflows/ci.yml": "ce67a3c4fbbf2fc6a92396f25ef3bf1fa82f59eb6380775d9ec432e8e518f39d"
+    "rust/crates/innovate-tabular/src/lib.rs": "d8fae4e66a9862f20eb28689b20b8eb66b5bac09f47927777ba3bbb593d56558",
+    ".github/workflows/ci.yml": "ce8c65a7f7c5295f90ab3c3dbf11318a9e7946591d00bea59b2dbd1a996f20bd"
   },
   "edition_sha256": {
-    "conductor/tracks/research_software_registry_readiness_20260721/joss/paper.md": "9dbd5388174e0de702b4eb53beee038295f35f07f0eeb274cd66be0c46839108",
-    "conductor/tracks/research_software_registry_readiness_20260721/joss/paper.bib": "dd1ef2670fbe3bce7c506b89c9eb442821204eb76927b40bd4d01739fac1e740",
-    "conductor/tracks/research_software_registry_readiness_20260721/joss/claim-evidence.md": "10435dffd8b50cac968d37819232f8e1bdcd76ac62cbafb95fd7e505fabe0f0e"
+    "conductor/tracks/research_software_registry_readiness_20260721/joss/paper.md": "70edd0dbbe68b6533120e2a77b72a7ff59c407269c15709623aec28a0678f1c6",
+    "conductor/tracks/research_software_registry_readiness_20260721/joss/paper.bib": "69ebbb5d1d7a1fe5ef8bb35d51a411573f07441584333e94fd09bf926d00969d",
+    "conductor/tracks/research_software_registry_readiness_20260721/joss/claim-evidence.md": "4bb343800ac2fdf5c4acd864237886a7585bb1e37186b07c2f8f6ca583b8b5be"
   },
   "limitations": [
     "Source hashes bind this scoped assessment, not complete implementation coverage or scientific validity.",
