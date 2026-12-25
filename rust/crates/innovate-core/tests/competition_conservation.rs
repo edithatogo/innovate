@@ -70,3 +70,55 @@ fn network_exposure_and_logit_choice_shares_respect_invariants() {
     assert_eq!(shares.len(), 3);
     assert!((shares.iter().sum::<f64>() - 1.0).abs() < 1e-12);
 }
+
+#[test]
+fn logit_rejects_nonfinite_utility_from_finite_inputs() {
+    let cases = [
+        (2.0, 0.0, f64::MAX, 0.0),
+        (-2.0, 0.0, f64::MAX, 0.0),
+        (2.0, 2.0, f64::MAX, -f64::MAX),
+    ];
+    for (quality, price, alpha_quality, beta_price) in cases {
+        let error = choice_shares(
+            &ChoiceSet {
+                quality: vec![quality],
+                price: vec![price],
+            },
+            &PreferenceParameters {
+                alpha_quality,
+                beta_price,
+            },
+        )
+        .expect_err("overflowing utility must not yield a successful share vector");
+        assert_eq!(error.code, "non_finite_utility");
+    }
+}
+
+#[test]
+fn logit_remains_stable_for_extreme_finite_utilities() {
+    let shares = choice_shares(
+        &ChoiceSet {
+            quality: vec![1e308, -1e308],
+            price: vec![0.0, 0.0],
+        },
+        &PreferenceParameters {
+            alpha_quality: 1.0,
+            beta_price: 0.0,
+        },
+    )
+    .unwrap();
+    assert_eq!(shares, vec![1.0, 0.0, 0.0]);
+
+    let equal = choice_shares(
+        &ChoiceSet {
+            quality: vec![0.0, 0.0],
+            price: vec![0.0, 0.0],
+        },
+        &PreferenceParameters {
+            alpha_quality: 1.0,
+            beta_price: 0.0,
+        },
+    )
+    .unwrap();
+    assert!(equal.iter().all(|share| (*share - 1.0 / 3.0).abs() < 1e-15));
+}

@@ -1,0 +1,86 @@
+{
+  "observed_at_utc": "2026-11-16T12:17:26.441935+00:00",
+  "repository": "https://github.com/edithatogo/innovate",
+  "source": "GitHub CLI issue projectItems and REST parent sub_issues readback",
+  "project_title": "Research Registry and Archival Roadmap",
+  "issues": [
+    {
+      "number": 398,
+      "projectItems": [
+        {
+          "status": {
+            "optionId": "f75ad846",
+            "name": "Todo"
+          },
+          "title": "Research Registry and Archival Roadmap"
+        }
+      ],
+      "state": "OPEN",
+      "title": "Research software registry and JOSS readiness",
+      "url": "https://github.com/edithatogo/innovate/issues/398"
+    },
+    {
+      "number": 399,
+      "projectItems": [
+        {
+          "status": {
+            "optionId": "f75ad846",
+            "name": "Todo"
+          },
+          "title": "Research Registry and Archival Roadmap"
+        }
+      ],
+      "state": "OPEN",
+      "title": "Software Heritage: archive and verify selected releases",
+      "url": "https://github.com/edithatogo/innovate/issues/399"
+    },
+    {
+      "number": 400,
+      "projectItems": [
+        {
+          "status": {
+            "optionId": "f75ad846",
+            "name": "Todo"
+          },
+          "title": "Research Registry and Archival Roadmap"
+        }
+      ],
+      "state": "OPEN",
+      "title": "RRID: assess eligibility, resolve identity and record curator outcome",
+      "url": "https://github.com/edithatogo/innovate/issues/400"
+    },
+    {
+      "number": 401,
+      "projectItems": [
+        {
+          "status": {
+            "optionId": "f75ad846",
+            "name": "Todo"
+          },
+          "title": "Research Registry and Archival Roadmap"
+        }
+      ],
+      "state": "OPEN",
+      "title": "JOSS: prepare software paper and qualify submission readiness",
+      "url": "https://github.com/edithatogo/innovate/issues/401"
+    }
+  ],
+  "parent_sub_issues": [
+    {
+      "number": 399,
+      "state": "open",
+      "html_url": "https://github.com/edithatogo/innovate/issues/399"
+    },
+    {
+      "number": 400,
+      "state": "open",
+      "html_url": "https://github.com/edithatogo/innovate/issues/400"
+    },
+    {
+      "number": 401,
+      "state": "open",
+      "html_url": "https://github.com/edithatogo/innovate/issues/401"
+    }
+  ],
+  "interpretation": "Project membership and hierarchy only; no registry, archival or journal outcome is implied."
+}
