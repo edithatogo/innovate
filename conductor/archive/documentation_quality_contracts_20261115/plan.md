@@ -186,3 +186,161 @@ tests passed using `.venv-native/bin/python -m unittest discover -s tests -p`
 with `test_documentation_source_hash_contract.py`, `test_documentation_content_contract.py`,
 and `test_documentation_workflow.py`. Fresh hosted native receipts are required
 to qualify the repaired PR.
+
+## PR 656 documentation and coverage repair — 16 November 2026
+
+- [~] Restore the existing strict Rust documentation check and add independent
+  native tests for uncovered changed behavior; retain all coverage thresholds.
+- Ownership: chat `01a1e3e9-537d-72a0-acc9-56b9ba954680`, worktree
+  `/Users/doughnut/.codex/worktrees/innovate-pr656-doc-coverage/innovate`, branch
+  `codex/pr656-doc-coverage`, base `8244d1eb23fec915c0ce93f4da93e3cae44d6ddb`.
+  Initial allowed paths are public-item documentation in `innovate-core` source
+  files outside PR #665's active paths, new focused `innovate-core` integration
+  tests, and this plan. PR #665 retains its existing files until its handoff is
+  integrated or ownership is otherwise reconciled. No tenant object or native
+  authentication scope is assigned to this lane.
+- Next operation: use the retained exact-head Rust coverage report to select
+  behavioral and negative tests, and document public items with semantics
+  supported by their implementation. Keep scientific-readiness, offline-security
+  and coverage configuration unchanged. Hosted acceptance remains pending.
+- PR #665 was integrated as `ca9739d59d7467180ddce2eb5c411021ddb706f9`;
+  this owned branch advanced to that commit with the plan edit preserved.
+  The documentation scope now includes the previously overlapping public items.
+  The retained `8244d1eb` coverage report is a targeting baseline, not a
+  coverage result for the advanced source.
+- The first strict workspace Rustdoc run cleared the reported core errors and
+  exposed undocumented public fields in `innovate-tabular` and `innovate-kairos`.
+  This lane also owns documentation comments on those two source files; their
+  interfaces and runtime behavior remain unchanged.
+- Local qualification on macOS: Rust/Cargo 1.100.0, `cargo-llvm-cov 0.9.1`
+  (official release asset SHA-256 `7e821a6c90c0884f79f759f5d9be50799ade67bb82515186d922f26032ef43b8`),
+  and repo-local Python 3.15.2. Strict `cargo doc --workspace --no-deps --locked`
+  passed with the CI `-D missing_docs`, broken-link and invalid-codeblock flags.
+  `cargo fmt --all --check`, `git diff --check`, repository policy, polyglot
+  documentation inventory and scientific-review freshness checks passed.
+  `cargo test --workspace --doc --locked` ran and passed two core doctests;
+  the remaining crates reported zero doctests. Both Rust documentation commands
+  selected this worktree's Python 3.15.2 interpreter for PyO3.
+- The three new focused Rust test targets passed nine tests under
+  `cargo llvm-cov --locked -p innovate-core --test native_cli_contract --test
+  public_contract_edges --test inference_failure_contracts --lcov`. Their local
+  report SHA-256 is `4bbfbc12607953ca684810f86dfe04c353abdfc1af23c59ab0335ad92e343bfc`.
+  The retained [coverage run](https://github.com/edithatogo/innovate/actions/runs/43853557986)
+  on `ca9739d5` reported 1,653/2,047 changed Rust lines; its LCOV SHA-256 is
+  `17ad521baca98c41cebddb06a232e0b32de40e884fce2b72e2f19b1721a89bf4`.
+  Mapping documentation-only line shifts and combining the local hits with that
+  report gives an estimated 1,901/2,047 (92.87%). This is a local estimate, not
+  a full coverage run or a Codecov decision for the eventual PR head.
+- `scripts/check_migration.py --release` still exits 1 for incomplete scientific
+  migration and acceptance. Release readiness and the dedicated offline-security
+  runner remain separate, unwaived gates.
+- PR #656 was squash-merged and its branch deleted while this packet was in
+  progress. Main commit `57d2916586d107c8affe90355e453abe27f01c26` has the same
+  Git tree as `ca9739d5`; the unpushed packet was rebased onto that commit as a
+  follow-up to main. Historical PR checks remain historical, and final-head
+  hosted documentation and coverage evidence is still required.
+
+## Main browser and CodeQL follow-up — 16 November 2026
+
+- Owner: chat `01a1e3e9-537d-72a0-acc9-56b9ba954680`; worktree
+  `/Users/doughnut/.codex/worktrees/innovate-pr656-doc-coverage/innovate`;
+  branch `codex/innovate-main-quality-20261116`; base
+  `b29a1d27f54fdd08d77881ee999772fceab7c03a`. Initial write scope is this
+  evidence entry only. Any source path requires exact diagnostic identification
+  and ownership reconciliation before editing. No native authentication or
+  tenant object is assigned to this lane.
+- PR #659 was closed in favor of draft #671. Its owner retains the overlapping
+  browser test files; the successor's hosted documentation workflow passed
+  164/164 browser cases on `b2ed945f9ffede3bdd00c29437636c0bf1eba03d`.
+  That is evidence for the successor head, not a main-branch pass.
+- Main CodeQL reported 129 Rust files extracted without errors and two with
+  errors. The exact `b29a1d27` database was downloaded read-only (archive
+  SHA-256 `6d36cf420d666e7b6b542d299a1c34feca9549dd8e710c33fdc76447bf3e1fee`)
+  and inspected with CodeQL CLI 2.27.4 and the matching `codeql/rust-queries`
+  0.1.46 pack. The source-file `ExtractionErrors.ql` query returned zero rows.
+  Its summary metric also counts warnings, which are being queried separately.
+- Next operation: identify the warnings and their source ownership, then make
+  the smallest qualified repair. Scientific release readiness and the dedicated
+  offline-security lane remain unchanged and independently unqualified.
+- The main database's `ExtractionErrors.ql` returned zero source-file rows.
+  Its `ExtractionWarnings.ql` returned two rows: the archived
+  `rust_network_petgraph_20261115/evidence/replay_probe.rs` and the active-track
+  `scientific_ecosystem_alignment_20261029/evidence/scenario-parity-20261113/
+  historical_producer.rs` have no semantic analyzer because neither is in a
+  Cargo manifest. The CodeQL summary counts warnings as well as errors. The
+  CSV receipts and database archive are in
+  `/Volumes/PortableSSD/.innovate-pr668-diagnostics.keHDMl/codeql/receipts/`
+  and its parent; the main-warning CSV SHA-256 is
+  `ceb7fd6e950c0ee52955924a0bad534350e1783aa39465c509f1184629359462`.
+- In an isolated source fixture, a nested manifest eliminated the warning.
+  The scenario probe type-checked against historical commit `3681c8a8` with
+  its original resolved dependency versions and hashbrown source; its lock
+  passed a local RustSec audit. The replay probe type-checked offline against
+  baseline `07d6d897` and a separately generated `ff7e077a` candidate overlay
+  with the recorded `network.rs` hash and `petgraph` configuration. Its lock
+  had no `paste` and passed the local audit. CodeQL 2.27.4 over both temporary
+  contexts returned zero extraction-error and zero extraction-warning rows.
+  These are isolated-fixture results, not a new main-branch CodeQL run.
+- A naive candidate alias to later commit `ead7d5e5` also type-checked but
+  changed other core sources and pulled in unmaintained `paste` 1.0.15; it was
+  rejected. No analysis manifest, historical source, dependency pin, scanner
+  configuration or security exemption has been committed to main by this lane.
+  A durable repair must provide the exact historical overlay before GitHub's
+  default scan without changing the scientific evidence or undermining the
+  concurrent dependency-remediation lane.
+- Draft PR #671's current head `070a04424dfb084758d1c0b201bf2980002ea81d`
+  passed [hosted documentation qualification](https://github.com/edithatogo/innovate/actions/runs/43869447887),
+  including 164/164 browser cases; the PR remains draft and its owner retains
+  the affected files. Main's own browser failure is not thereby repaired.
+  PR #668's description was updated and read back with the corrected CodeQL
+  finding and the successor's exact-head evidence.
+
+### Continuation: scoped browser and historical-scan repair
+
+- The user directed this lane to continue until both issues are resolved on
+  main while coordinating with PR #671. The source branch remains
+  `codex/innovate-main-quality-20261116` at base `b29a1d27`; the owned
+  preflight checkout will temporarily hold an independent historical analysis
+  support branch at `ff7e077a`, then return to target preflight use.
+- Allowed source scope is the browser qualification helper, its focused tests
+  and contracts under `docs/astro-site/{tests/browser,scripts}`, a new
+  non-production historical-analysis harness under `tools/codeql-evidence`,
+  and this plan. The support branch may add only a standalone candidate-analysis
+  manifest against the already recorded historical source. PR #671 retains its
+  branch and worktree; any browser backport must preserve its committed source
+  identity and be reconciled with its current head.
+- Keep active root Cargo manifests, production dependency pins, CodeQL default
+  setup, scientific release readiness, coverage thresholds and offline-security
+  workflows unchanged. Qualify the historical harness with real source,
+  lockfile audits and observed CodeQL diagnostics before proposing integration.
+- CodeQL's real-file fixture did not associate manifests under
+  `tools/codeql-evidence` with Rust probes outside those manifest directories.
+  This lane's allowed scope therefore also includes new standalone
+  `Cargo.toml` and `Cargo.lock` files beside the two named evidence probes.
+  The existing historical files and their hashes remain unchanged. The replay
+  manifest must bind distinct recorded baseline and candidate sources; a pinned
+  analysis-only support commit may supply the candidate manifest, without
+  changing the root workspace or the scientific/offline gates.
+- The scoped browser backport uses the original-response capture helper, its
+  focused tests and support fixture exactly from PR #671 head `070a0442`;
+  main's archived-version navigation remains present and now waits for each
+  navigation's network activity before starting the next. No failed-resource,
+  artifact-identity, accessibility, budget or case-count check was removed.
+  On Node 26.13.1 and pnpm 12.21.0, 47 JavaScript contract tests passed, the
+  site built 202 pages, Astro check reported zero errors or warnings, and
+  browser discovery listed 142 cases. Hosted browser execution remains required.
+- New standalone manifests and locks beside the two historical probes bind
+  the recorded source contexts without modifying the root workspace. The
+  replay candidate is pinned to manifest-only support commit
+  `b0a60804f6bcd407e2548197301a3976011b08e1`, retained by branch
+  `codex/innovate-codeql-historical-candidate`. Both locked Cargo checks passed
+  offline; RustSec audited 104 and 71 dependencies without advisories, and
+  neither analysis lock contains `paste`. The replay ran 160 full-response
+  comparisons and produced SHA-256
+  `47e3e6aeec589cc73ba5a17b4518c192a1db328b4e0b57e8e41e8a515ce99c80`,
+  exactly matching its historical receipt. This synthetic parity is not
+  independent scientific validation.
+- A CodeQL 2.27.4 Rust fixture using the published candidate commit and both
+  historical manifests returned zero extraction-error and zero extraction-
+  warning rows. Full-repository and hosted exact-head results remain required.
+  Scientific readiness and the offline-security boundary remain unchanged.

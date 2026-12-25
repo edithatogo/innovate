@@ -10,6 +10,6 @@ license = "Apache-2.0"
 repository = "https://github.com/edithatogo/innovate"
 
 [dependencies]
-innovate-core = { path = "../innovate-core" }
-paignia-core = { git = "https://github.com/edithatogo/paignia.git", rev = "da5e62098b14625411b409419606532762d62122" }
-paignia-solve = { git = "https://github.com/edithatogo/paignia.git", rev = "da5e62098b14625411b409419606532762d62122" }
+innovate-demand = { path = "../innovate-demand" }
+paignia-core = { git = "https://github.com/edithatogo/paignia.git", rev = "a04a19da06cc50e310a172574ed66f62000b891a", version = "=0.1.0", default-features = false }
+paignia-solve = { git = "https://github.com/edithatogo/paignia.git", rev = "a04a19da06cc50e310a172574ed66f62000b891a", version = "=0.1.0", default-features = false }
