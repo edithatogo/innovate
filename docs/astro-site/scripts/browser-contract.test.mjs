@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
-import { artifactPath, budgets, captureInputs, caseEvidenceComplete, darkEntryRoutes, expectedCaseTitles, fingerprint, loadInventory, measureArtifact, prefetchProbePath, projectNames, qualificationCoverage, retirementEntryRoutes, routeForSource, safeRelative, sha256, wcagTags } from './browser-contract.mjs';
+import { artifactPath, budgets, captureInputs, caseEvidenceComplete, darkEntryRoutes, expectedCaseTitles, fingerprint, loadInventory, measureArtifact, prefetchProbePath, projectNames, qualificationCoverage, reflowEntryRoutes, textEnlargementRoute, textEnlargementTitle, retirementEntryRoutes, routeForSource, safeRelative, sha256, wcagTags } from './browser-contract.mjs';
 
 function temporary(t) {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'innovate-browser-contract-'));
@@ -139,6 +139,10 @@ test('missing, filtered, skipped, and duplicated cases cannot qualify', () => {
   const inventory = { pages: darkEntryRoutes.map((route) => ({ route })) };
   const cases = projectNames.flatMap((project) => expectedCaseTitles(inventory).map((title) => ({ project, title, status: 'passed' })));
   assert.equal(cases.length, 46);
+  for (const project of projectNames) {
+    for (const route of reflowEntryRoutes) assert(cases.some((entry) => entry.project === project && entry.title === `reflow at 320 CSS pixels: ${route}`));
+    assert(cases.some((entry) => entry.project === project && entry.title === textEnlargementTitle));
+  }
   const complete = qualificationCoverage(inventory, cases);
   assert.equal(complete.expected, cases.length);
   assert.deepEqual(complete.missing, []);
@@ -216,6 +220,31 @@ test('both homepage projects require a unique original prefetch capture inside t
       assert.equal(caseEvidenceComplete(invalid), false, JSON.stringify(change));
     }
   }
+});
+
+test('reflow and enlargement proxies require their distinct ordinary evidence', () => {
+  const shared = (route, width, height, scan) => ({
+    'runtime-observation': { browser_version: 'fixture-version', viewport: { width, height }, console_errors: [], page_errors: [], failed_internal_resources: [], responses: [{ file: artifactPath(route), status: 200 }] },
+    'transfer-budget': { decoded_body_bytes: 100, successful_internal_responses: 1, byte_limit: budgets.initialPageBytes, request_limit: budgets.initialPageRequests },
+    [scan]: { violations: [], tags: wcagTags },
+  });
+  const route = reflowEntryRoutes[1];
+  const reflow = { title: `reflow at 320 CSS pixels: ${route}`, evidence: {
+    ...shared(route, 320, 568, 'axe-reflow-320-css-px'),
+    'reflow-observation': { route, geometry: { viewport: 320, document: 320, mainVisible: true }, browser_zoom_executed: false, human_at_evaluation: false },
+  } };
+  assert.equal(caseEvidenceComplete(reflow), true);
+  const overflow = structuredClone(reflow);
+  overflow.evidence['reflow-observation'].geometry.document = 330;
+  assert.equal(caseEvidenceComplete(overflow), false);
+  const enlargement = { title: textEnlargementTitle, evidence: {
+    ...shared(textEnlargementRoute, 640, 768, 'axe-root-text-200-percent-proxy'),
+    'text-enlargement-observation': { before_px: 16, after_px: 32, viewport_css_px: { width: 640, height: 768 }, actual_browser_zoom_executed: false, human_screen_reader_review: false },
+  } };
+  assert.equal(caseEvidenceComplete(enlargement), true);
+  const tooSmall = structuredClone(enlargement);
+  tooSmall.evidence['text-enlargement-observation'].after_px = 20;
+  assert.equal(caseEvidenceComplete(tooSmall), false);
 });
 
 test('retirement cases require notice identity, search exclusion, no code, accessibility and budget receipts', () => {

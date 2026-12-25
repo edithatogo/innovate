@@ -30,6 +30,13 @@ export const retirementEntryRoutes = [
   '/innovate/latest/api/python/',
   '/innovate/migration/',
 ];
+export const reflowEntryRoutes = [
+  '/innovate/',
+  '/innovate/native-migration/',
+  '/innovate/tutorials/public-data-fit/',
+];
+export const textEnlargementRoute = '/innovate/tutorials/public-data-fit/';
+export const textEnlargementTitle = 'enlarged-root-text proxy retains the public-data lesson';
 // Byte counts are decoded response bodies, not timing or compression scores.
 export const budgets = Object.freeze({
   artifactBytes: 25_000_000,
@@ -194,10 +201,8 @@ export function expectedCaseTitles(inventory) {
     'keyboard Pagefind search: Current Python API',
     'current navigation and retirement boundaries',
     'deterministic artifact budgets',
-    'reflow at 320 CSS pixels: /innovate/',
-    'reflow at 320 CSS pixels: /innovate/native-migration/',
-    'reflow at 320 CSS pixels: /innovate/tutorials/public-data-fit/',
-    'enlarged-root-text proxy retains the public-data lesson',
+    ...reflowEntryRoutes.map((route) => `reflow at 320 CSS pixels: ${route}`),
+    textEnlargementTitle,
   ];
 }
 
@@ -269,6 +274,25 @@ export function caseEvidenceComplete(entry) {
   } else if (entry.title.startsWith('keyboard Pagefind search: ')) {
     scan = evidence['axe-search-dialog'];
     if (!evidence['pagefind-results']?.first_result || !evidence['transfer-budget']) return false;
+  } else if (entry.title.startsWith('reflow at 320 CSS pixels: ')) {
+    route = entry.title.slice('reflow at 320 CSS pixels: '.length);
+    scan = evidence['axe-reflow-320-css-px'];
+    const observation = evidence['reflow-observation'];
+    const geometry = observation?.geometry;
+    if (!reflowEntryRoutes.includes(route) || observation?.route !== route
+      || geometry?.viewport !== 320 || !Number.isFinite(geometry?.document)
+      || geometry.document <= 0 || geometry.document > 321 || geometry.mainVisible !== true
+      || runtime.viewport?.width !== 320 || runtime.viewport?.height !== 568
+      || observation.browser_zoom_executed !== false || observation.human_at_evaluation !== false) return false;
+  } else if (entry.title === textEnlargementTitle) {
+    route = textEnlargementRoute;
+    scan = evidence['axe-root-text-200-percent-proxy'];
+    const observation = evidence['text-enlargement-observation'];
+    if (!Number.isFinite(observation?.before_px) || observation.before_px <= 0
+      || !Number.isFinite(observation?.after_px) || observation.after_px < 1.9 * observation.before_px
+      || observation.viewport_css_px?.width !== 640 || observation.viewport_css_px?.height !== 768
+      || runtime.viewport?.width !== 640 || runtime.viewport?.height !== 768
+      || observation.actual_browser_zoom_executed !== false || observation.human_screen_reader_review !== false) return false;
   } else if (entry.title === 'deterministic artifact budgets' && !evidence['artifact-budget']) return false;
   if (route && !runtime.responses.some((response) => response.file === artifactPath(route) && response.status === 200)) return false;
   if (route || entry.title.startsWith('keyboard Pagefind search: ')) {

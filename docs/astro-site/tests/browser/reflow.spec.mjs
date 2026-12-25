@@ -1,13 +1,10 @@
-import { test, expect, openPage, assertNoOverflow, scanAccessibility, attachJson } from './support.mjs';
+import { reflowEntryRoutes, textEnlargementRoute, textEnlargementTitle } from '../../scripts/browser-contract.mjs';
+import { test, expect, openPage, assertNoOverflow, scanAccessibility, assertTransferBudget, attachJson } from './support.mjs';
 
 // This is an automated reflow/resize proxy, not a certification of WCAG or
 // a replacement for browser zoom, AT and human-reader evaluation.
-for (const route of [
-  '/innovate/',
-  '/innovate/native-migration/',
-  '/innovate/tutorials/public-data-fit/',
-]) {
-  test(`reflow at 320 CSS pixels: ${route}`, async ({ page }, testInfo) => {
+for (const route of reflowEntryRoutes) {
+  test(`reflow at 320 CSS pixels: ${route}`, async ({ page, runtime }, testInfo) => {
     await page.setViewportSize({ width: 320, height: 568 });
     await openPage(page, route);
     await assertNoOverflow(page);
@@ -20,6 +17,7 @@ for (const route of [
     expect(geometry.viewport).toBe(320);
     expect(geometry.mainVisible).toBe(true);
     await scanAccessibility(page, testInfo, 'reflow-320-css-px');
+    await assertTransferBudget(runtime, testInfo);
     await attachJson(testInfo, 'reflow-observation', {
       route,
       geometry,
@@ -30,9 +28,9 @@ for (const route of [
   });
 }
 
-test('enlarged-root-text proxy retains the public-data lesson', async ({ page }, testInfo) => {
+test(textEnlargementTitle, async ({ page, runtime }, testInfo) => {
   await page.setViewportSize({ width: 640, height: 768 });
-  await openPage(page, '/innovate/tutorials/public-data-fit/');
+  await openPage(page, textEnlargementRoute);
   const before = await page.evaluate(() => parseFloat(getComputedStyle(document.documentElement).fontSize));
   await page.evaluate(() => { document.documentElement.style.fontSize = '200%'; });
   const after = await page.evaluate(() => parseFloat(getComputedStyle(document.documentElement).fontSize));
@@ -41,6 +39,7 @@ test('enlarged-root-text proxy retains the public-data lesson', async ({ page },
   await expect(page.locator('h1')).toBeVisible();
   await assertNoOverflow(page);
   await scanAccessibility(page, testInfo, 'root-text-200-percent-proxy');
+  await assertTransferBudget(runtime, testInfo);
   await attachJson(testInfo, 'text-enlargement-observation', {
     before_px: before,
     after_px: after,
