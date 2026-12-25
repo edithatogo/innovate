@@ -52,7 +52,7 @@ def _check_value(entry: dict[str, Any], tolerance: float) -> None:
 
 
 def validate_oracle_manifest(manifest: dict[str, Any]) -> list[str]:
-    if manifest.get("schema_version") != "1.1":
+    if not isinstance(manifest, dict) or manifest.get("schema_version") != "1.1":
         return ["unsupported oracle manifest schema_version"]
     errors: list[str] = []
     entries = manifest.get("oracles")
@@ -63,10 +63,10 @@ def validate_oracle_manifest(manifest: dict[str, Any]) -> list[str]:
         return ["required oracle cases must each occur once"]
     for idx, entry in enumerate(entries):
         try:
-            if not entry.get("input") or not entry.get("licence"):
+            if not isinstance(entry.get("input"), dict) or not entry["input"] or not entry.get("licence"):
                 raise ValueError("missing input or licence")
             tol = entry["tolerance"]
-            if not isinstance(tol, (int, float)) or not math.isfinite(tol) or tol <= 0.0:
+            if type(tol) not in (int, float) or not math.isfinite(tol) or tol <= 0.0:
                 raise ValueError("missing positive finite tolerance")
             if _file_sha256(entry["reference_path"]) == _file_sha256(entry["kernel_path"]):
                 raise ValueError("reference and kernel have identical source bytes")
@@ -74,7 +74,7 @@ def validate_oracle_manifest(manifest: dict[str, Any]) -> list[str]:
             if hashlib.sha256(data.encode()).hexdigest() != entry["input_sha256"]:
                 raise ValueError("input fingerprint differs")
             _check_value(entry, tol)
-        except (KeyError, OSError, TypeError, ValueError) as error:
+        except (KeyError, OSError, OverflowError, TypeError, ValueError) as error:
             errors.append(f"oracles[{idx}]: {error}")
     return errors
 
@@ -105,3 +105,25 @@ def test_missing_or_malformed_model_coverage_is_rejected(replacement):
     manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
     manifest["oracles"][-1]["model"] = replacement
     assert validate_oracle_manifest(manifest) == ["required oracle cases must each occur once"]
+
+
+@pytest.mark.parametrize("bad", [-1.0, 0.0, float("nan"), float("inf"), True, None])
+def test_invalid_tolerance_types_and_values_are_rejected(bad):
+    manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
+    manifest["oracles"][0]["tolerance"] = bad
+    assert any("positive finite tolerance" in error for error in validate_oracle_manifest(manifest))
+
+
+def test_changed_input_requires_a_new_bound_fingerprint():
+    manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
+    manifest["oracles"][0]["input"]["p"] = 0.99
+    assert any("input fingerprint differs" in error for error in validate_oracle_manifest(manifest))
+
+
+def test_missing_input_and_unsupported_source_are_rejected():
+    manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
+    candidate = copy.deepcopy(manifest)
+    candidate["oracles"][0]["input"] = None
+    assert any("missing input" in error for error in validate_oracle_manifest(candidate))
+    manifest["oracles"][0]["source"] = "invented"
+    assert any("unrecognised reference" in error for error in validate_oracle_manifest(manifest))
