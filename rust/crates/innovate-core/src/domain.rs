@@ -341,7 +341,7 @@ fn bass_x_and_ratio(t: f64, p: f64, q: f64) -> Result<(f64, f64), InnovationErro
             "rate-time product underflows to zero",
         ));
     }
-    if !x.is_finite() {
+    if q > 0.0 && q.ln() - p.ln() > f64::MAX.ln() && q.ln() - p.ln() - x < -f64::MAX.ln() {
         return Err(InnovationError::new(
             "non_finite_result",
             "rate-time product is not representable",
