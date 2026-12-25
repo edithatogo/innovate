@@ -52,6 +52,14 @@ pub fn step_active_use(
     if !dt.is_finite()
         || dt < 0.0
         || state.active.iter().any(|x| !x.is_finite() || *x < 0.0)
+        || state
+            .cumulative_starts
+            .iter()
+            .any(|x| !x.is_finite() || *x < 0.0)
+        || state
+            .cumulative_stops
+            .iter()
+            .any(|x| !x.is_finite() || *x < 0.0)
         || rates.starts.iter().any(|x| !x.is_finite() || *x < 0.0)
         || rates.stops.iter().any(|x| !x.is_finite() || *x < 0.0)
         || rates
@@ -62,18 +70,30 @@ pub fn step_active_use(
     {
         return Err(InnovationError::new(
             "invalid_input",
-            "stocks, rates, and dt must be finite and nonnegative",
+            "stocks, cumulative flows, rates, and dt must be finite and nonnegative",
         ));
     }
-
+    if dt == 0.0 {
+        return Ok(state.clone());
+    }
     let mut next_active = Vec::with_capacity(k);
     let mut next_starts = Vec::with_capacity(k);
     let mut next_stops = Vec::with_capacity(k);
     for i in 0..k {
-        let in_switch: f64 = (0..k).filter(|&j| j != i).map(|j| rates.switch[j][i]).sum();
-        let out_switch: f64 = (0..k).filter(|&j| j != i).map(|j| rates.switch[i][j]).sum();
-        let updated =
-            state.active[i] + (rates.starts[i] + in_switch - rates.stops[i] - out_switch) * dt;
+        let switch_net: f64 = (0..k)
+            .filter(|&j| j != i)
+            .map(|j| rates.switch[j][i] - rates.switch[i][j])
+            .sum();
+        let net_rate = (rates.starts[i] - rates.stops[i]) + switch_net;
+        let updated = state.active[i] + net_rate * dt;
+        let next_start = state.cumulative_starts[i] + rates.starts[i] * dt;
+        let next_stop = state.cumulative_stops[i] + rates.stops[i] * dt;
+        if !updated.is_finite() || !next_start.is_finite() || !next_stop.is_finite() {
+            return Err(InnovationError::new(
+                "non_finite_result",
+                "active use step result must be finite",
+            ));
+        }
         if updated < -1e-12 {
             return Err(InnovationError::new(
                 "negative_stock",
@@ -81,8 +101,8 @@ pub fn step_active_use(
             ));
         }
         next_active.push(updated.max(0.0));
-        next_starts.push(state.cumulative_starts[i] + rates.starts[i] * dt);
-        next_stops.push(state.cumulative_stops[i] + rates.stops[i] * dt);
+        next_starts.push(next_start);
+        next_stops.push(next_stop);
     }
     Ok(ActiveUseState {
         active: next_active,
@@ -110,13 +130,26 @@ pub fn expected_transactions(
         .iter()
         .zip(&supply.prescriptions_per_active)
         .map(|(&a, &s)| {
+            if !a.is_finite() || a < 0.0 {
+                return Err(InnovationError::new(
+                    "invalid_active_stock",
+                    "active stock must be finite and nonnegative",
+                ));
+            }
             if !s.is_finite() || s < 0.0 {
                 return Err(InnovationError::new(
                     "invalid_supply_intensity",
                     "supply intensity must be finite and nonnegative",
                 ));
             }
-            Ok(a * s)
+            let value = a * s;
+            if !value.is_finite() {
+                return Err(InnovationError::new(
+                    "non_finite_result",
+                    "transactions result must be finite",
+                ));
+            }
+            Ok(value)
         })
         .collect()
 }
