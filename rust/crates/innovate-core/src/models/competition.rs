@@ -48,33 +48,60 @@ pub fn competing_rates(
         ));
     }
     if !t.is_finite()
+        || t < 0.0
         || !params.market_capacity.is_finite()
         || params.market_capacity <= 0.0
         || state.adoption.iter().any(|x| !x.is_finite() || *x < 0.0)
+        || params.entry_times.iter().any(|x| !x.is_finite())
         || params.p.iter().any(|x| !x.is_finite() || *x < 0.0)
         || params.q.iter().any(|x| !x.is_finite() || *x < 0.0)
+        || params
+            .interaction
+            .iter()
+            .flatten()
+            .any(|x| !x.is_finite())
     {
         return Err(InnovationError::new(
             "invalid_parameter",
-            "competition inputs must be finite and nonnegative",
+            "competition inputs must be finite, with nonnegative time, adoption, and coefficients",
         ));
     }
     let total: f64 = state.adoption.iter().sum();
+    if !total.is_finite() {
+        return Err(InnovationError::new(
+            "non_finite_result",
+            "competing rate result must be finite",
+        ));
+    }
     let remaining = (params.market_capacity - total).max(0.0);
-    let mut rates = vec![0.0_f64; k];
+    let mut rates = vec![0.0; k];
     for i in 0..k {
         if t < params.entry_times[i] {
-            rates[i] = 0.0;
+            continue;
+        }
+        let interaction_pressure: f64 = (0..k)
+            .filter(|&j| j != i && t >= params.entry_times[j])
+            .map(|j| params.interaction[i][j] * (state.adoption[j] / params.market_capacity))
+            .sum();
+        if !interaction_pressure.is_finite() {
+            return Err(InnovationError::new(
+                "non_finite_result",
+                "competing rate result must be finite",
+            ));
+        }
+        if remaining == 0.0 {
             continue;
         }
         let own_share = state.adoption[i] / params.market_capacity;
-        let mut pressure = params.p[i] + params.q[i] * own_share;
-        for j in 0..k {
-            if i != j && t >= params.entry_times[j] {
-                pressure += params.interaction[i][j] * (state.adoption[j] / params.market_capacity);
-            }
+        let pressure = params.p[i] + params.q[i] * own_share + interaction_pressure;
+        let rate = pressure * remaining;
+        if !rate.is_finite() {
+            return Err(InnovationError::new(
+                "non_finite_result",
+                "competing rate result must be finite",
+            ));
         }
-        rates[i] = (pressure * remaining).max(0.0);
+        rates[i] = rate.max(0.0);
     }
     Ok(MarketRates { rates })
 }

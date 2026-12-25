@@ -252,10 +252,8 @@ pub fn bass_cumulative(t: f64, p: f64, q: f64, m: f64) -> Result<f64, Innovation
     if t == 0.0 {
         return Ok(0.0);
     }
-    let rate = p + q;
-    let ratio_term = if q == 0.0 { 0.0 } else { (q.ln() - p.ln() - rate * t).exp() };
-    let x = rate * t;
-    let value = if x < 1e-8 && m > 0.0 { (m.ln() + rate.ln() + t.ln() - ratio_term.ln_1p()).exp() } else { m * (-(-x).exp_m1()) / (1.0 + ratio_term) };
+    let (x, ratio_term) = bass_x_and_ratio(t, p, q)?;
+        let value = bass_cumulative_value(x, p, q, m, t, ratio_term);
     Ok(value.clamp(0.0, m))
 }
 pub(crate) fn bass_curve(p: f64, q: f64, m: f64) -> impl Fn(f64) -> (f64, f64) {
@@ -286,4 +284,73 @@ pub(crate) fn bass_curve(p: f64, q: f64, m: f64) -> impl Fn(f64) -> (f64, f64) {
         let rate = (log_m + 2.0 * log_sum - log_p - elapsed - 2.0 * log_denominator).exp();
         (level, rate)
     }
+}
+    fn bass_cumulative_value(x: f64, p: f64, q: f64, m: f64, t: f64, ratio_term: f64) -> f64 {
+        let scale = p.max(q);
+    let log_rate = scale.ln() + (p / scale + q / scale).ln();
+    if x < 1e-8 {
+        let log_value = m.ln() + log_rate + t.ln() - ratio_term.ln_1p();
+        if log_value >= -700.0 {
+            log_value.exp()
+        } else {
+            let scale = p.max(q);
+            let denom_ratio = (p / scale + q / scale) / (p / scale + (q / scale) * (-x).exp());
+            let numer_ratio = if x == 0.0 { 1.0 } else { -(-x).exp_m1() / x };
+            let correction = numer_ratio * denom_ratio;
+            let (lm, lp, lt) = (m.ln(), p.ln(), t.ln());
+            if (lm + lp).abs() <= (lm + lt).abs() && (lm + lp).abs() <= (lp + lt).abs() {
+                (m * p) * t * correction
+            } else if (lm + lt).abs() <= (lp + lt).abs() {
+                (m * t) * p * correction
+            } else {
+                (p * t) * m * correction
+            }
+        }
+    } else {
+        m * (-(-x).exp_m1()) / (1.0 + ratio_term)
+        }
+    }
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+fn bass_x_and_ratio(t: f64, p: f64, q: f64) -> Result<(f64, f64), InnovationError> {
+    // Scale each rate by time before summing so p + q cannot overflow
+    // when the rate-time product itself is representable.
+    let x = p * t + q * t;
+    if x == 0.0 && p <= f64::MIN_POSITIVE {
+        return Err(InnovationError::new(
+            "numerical_underflow",
+            "rate-time product underflows to zero",
+        ));
+    }
+    if q > 0.0 && q.ln() - p.ln() > f64::MAX.ln() && q.ln() - p.ln() - x < -f64::MAX.ln() {
+        return Err(InnovationError::new(
+            "non_finite_result",
+            "rate-time product is not representable",
+        ));
+    }
+    let ratio_term = if q == 0.0 {
+        0.0
+    } else {
+        (q.ln() - p.ln() - x).exp()
+    };
+    Ok((x, ratio_term))
 }
