@@ -81,7 +81,7 @@ pub fn competing_rates(
         }
         let interaction_pressure: f64 = (0..k)
             .filter(|&j| j != i && t >= params.entry_times[j])
-            .map(|j| params.interaction[i][j] * state.adoption[j] / params.market_capacity)
+            .map(|j| params.interaction[i][j] * (state.adoption[j] / params.market_capacity))
             .sum();
         if !interaction_pressure.is_finite() {
             return Err(InnovationError::new(
@@ -91,17 +91,6 @@ pub fn competing_rates(
         }
         if remaining == 0.0 {
             continue;
-        }
-        if params.p[i] == f64::MAX
-            || params.q[i] == f64::MAX
-            || (0..k).any(|j| {
-                j != i && t >= params.entry_times[j] && params.interaction[i][j] == f64::MAX
-            })
-        {
-            return Err(InnovationError::new(
-                "non_finite_result",
-                "competing rate result must be finite",
-            ));
         }
         let own_share = state.adoption[i] / params.market_capacity;
         let pressure = params.p[i] + params.q[i] * own_share + interaction_pressure;
