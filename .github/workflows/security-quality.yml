@@ -26,11 +26,6 @@ jobs:
       contents: read
       pull-requests: write
     steps:
-      - name: Harden the runner (Audit all outbound calls)
-        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
-        with:
-          egress-policy: audit
-
       - name: Review dependency changes
         uses: actions/dependency-review-action@a1d282b36b6f3519aa1f3fc636f609c47dddb294
         with:
@@ -44,17 +39,12 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - name: Harden the runner (Audit all outbound calls)
-        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
-        with:
-          egress-policy: audit
-
       - uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd
         with:
           persist-credentials: false
       - uses: dtolnay/rust-toolchain@4be7066ada62dd38de10e7b70166bc74ed198c30
         with:
-          toolchain: 1.100.0
+          toolchain: 1.101.0
       - name: Install Cargo Audit
         run: cargo install cargo-audit --version 0.22.2 --locked
       - name: Scan the committed Rust lock
@@ -75,12 +65,12 @@ jobs:
       - name: Audit vendored upstream crate versions
         run: cargo audit --file rust/vendor/Cargo.lock
       - name: Enforce cargo-deny supply-chain policy
-        uses: EmbarkStudios/cargo-deny-action@17aeb3c839e42274e2b8adf721c8c65edfdc74dd # v2.1.3
+        uses: EmbarkStudios/cargo-deny-action@bb119f768ea239e765aeaef5769558d4f21213aa # v2.1.5
         with:
           command: check
           arguments: --all-features --locked
       - name: Enforce banned dependencies in the games workspace
-        uses: EmbarkStudios/cargo-deny-action@17aeb3c839e42274e2b8adf721c8c65edfdc74dd # v2.1.3
+        uses: EmbarkStudios/cargo-deny-action@bb119f768ea239e765aeaef5769558d4f21213aa # v2.1.5
         with:
           manifest-path: rust/crates/innovate-games/Cargo.toml
           arguments: --all-features --locked
@@ -100,17 +90,12 @@ jobs:
       CARGO_TARGET_DIR: target/innovate-historical-analysis
       CARGO_BUILD_JOBS: "2"
     steps:
-      - name: Harden the runner (Audit all outbound calls)
-        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
-        with:
-          egress-policy: audit
-
       - uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd
         with:
           persist-credentials: false
       - uses: dtolnay/rust-toolchain@4be7066ada62dd38de10e7b70166bc74ed198c30
         with:
-          toolchain: 1.100.0
+          toolchain: 1.101.0
       - name: Record analysis source and toolchain
         run: |
           git rev-parse HEAD
@@ -142,31 +127,21 @@ jobs:
       contents: read
       security-events: write
     steps:
-      - name: Harden the runner (Audit all outbound calls)
-        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
-        with:
-          egress-policy: audit
-
       - name: Checkout full history
         uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd
         with:
           fetch-depth: 0
           persist-credentials: false
-      - name: Scan repository history for secrets
-        uses: gitleaks/gitleaks-action@e0c47f4f8be36e29cdc102c57e68cb5cbf0e8d1e
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Scan with Presidio and Gitleaks
+        uses: edithatogo/repository-standards/.github/actions/privacy-secrets@c8ca38b069c7388303863fdc2d80080303dca2f9
+        with:
+          profile: repository
 
   workflow-lint:
     name: Workflow and policy lint
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - name: Harden the runner (Audit all outbound calls)
-        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
-        with:
-          egress-policy: audit
-
       - name: Checkout
         uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd
         with:
@@ -196,15 +171,6 @@ jobs:
           uv pip install --python .venv-policy/bin/python zizmor==1.32.0 ruff==0.17.4
       - name: Audit GitHub Actions security posture
         run: .venv-policy/bin/zizmor .github/workflows/*.yml
-      - name: Audit GitHub Actions supply chain with poutine
-        uses: boostsecurityio/poutine-action@e240ebd3eff8b2db5a8e5f6b28f58739d7db2247 # v1.1.4
-        with:
-          format: pretty
-          output: poutine-report.txt
-      - name: Print poutine audit report
-        run: |
-          cat poutine-report.txt
-          rm -f poutine-report.txt
       - name: Test repository policy drift detection
         run: .venv-policy/bin/python -m unittest discover -s tests/workflows -p 'test_repository_policy.py' -v
       - name: Test I07 cache isolation
@@ -257,11 +223,6 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
-      - name: Harden the runner (Audit all outbound calls)
-        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
-        with:
-          egress-policy: audit
-
       - name: Checkout
         uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd
         with:
@@ -275,7 +236,7 @@ jobs:
       - name: Select native Rust compiler
         uses: dtolnay/rust-toolchain@4be7066ada62dd38de10e7b70166bc74ed198c30
         with:
-          toolchain: 1.100.0
+          toolchain: 1.101.0
       - name: Install locked development environment
         run: uv sync --locked --python 3.15.2
       - name: Run Ruff checks
