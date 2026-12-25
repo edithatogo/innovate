@@ -14,3 +14,10 @@
   outline: 2px solid var(--sl-color-text-accent);
   outline-offset: -2px;
 }
+
+/* Code blocks wrap instead of becoming non-focusable scroll regions. */
+.sl-markdown-content .expressive-code pre[data-language],
+.sl-markdown-content .expressive-code .ec-line {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}

@@ -1,0 +1,16 @@
+[workspace]
+
+[package]
+name = "innovate-historical-scenario-analysis"
+version = "0.0.0"
+edition = "2024"
+publish = false
+license = "Apache-2.0"
+
+[[test]]
+name = "historical-producer"
+path = "historical_producer.rs"
+
+[dependencies]
+innovate-core = { git = "https://github.com/edithatogo/innovate.git", rev = "91fbd8b059905b20bde0e85ae0e2565cf85ef67d" }
+serde_json = { version = "=1.0.157", features = ["float_roundtrip"] }
