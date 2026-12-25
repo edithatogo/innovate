@@ -77,6 +77,12 @@ pub fn choice_shares(
         .zip(&choices.price)
         .map(|(&q, &p)| params.alpha_quality * q + params.beta_price * p)
         .collect();
+    if utilities.iter().any(|u| !u.is_finite()) {
+        return Err(InnovationError::new(
+            "non_finite_utility",
+            "choice utilities must be finite",
+        ));
+    }
     let max_u = utilities.iter().copied().fold(0.0_f64, f64::max);
     let mut exps: Vec<f64> = utilities.iter().map(|&u| (u - max_u).exp()).collect();
     let outside = (-max_u).exp();
