@@ -1,0 +1,73 @@
+{
+  "observed_at_utc": "2026-11-16T12:26:07.430939+00:00",
+  "repository": "https://github.com/edithatogo/innovate",
+  "sources": {
+    "archive_description": "https://www.gharchive.org/",
+    "github_event_reference": "https://docs.github.com/en/rest/activity",
+    "history_revision": "d36c33f6b4fb480828ddb9aae0121f3379667015"
+  },
+  "source_archives": [
+    {
+      "url": "https://data.gharchive.org/2025-07-07-22.json.gz",
+      "bytes": 82421053,
+      "sha256": "ff5a05db77d633d330b490c9de8bfbbbd1847b395923708230632626210e0514"
+    },
+    {
+      "url": "https://data.gharchive.org/2025-11-06-22.json.gz",
+      "bytes": 38878752,
+      "sha256": "5e71a5358699534cbe699a064af83b0e98cbb0ee6d72844c6bee0d090132a698"
+    },
+    {
+      "url": "https://data.gharchive.org/2026-05-06-7.json.gz",
+      "bytes": 27573104,
+      "sha256": "7d7ceb303260d417831ae4e96050bd2c25a5818386f7c9d2e29e2d700944a4fc"
+    }
+  ],
+  "selected_public_events": [
+    {
+      "id": "51799263412",
+      "public": true,
+      "type": "ReleaseEvent",
+      "action": "published",
+      "created_at_utc": "2025-07-07T22:50:35Z",
+      "number": null,
+      "tag": "v0.1.1",
+      "source_hour": "2025-07-07-22",
+      "event_line_sha256_without_line_ending": "268a846818a01b7cc097eb24ebe58f5ec63d90029e894e4f272ce30d14c42fd8"
+    },
+    {
+      "id": "4519146981",
+      "public": true,
+      "type": "PullRequestEvent",
+      "action": "opened",
+      "created_at_utc": "2025-11-06T22:51:28Z",
+      "number": 60,
+      "tag": null,
+      "source_hour": "2025-11-06-22",
+      "event_line_sha256_without_line_ending": "569fa654f6cb02e2061f1b854d010ad01398759b359f4f2ca501ab3fcc63d552"
+    },
+    {
+      "id": "9134843208",
+      "public": true,
+      "type": "PullRequestEvent",
+      "action": "opened",
+      "created_at_utc": "2026-05-06T07:27:57Z",
+      "number": 74,
+      "tag": null,
+      "source_hour": "2026-05-06-7",
+      "event_line_sha256_without_line_ending": "eaacaf1a65ac4b13b07f38d25b28fb2a11b3fe146a9efe091a6f89cae8d5ac57"
+    }
+  ],
+  "reachable_commit_counts_by_utc_committer_month": {
+    "2025-07": 206,
+    "2025-08": 9,
+    "2025-11": 31,
+    "2026-04": 215,
+    "2026-05": 114,
+    "2026-06": 449,
+    "2026-07": 159,
+    "2026-08": 1,
+    "2026-11": 74
+  },
+  "limitations": "Three sampled public events demonstrate those public observations across time, not uninterrupted public visibility, complete activity or JOSS editorial acceptance. Git commit dates and counts alone do not establish historical public visibility or research use."
+}
