@@ -1,7 +1,6 @@
 use crate::calendar_time::{Date, Timestamp};
 use serde_json::{Value, json};
 use std::collections::BTreeMap;
-use time::{Date, Duration, Month};
 
 const MAX_PERIODS: usize = 100_000;
 
@@ -97,12 +96,6 @@ fn add_value<K: Ord>(
     Ok(())
 }
 
-fn month_start(date: Date, offset: i32) -> Option<Date> {
-    let months = date.year() * 12 + i32::from(u8::from(date.month())) - 1 + offset;
-    let month = Month::try_from(months.rem_euclid(12) as u8 + 1).ok()?;
-    supported_date(Date::from_calendar_date(months.div_euclid(12), month, 1).ok()?)
-}
-
 fn aggregate_dates(
     dates: Vec<Date>,
     values: Vec<f64>,
@@ -110,7 +103,7 @@ fn aggregate_dates(
     start_month: i32,
 ) -> Result<Value, &'static str> {
     let period_end = matches!(frequency, "M" | "ME" | "QE" | "YE");
-    let months: i32 = match frequency {
+    let months = match frequency {
         "M" | "ME" | "MS" => 1,
         "QS" | "QE" => 3,
         "YS" | "YE" => 12,
@@ -129,7 +122,6 @@ fn aggregate_dates(
             }
             _ => Some(date),
         }
-        .and_then(supported_date)
         .ok_or("calendar bucket outside supported date range")?;
         add_value(&mut sums, bucket, value)?;
     }
