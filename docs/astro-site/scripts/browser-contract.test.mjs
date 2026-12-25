@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
-import { artifactPath, budgets, caseEvidenceComplete, darkEntryRoutes, expectedCaseTitles, fingerprint, loadInventory, measureArtifact, prefetchProbePath, projectNames, qualificationCoverage, routeForSource, safeRelative, sha256, wcagTags } from './browser-contract.mjs';
+import { artifactPath, budgets, captureInputs, caseEvidenceComplete, darkEntryRoutes, expectedCaseTitles, fingerprint, loadInventory, measureArtifact, prefetchProbePath, projectNames, qualificationCoverage, retirementEntryRoutes, routeForSource, safeRelative, sha256, wcagTags } from './browser-contract.mjs';
 
 function temporary(t) {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'innovate-browser-contract-'));
@@ -138,7 +138,7 @@ test('fingerprints bind paths and bytes, exclude reports, and reject symlinks', 
 test('missing, filtered, skipped, and duplicated cases cannot qualify', () => {
   const inventory = { pages: darkEntryRoutes.map((route) => ({ route })) };
   const cases = projectNames.flatMap((project) => expectedCaseTitles(inventory).map((title) => ({ project, title, status: 'passed' })));
-  assert.equal(cases.length, 38);
+  assert.equal(cases.length, 46);
   const complete = qualificationCoverage(inventory, cases);
   assert.equal(complete.expected, cases.length);
   assert.deepEqual(complete.missing, []);

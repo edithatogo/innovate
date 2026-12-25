@@ -3,6 +3,9 @@
 from __future__ import annotations
 
 import json
+import sys
+from copy import deepcopy
+from importlib.util import find_spec
 from pathlib import Path
 from typing import Any
 
@@ -10,7 +13,7 @@ import pytest
 
 
 def bind_decision(binding: dict[str, Any]) -> dict[str, Any]:
-    """Validate DecisionBinding and compute exact two-strategy EVPI over correlated draws."""
+    """Independent test-only reference, not an installed Voiage adapter."""
     spec = json.loads(Path("specs/innovation-decision-binding-v1.json").read_text(encoding="utf-8"))
     for field in spec["required_fields"]:
         if field not in binding:
@@ -37,8 +40,9 @@ def bind_decision(binding: dict[str, Any]) -> dict[str, Any]:
     return {"evpi": evpi, "best_expected_nb": best_expected, "n_draws": n_draws}
 
 
-def test_correlated_draws_evpi_and_rejection_of_raw_prescriptions():
-    valid_binding = {
+@pytest.fixture
+def valid_binding() -> dict[str, Any]:
+    return {
         "schema_version": "1.0",
         "perspective": "healthcare_payer",
         "population": 10000,
@@ -51,6 +55,9 @@ def test_correlated_draws_evpi_and_rejection_of_raw_prescriptions():
             {"id": "new_therapy", "draws": [{"draw_id": 0, "net_benefit": 15.0}, {"draw_id": 1, "net_benefit": 12.0}]},
         ],
     }
+
+
+def test_correlated_draws_evpi_and_rejection_of_raw_prescriptions(valid_binding: dict[str, Any]):
     res = bind_decision(valid_binding)
     # E[NB_sq]=15, E[NB_new]=13.5 -> max=15; E[max(10,15), max(20,12)]=(15+20)/2=17.5 -> EVPI=2.5
     assert res["evpi"] == pytest.approx(2.5)
@@ -71,3 +78,36 @@ def test_correlated_draws_evpi_and_rejection_of_raw_prescriptions():
 
     with pytest.raises(ValueError, match="invalid fit"):
         bind_decision(dict(valid_binding, fit_status="invalid"))
+
+
+def test_installed_voiage_decision_binding(valid_binding: dict[str, Any]) -> None:
+    """Exercise the actual optional provider; its absence leaves E02 unqualified."""
+    if find_spec("voiage") is None:
+        pytest.skip("Optional Voiage provider is not installed; E02 is not qualified")
+
+    import voiage._core
+    import voiage.innovate_binding as adapter
+
+    environment = Path(sys.prefix).resolve()
+    assert Path(adapter.__file__).resolve().is_relative_to(environment)
+    assert Path(voiage._core.__file__).resolve().is_relative_to(environment)
+
+    loaded = adapter.load_innovate_decision_binding(valid_binding)
+    result = adapter.evaluate_innovate_decision_binding(valid_binding)
+    assert loaded.strategy_ids == ["status_quo", "new_therapy"]
+    assert loaded.draw_ids == [0, 1]
+    assert result["evpi"] == pytest.approx(2.5)
+    assert result["evpi"] == pytest.approx(bind_decision(valid_binding)["evpi"])
+
+    for field, invalid, message in (
+        ("schema_version", "2.0", "schema version"),
+        ("fit_status", "invalid", "fit_status"),
+        ("units", "prescriptions", "utilities"),
+    ):
+        with pytest.raises(ValueError, match=message):
+            adapter.evaluate_innovate_decision_binding({**valid_binding, field: invalid})
+
+    mispaired = deepcopy(valid_binding)
+    mispaired["strategies"][1]["draws"].reverse()
+    with pytest.raises(ValueError, match="align"):
+        adapter.evaluate_innovate_decision_binding(mispaired)
