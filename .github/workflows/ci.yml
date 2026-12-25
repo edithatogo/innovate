@@ -25,11 +25,6 @@ jobs:
       SCCACHE_GHA_ENABLED: "true"
       RUSTC_WRAPPER: "sccache"
     steps:
-      - name: Harden the runner (Audit all outbound calls)
-        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
-        with:
-          egress-policy: audit
-
       - uses: actions/checkout@6026fb2ad3aa556d78b517cf65c8c1f832075860
         with:
           persist-credentials: false
@@ -38,13 +33,13 @@ jobs:
           enable-cache: true
       - uses: dtolnay/rust-toolchain@4be7066ada62dd38de10e7b70166bc74ed198c30
         with:
-          toolchain: 1.100.0
+          toolchain: 1.101.0
           components: rustfmt, clippy
       - uses: Mozilla-Actions/sccache-action@fc920bf0ec8de6ee65d409111f7ec508035751ba # v0.0.11
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
         with:
           shared-key: "${{ matrix.os }}-native-python"
-      - uses: taiki-e/install-action@fe3acb53a98b62c772db35de75ce0e4595e7ca8c # v2
+      - uses: taiki-e/install-action@f3a5dec8ce3745cc672898b7480dc5425573cb87 # v2
         with:
           tool: cargo-nextest
       - run: uv sync --locked --python 3.15.2
@@ -103,17 +98,18 @@ jobs:
         run: |
           set -euo pipefail
           replay="$PWD/target/i07"
+          scratch="$(mktemp -d "$RUNNER_TEMP/innovate-i07.XXXXXX")"
           provider="$replay/provider"
           verifier="$provider/verification/uogto_interchange"
-          uv venv --python "$(cat .python-version)" "$replay/python"
-          python="$replay/python/bin/python"
+          uv venv --python "$(cat .python-version)" "$scratch/python"
+          python="$scratch/python/bin/python"
           "$python" -I -c 'import sys; assert sys.version_info[:3] == (3, 15, 2)'
           uv pip install --python "$python" --require-hashes --only-binary :all: -r "$verifier/requirements.txt"
-          "$python" -I "$verifier/interchange.py" stage --ontology-dir "$replay/ontology"
+          "$python" -I "$verifier/interchange.py" stage --ontology-dir "$scratch/ontology"
           CARGO_TARGET_DIR="$replay/target" cargo build --release --locked \
             --manifest-path "$provider/crates/paignia-io/Cargo.toml" --example solve -j 2
           "$python" -I specs/ecosystem/uogto/verify_price_commitment.py \
-            "$provider" "$replay/ontology" "$replay/target/release/examples/solve" "$replay/receipt.json"
+            "$provider" "$scratch/ontology" "$replay/target/release/examples/solve" "$replay/receipt.json"
       - name: Retain the I07 receiving receipt
         if: matrix.os == 'ubuntu-latest'
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
@@ -221,11 +217,6 @@ jobs:
     if: always()
     runs-on: ubuntu-latest
     steps:
-      - name: Harden the runner (Audit all outbound calls)
-        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
-        with:
-          egress-policy: audit
-
       - name: Require the native matrix, including Rust formatting and Python lint
         env:
           RESULT: ${{ needs.native-python.result }}
@@ -239,11 +230,6 @@ jobs:
     if: always()
     runs-on: ubuntu-latest
     steps:
-      - name: Harden the runner (Audit all outbound calls)
-        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
-        with:
-          egress-policy: audit
-
       - name: Require native Rust and Python tests on every platform
         env:
           RESULT: ${{ needs.native-python.result }}
@@ -256,11 +242,6 @@ jobs:
       SCCACHE_GHA_ENABLED: "true"
       RUSTC_WRAPPER: "sccache"
     steps:
-      - name: Harden the runner (Audit all outbound calls)
-        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
-        with:
-          egress-policy: audit
-
       - uses: actions/checkout@6026fb2ad3aa556d78b517cf65c8c1f832075860
         with:
           persist-credentials: false
@@ -269,7 +250,7 @@ jobs:
           enable-cache: true
       - uses: dtolnay/rust-toolchain@4be7066ada62dd38de10e7b70166bc74ed198c30
         with:
-          toolchain: 1.100.0
+          toolchain: 1.101.0
       - uses: Mozilla-Actions/sccache-action@fc920bf0ec8de6ee65d409111f7ec508035751ba # v0.0.11
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
         with:
@@ -306,17 +287,12 @@ jobs:
       SCCACHE_GHA_ENABLED: "true"
       RUSTC_WRAPPER: "sccache"
     steps:
-      - name: Harden the runner (Audit all outbound calls)
-        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
-        with:
-          egress-policy: audit
-
       - uses: actions/checkout@6026fb2ad3aa556d78b517cf65c8c1f832075860
         with:
           persist-credentials: false
       - uses: dtolnay/rust-toolchain@4be7066ada62dd38de10e7b70166bc74ed198c30
         with:
-          toolchain: 1.100.0
+          toolchain: 1.101.0
       - uses: Mozilla-Actions/sccache-action@fc920bf0ec8de6ee65d409111f7ec508035751ba # v0.0.11
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
         with:
