@@ -1,0 +1,106 @@
+# Copyright (c) 2026 Innovate contributors
+# SPDX-License-Identifier: Apache-2.0
+name: Qodana source supplement
+
+'on':
+  pull_request:
+    branches:
+      - main
+      - work
+  push:
+    branches:
+      - main
+      - work
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: qodana-source-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  qodana:
+    name: Qodana applicable profiles (advisory findings)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Harden the runner (Audit all outbound calls)
+        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
+        with:
+          egress-policy: audit
+
+      - name: Check out the reviewed source
+        uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd
+        with:
+          persist-credentials: false
+          submodules: false
+
+      - name: Set up qualified uv
+        uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2
+        with:
+          version: '0.13.6'
+          enable-cache: false
+
+      - name: Select verified repository-local Python
+        env:
+          EXPECTED_PYTHON: '3.15.2'
+        shell: bash
+        run: |
+          set -euo pipefail
+          helper_env="$GITHUB_WORKSPACE/.venv-policy"
+          if [ -e "$helper_env" ] || [ -L "$helper_env" ]; then
+            echo 'Refusing a pre-existing helper environment.' >&2
+            exit 1
+          fi
+          uv venv --python "$EXPECTED_PYTHON" "$helper_env"
+          "$helper_env/bin/python" -I - <<'PYCODE'
+          import os
+          import pathlib
+          import platform
+          import sys
+          expected = pathlib.Path(os.environ["GITHUB_WORKSPACE"]) / ".venv-policy"
+          if (
+              platform.python_version() != os.environ["EXPECTED_PYTHON"]
+              or sys.version_info[:2] != (3, 15)
+              or pathlib.Path(sys.prefix).resolve() != expected.resolve()
+              or sys.prefix == sys.base_prefix
+          ):
+              raise SystemExit("Expected the selected repository-local Python 3.15.2 environment.")
+          print("Verified repository-local Python 3.15.2.")
+          PYCODE
+          echo "$helper_env/bin" >> "$GITHUB_PATH"
+
+      - name: Acquire the exact standalone OpenGrep engine
+        id: engine
+        env:
+          OPENGREP_URL: https://github.com/opengrep/opengrep/releases/download/v2.0.0/opengrep_linux_x86
+          OPENGREP_SHA256: 37e93f4da5fd04a18c5c1febbdd12f7e98dfccd4d0c9cf2593bcb25eeb462da0
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ "$RUNNER_OS" != Linux ] || [ "$RUNNER_ARCH" != X64 ]; then
+            echo 'This supplemental engine is qualified for Linux X64 only.' >&2
+            exit 1
+          fi
+          engine_dir="$(mktemp -d "$RUNNER_TEMP/innovate-qodana-engine.XXXXXX")"
+          engine="$engine_dir/opengrep"
+          curl --fail --silent --show-error --location \
+            --proto '=https' --proto-redir '=https' \
+            --connect-timeout 30 --max-time 300 --max-filesize 201326592 \
+            "$OPENGREP_URL" --output "$engine"
+          test "$(stat -c '%s' "$engine")" = 161274624
+          echo "$OPENGREP_SHA256  $engine" | sha256sum --check --status
+          chmod 0700 "$engine"
+          test "$("$engine" --version)" = 2.0.0
+          echo "path=$engine" >> "$GITHUB_OUTPUT"
+
+      - name: Scan all applicable tracked source profiles
+        uses: edithatogo/repository-standards/.github/actions/opengrep-qodana-profiles@4057d1a05f862b62abba308c4eced9e0018ac180
+        with:
+          engine_path: ${{ steps.engine.outputs.path }}
+          engine_version: '2.0.0'
+          engine_sha256: 37e93f4da5fd04a18c5c1febbdd12f7e98dfccd4d0c9cf2593bcb25eeb462da0
+          source_path: .
+          profiles: auto

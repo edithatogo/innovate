@@ -3,7 +3,7 @@
 - Owner: Codex chat `01a1e3d8-fb04-7010-a038-2a5478662a5d`.
 - Worktree: `/Users/doughnut/.codex/worktrees/innovate-empirical-m01/innovate`.
 - Branch: `codex/innovate-empirical-m01`; base: `18c467e18b71d972060365c68865aa405a69949c`.
-- Scope: M01 and a bounded later-packet preflight. Allowed files: this lane handoff, `validation/data/pbs-sources.json`, `scripts/validate_pbs_source_manifest.py`, `tests/validation/test_pbs_manifest.py`, and one unchanged upstream metadata receipt fixture under `tests/validation/fixtures/`.
+- Scope: M01 and a bounded later-packet preflight. Allowed files: this lane handoff, `validation/data/pbs-sources.json`, `scripts/validate_pbs_source_manifest.py`, `tests/validation/test_pbs_manifest.py`, and one upstream metadata receipt template under `tests/validation/fixtures/`.
 - Native object scope: none. Source-owner material is read-only. No full-object acquisition, publication or messaging is authorised by this lane.
 - Shared track plans, manifests, locks and promotion remain with their existing integrator. Next operation: hand over this reviewed packet for shared CI selection and integration.
 
@@ -16,8 +16,12 @@ revision `9f1d53cd50eea251b326da42a96f3ac72ebce97a` and the six exact paths,
 SHA-256 values and byte counts already identified in the medicines research
 plan. Their total is 191,047,619 bytes. Its upstream metadata is pinned to Atlas
 commit `c6d289685ff5712c64e2ab62a6974e20ddaf4712` and the hashes in the
-manifest. The checked-in fixture is an unchanged, source-attributed Atlas replay
-receipt; it contains metadata, not source values or records.
+manifest. The checked-in fixture is a source-attributed Atlas replay receipt
+template containing metadata, not source values or records. The test rebuilds
+its deterministic idempotency digest from the partition and snapshot IDs, then
+verifies the exact original receipt hash before use. See the
+[integration review](integration-review-20261117.md) for the scan finding and
+the distinction between the template and the original upstream bytes.
 
 The earlier [role-readiness snapshot](https://github.com/edithatogo/global-medicines-atlas/blob/c6d289685ff5712c64e2ab62a6974e20ddaf4712/quality/qualifications/australian-m112-pbs-utilisation-role-readiness-20261028.json)
 preceded the later [six-object raw-admission cohort](https://github.com/edithatogo/global-medicines-atlas/blob/c6d289685ff5712c64e2ab62a6974e20ddaf4712/quality/qualifications/australian-m112-pbs-v4-admission-readers-20261028/manifest.json).
@@ -70,11 +74,12 @@ claimed.
   command initially failed collection because its import path differed from
   `python -m pytest`; the exact command above passed after the fix.
 
-Reviewed file SHA-256 values: manifest
+Originally reviewed source-packet SHA-256 values before the integration
+fixture change: manifest
 `8ae7b0c185818f78bb0ba10512f6ec10a577d3b2f51e42c41ac8a53a678133ce`;
 validator `aa3daea47bae7592da60ea36eb748f80a44561a22387f04ed1d68f8213107a87`;
 tests `5b3fd131d9f86d6e9ed3f346bce448fb5838371760a93059ff687b940ac25134`;
-fixture `18f0101937e34aaa10f19387cd1d5b1fcc67933bd9bf4928ca9fab561d89754a`.
+original upstream fixture `18f0101937e34aaa10f19387cd1d5b1fcc67933bd9bf4928ca9fab561d89754a`.
 
 ## Handoff and remaining gates
 

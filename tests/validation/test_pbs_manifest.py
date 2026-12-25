@@ -6,6 +6,7 @@ import importlib.util
 import io
 import json
 import pathlib
+import sys
 
 import pytest
 
@@ -113,13 +114,39 @@ def test_manifest_rejects_changed_identity_or_unproved_claim(manifest, case, err
         pbs_manifest.validate_manifest(manifest)
 
 
+def reconstruct_replay_fixture(raw):
+    # Git may check out this text fixture as CRLF on Windows. The original
+    # upstream receipt uses LF; its exact digest is still checked below.
+    raw = raw.replace(b"\r\n", b"\n")
+    receipt = json.loads(raw)
+    registration = receipt["replay"]["registration"]
+    assert registration["idempotency_key"] is None
+    identity = hashlib.sha256(
+        json.dumps([registration["partition_id"], registration["snapshot_id"]], separators=(",", ":")).encode()
+    ).hexdigest()
+    placeholder = b'"idempotency_key": null'
+    assert raw.count(placeholder) == 1
+    raw = raw.replace(placeholder, f'"idempotency_key": "{identity}"'.encode())
+    return raw
+
+
 @pytest.fixture
 def replay_fixture(manifest):
     obj = copy.deepcopy(manifest["objects"][0])
-    # Unchanged upstream metadata only; the payload is neither bundled nor read.
+    # Rebuild the deterministic replay identity; the source payload is not bundled.
     raw = (ROOT / "tests/validation/fixtures/pbs-replay-40677682866.json").read_bytes()
+    raw = reconstruct_replay_fixture(raw)
+    assert hashlib.sha256(raw).hexdigest() == obj["receipt"]["sha256"]
     receipt = json.loads(raw)
     return obj, receipt, raw
+
+
+def test_replay_fixture_preserves_original_hash_for_lf_and_crlf(manifest):
+    original = (ROOT / "tests/validation/fixtures/pbs-replay-40677682866.json").read_bytes()
+    lf = original.replace(b"\r\n", b"\n")
+    expected = manifest["objects"][0]["receipt"]["sha256"]
+    for fixture in (lf, lf.replace(b"\n", b"\r\n")):
+        assert hashlib.sha256(reconstruct_replay_fixture(fixture)).hexdigest() == expected
 
 
 def test_matching_local_receipt_fixture_is_accepted(manifest, replay_fixture):
@@ -216,3 +243,66 @@ def test_source_payload_rejects_changed_bytes_for_a_known_object(manifest):
             manifest["objects"][0]["path"],
             manifest["source"]["revision"],
         )
+
+
+@pytest.mark.parametrize("mutation", ["root", "source", "upstream", "object"])
+def test_manifest_rejects_missing_or_unknown_fields(manifest, mutation):
+    if mutation == "root":
+        manifest["unexpected"] = True
+    elif mutation == "source":
+        del manifest["source"]["dataset"]
+    elif mutation == "upstream":
+        del manifest["upstream"]["rights_attestation"]
+    else:
+        manifest["objects"][0]["unexpected"] = True
+    with pytest.raises(ValueError):
+        pbs_manifest.validate_manifest(manifest)
+
+
+@pytest.mark.parametrize(
+    ("raw", "message"), [(b"[", "invalid JSON"), (b"NaN", "invalid JSON constant"), (b"[]", "not an object")]
+)
+def test_replay_receipt_rejects_malformed_json(manifest, replay_fixture, raw, message):
+    obj, _, _ = replay_fixture
+    with pytest.raises(ValueError, match=message):
+        pbs_manifest.validate_replay_receipt(raw, manifest, obj)
+
+
+@pytest.mark.parametrize(
+    ("field", "message"),
+    [("scope", "scope is invalid"), ("hosted_workflow", "workflow is invalid"), ("replay", "registration is invalid")],
+)
+def test_replay_receipt_rejects_missing_nested_objects(manifest, replay_fixture, field, message):
+    obj, receipt, _ = replay_fixture
+    receipt[field] = None
+    with pytest.raises(ValueError, match=message):
+        pbs_manifest.validate_replay_receipt(json.dumps(receipt).encode(), manifest, obj)
+
+
+@pytest.mark.parametrize(("digest", "size"), [("bad", 1), ("0" * 64, -1), ("0" * 64, True)])
+def test_payload_rejects_invalid_expectations(digest, size):
+    with pytest.raises(ValueError):
+        pbs_manifest.validate_payload(io.BytesIO(b"x"), digest, size)
+
+
+def test_upstream_evidence_path_cannot_leave_supplied_root(tmp_path):
+    with pytest.raises(ValueError, match="remain under"):
+        pbs_manifest._read_under(tmp_path, "../outside")
+
+
+def test_cli_validates_frozen_manifest_without_claiming_model_readiness(monkeypatch, capsys):
+    monkeypatch.setattr(sys, "argv", ["pbs-manifest", "--manifest", str(MANIFEST)])
+    pbs_manifest.main()
+    output = capsys.readouterr().out
+    assert "metadata only" in output
+    assert "semantic and modelling qualification remain open" in output
+
+
+def test_cli_rejects_invalid_manifest(tmp_path, monkeypatch, capsys):
+    bad_manifest = tmp_path / "manifest.json"
+    bad_manifest.write_text("not json")
+    monkeypatch.setattr(sys, "argv", ["pbs-manifest", "--manifest", str(bad_manifest)])
+    with pytest.raises(SystemExit) as exc:
+        pbs_manifest.main()
+    assert exc.value.code == 1
+    assert "PBS manifest validation failed" in capsys.readouterr().err

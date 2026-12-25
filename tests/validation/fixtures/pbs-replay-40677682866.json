@@ -19,7 +19,7 @@
     "registration": {
       "archive_period": "filename-derived:Expenditure-prescriptions-report-tables-2023-24.XLSX",
       "byte_count": 372149,
-      "idempotency_key": "f0acc72a90fdba651eabae075462a6bff4004137b6ce2984f4f26e979aa1b29e",
+      "idempotency_key": null,
       "logical_asset_id": "929a0b9e2a32d96f36b41b99f150d44af25294152c1bc2c0081921ac42607334",
       "metadata_sha256": "688d383422d6c71ef80d06993cda72a72e382fbb6e454e49c081ecc52a35f309",
       "operation": "append_only_idempotent_raw_b2_registration",
