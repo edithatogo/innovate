@@ -252,9 +252,7 @@ pub fn bass_cumulative(t: f64, p: f64, q: f64, m: f64) -> Result<f64, Innovation
     if t == 0.0 {
         return Ok(0.0);
     }
-    let rate = p + q;
-    let ratio_term = if q == 0.0 { 0.0 } else { (q.ln() - p.ln() - rate * t).exp() };
-    let x = rate * t;
+    let (x, ratio_term) = bass_x_and_ratio(t, p, q)?;
         let value = bass_cumulative_value(x, p, q, m, t, ratio_term);
     Ok(value.clamp(0.0, m))
 }
@@ -288,9 +286,10 @@ pub(crate) fn bass_curve(p: f64, q: f64, m: f64) -> impl Fn(f64) -> (f64, f64) {
     }
 }
     fn bass_cumulative_value(x: f64, p: f64, q: f64, m: f64, t: f64, ratio_term: f64) -> f64 {
-        let rate = p + q;
-        if x < 1e-8 {
-        let log_value = m.ln() + rate.ln() + t.ln() - ratio_term.ln_1p();
+        let scale = p.max(q);
+    let log_rate = scale.ln() + (p / scale + q / scale).ln();
+    if x < 1e-8 {
+        let log_value = m.ln() + log_rate + t.ln() - ratio_term.ln_1p();
         if log_value >= -700.0 {
             log_value.exp()
         } else {
@@ -331,3 +330,27 @@ pub(crate) fn bass_curve(p: f64, q: f64, m: f64) -> impl Fn(f64) -> (f64, f64) {
 
 
 
+
+fn bass_x_and_ratio(t: f64, p: f64, q: f64) -> Result<(f64, f64), InnovationError> {
+    // Scale each rate by time before summing so p + q cannot overflow
+    // when the rate-time product itself is representable.
+    let x = p * t + q * t;
+    if x == 0.0 {
+        return Err(InnovationError::new(
+            "numerical_underflow",
+            "rate-time product underflows to zero",
+        ));
+    }
+    if q > 0.0 && q.ln() - p.ln() > f64::MAX.ln() {
+        return Err(InnovationError::new(
+            "non_finite_result",
+            "rate ratio is not representable",
+        ));
+    }
+    let ratio_term = if q == 0.0 {
+        0.0
+    } else {
+        (q.ln() - p.ln() - x).exp()
+    };
+    Ok((x, ratio_term))
+}
