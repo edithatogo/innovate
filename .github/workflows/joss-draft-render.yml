@@ -108,7 +108,8 @@ jobs:
           assert receipt["submission_ready"] is False
           assert receipt["visual_review"] == "not_performed"
           assert receipt["inara"]["revision"] == "88ee5d656f147d801448ce77ad8375619d383df6"
-          assert receipt["software_revision"] == "20fe0b41b815bc926fc3d61b9672c3d4b2feb289"
+          snapshot = json.loads(Path("conductor/tracks/research_software_registry_readiness_20260721/joss/source-snapshot.json").read_text(encoding="utf-8"))
+          assert receipt["software_revision"] == snapshot["software_revision"]
           assert all(receipt["checks"][stage]["status"] == "passed" for stage in
                      ("source_integrity", "bibtex_parse", "official_tex", "official_pdf"))
           for name in ("paper.tex", "paper.pdf", "bibliography.json", "render.log"):
