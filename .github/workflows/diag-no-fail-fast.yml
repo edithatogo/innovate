@@ -1,6 +1,7 @@
 name: Diag No Fail Fast
 on:
-  workflow_dispatch:
+  push:
+      branches: [fix/actions-repeat-use-balance]
 permissions:
   contents: read
 jobs:
