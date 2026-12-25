@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "state": "unapproved_working_draft",
-  "software_revision": "62328bd07c3ab904f5d560a3301540eb62c7a1e8",
+  "software_revision": "8e8c04a297e68ddbb7e755b0e1f2f9cb69b2696f",
   "software_version": "0.7.0a1",
   "submission_ready": false,
   "source_sha256": {
@@ -9,21 +9,21 @@
     "CITATION.cff": "76d7e12849ce6db83e0e7585fe628652f65f035989ade25390b7421d9f417384",
     "LICENSE": "7a6194e77d58636a4bf07388d4ce05b615c34a3ff9a7c1f0bd0c8d434832a648",
     "pyproject.toml": "087de747fd99a9988e1decf4bec5b95848dee772448f014d1cfcad8ad89c8688",
-    "Cargo.toml": "32bec5c53a910a912972bf20b216a6a84f888ccc34277ee138ad031162f48e74",
-    "Cargo.lock": "6e345af2a975e00558bcaa08868303ef325cff70f178115917467f659530d94d",
-    "migration-ledger.json": "124bd8fdd1ac4158b4e41d8e307cf3f6b4b28c231730ee0311a06459636923d5",
+    "Cargo.toml": "803612b35c1e907b87d4133aaf1eb52ca4a9f4c7344f4e3493213ef985be9ebd",
+    "Cargo.lock": "8e50f0f37b5b0414e1cc083653bfd3df4cc765b94351ca01f4bc379cd8e9ccaf",
+    "migration-ledger.json": "11bb28221b15d8ed96994631070b96d6f590ca1160823be153c32e95248b48cd",
     "conductor/product.md": "a69206d611af99b8a9e0c7d685f5fecd8b36570804b30ac63afd7908dba0f9e7",
     "conductor/release-gates-20261107.md": "e2e7cb2795cb33fe9c8568e760817c8b051aa196c261985ff22fbb675717788a",
-    "docs/astro-site/src/content/docs/native-migration.md": "345122a4f0984e3baceac98dd5e122d34ef5260c8d39f0410c2c1d9f811c7763",
-    "rust/crates/innovate-core/Cargo.toml": "e4d86f76917305ec56b55ef441fd0a220fa85008cec8b057132ba58883c5bf48",
+    "docs/astro-site/src/content/docs/native-migration.md": "246dd3391f10ceb155e99f1e832e94e90a15376c33ec7c3a8973d34e61a1564b",
+    "rust/crates/innovate-core/Cargo.toml": "17350c2d597535635b48831289bc621c709cb623dedbad7849feb87cde7ae298",
     "rust/crates/innovate-tabular/Cargo.toml": "90d243b5711ee151b34584d18c7912f9650e5a56924c04cdbdfdce202032a664",
     "rust/crates/innovate-tabular/src/lib.rs": "d8fae4e66a9862f20eb28689b20b8eb66b5bac09f47927777ba3bbb593d56558",
-    ".github/workflows/ci.yml": "4dccab8e766ceb007c5ab1507900f7dc2ca4ffb63a453e69c542b32955cc3e0e"
+    ".github/workflows/ci.yml": "ce8c65a7f7c5295f90ab3c3dbf11318a9e7946591d00bea59b2dbd1a996f20bd"
   },
   "edition_sha256": {
-    "conductor/tracks/research_software_registry_readiness_20260721/joss/paper.md": "b44e873746be5fb68ca915aa89c2042fa187bb0c8f1510a00c891a6625e13465",
+    "conductor/tracks/research_software_registry_readiness_20260721/joss/paper.md": "70edd0dbbe68b6533120e2a77b72a7ff59c407269c15709623aec28a0678f1c6",
     "conductor/tracks/research_software_registry_readiness_20260721/joss/paper.bib": "69ebbb5d1d7a1fe5ef8bb35d51a411573f07441584333e94fd09bf926d00969d",
-    "conductor/tracks/research_software_registry_readiness_20260721/joss/claim-evidence.md": "9bb1da0882a1fa54c8f03d851424986ad1dec4b50429360cd4e3ffacfa6be559"
+    "conductor/tracks/research_software_registry_readiness_20260721/joss/claim-evidence.md": "4bb343800ac2fdf5c4acd864237886a7585bb1e37186b07c2f8f6ca583b8b5be"
   },
   "limitations": [
     "Source hashes bind this scoped assessment, not complete implementation coverage or scientific validity.",
