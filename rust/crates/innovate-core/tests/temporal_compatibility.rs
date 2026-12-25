@@ -61,6 +61,20 @@ fn offset_timestamps_are_bucketed_by_utc_date() {
 }
 
 #[test]
+fn utc_offset_crosses_the_gregorian_cycle_at_either_end() {
+    for (input, expected) in [
+        ("9999-12-31T23:30:00-01:00", "+10000-01-01T00:30:00Z"),
+        ("0000-01-01T00:30:00+01:00", "-0001-12-31T23:30:00Z"),
+    ] {
+        let response = aggregate(json!([input]), json!([1]), "W");
+        assert_eq!(
+            response["result"],
+            json!({"dates": [expected], "values": [1.0]})
+        );
+    }
+}
+
+#[test]
 fn fractional_weekly_anchor_preserves_the_exact_seven_day_boundary() {
     let response = aggregate(
         json!([
@@ -88,6 +102,22 @@ fn leap_second_label_is_not_silently_normalized() {
         json!({"dates": ["2016-12-31T23:59:60Z"], "values": [1.0]})
     );
     let invalid = aggregate(json!(["2016-12-31T23:59:61Z"]), json!([1]), "W");
+    assert_eq!(invalid["error"]["code"], "invalid_request");
+}
+
+#[test]
+fn offset_normalization_preserves_leap_labels_and_only_normalizes_offset_signs() {
+    let crossing = aggregate(json!(["2017-01-01T00:59:60.123+01:00"]), json!([1]), "W");
+    assert_eq!(
+        crossing["result"],
+        json!({"dates": ["2016-12-31T23:59:60.123Z"], "values": [1.0]})
+    );
+    let minus = aggregate(json!(["2026-11-19T14:15:20−05:30"]), json!([1]), "W");
+    assert_eq!(
+        minus["result"],
+        json!({"dates": ["2026-11-19T19:45:20Z"], "values": [1.0]})
+    );
+    let invalid = aggregate(json!(["2026−11-19T14:15:20-05:30"]), json!([1]), "W");
     assert_eq!(invalid["error"]["code"], "invalid_request");
 }
 

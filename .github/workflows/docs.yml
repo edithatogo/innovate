@@ -26,11 +26,6 @@ jobs:
       ASTRO_TELEMETRY_DISABLED: '1'
       INNOVATE_DOCS_PYTHON: ${{ github.workspace }}/.venv-docs/bin/python
     steps:
-      - name: Harden the runner (Audit all outbound calls)
-        uses: step-security/harden-runner@1d88384fd173af6ecb012dfd0264a306b711241a # v2.22.4
-        with:
-          egress-policy: audit
-
       - name: Checkout code
         uses: actions/checkout@6026fb2ad3aa556d78b517cf65c8c1f832075860
         with:
@@ -39,7 +34,7 @@ jobs:
       - name: Install pnpm
         uses: pnpm/action-setup@f40ffcd9367d9f12939873eb1018b921a783ffaa
         with:
-          version: 12.21.0
+          version: 12.23.0
 
       - name: Set up Node.js
         uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
@@ -141,11 +136,6 @@ jobs:
       RUSTC_WRAPPER: "sccache"
       DOCS_RECEIPT_DIR: ${{ github.workspace }}/docs/astro-site/.reports
     steps:
-      - name: Harden the runner (Audit all outbound calls)
-        uses: step-security/harden-runner@1d88384fd173af6ecb012dfd0264a306b711241a # v2.22.4
-        with:
-          egress-policy: audit
-
       - uses: actions/checkout@6026fb2ad3aa556d78b517cf65c8c1f832075860
         with:
           persist-credentials: false
@@ -228,11 +218,6 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - name: Harden the runner (Audit all outbound calls)
-        uses: step-security/harden-runner@1d88384fd173af6ecb012dfd0264a306b711241a # v2.22.4
-        with:
-          egress-policy: audit
-
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@cd2ce8fcbc39b97be8ca5fce6e763baed58fa128
