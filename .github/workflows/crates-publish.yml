@@ -35,7 +35,7 @@ jobs:
       - name: Select native Rust compiler
         uses: dtolnay/rust-toolchain@4be7066ada62dd38de10e7b70166bc74ed198c30
         with:
-          toolchain: 1.100.0
+          toolchain: 1.101.0
 
       - name: Install uv
         uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2
@@ -59,7 +59,7 @@ jobs:
           sha256sum Cargo.lock rust/vendor/Cargo.lock > .grype-inputs/subjects.sha256
 
       - name: Generate resolved crate SPDX inventory
-        uses: anchore/sbom-action@66cbf4bc1f1c0d2edc94016e65bc221b6bb0ad6c # v0.24.3
+        uses: anchore/sbom-action@dfcb83b97731532d72be422cbc51ee64adb6fd56 # v0.24.4
         with:
           path: .grype-crate-inputs
           syft-version: v1.57.2
