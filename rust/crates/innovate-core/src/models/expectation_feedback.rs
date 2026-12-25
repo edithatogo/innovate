@@ -15,8 +15,7 @@ impl ExternalLagSignal {
     /// Evaluate external signal `f(t - lag)` using provided closure `signal_fn`.
     ///
     /// # Errors
-    /// Returns [`InnovationError`] if `t`, the lag or baseline is non-finite,
-    /// the lag is negative, or `signal_fn` produces non-finite output.
+    /// Returns [`InnovationError`] if `t` or `lag < 0` is invalid or `signal_fn` produces non-finite output.
     pub fn evaluate<F>(&self, t: f64, signal_fn: F) -> Result<f64, InnovationError>
     where
         F: Fn(f64) -> f64,
