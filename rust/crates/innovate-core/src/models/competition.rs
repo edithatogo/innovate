@@ -62,11 +62,17 @@ pub fn competing_rates(
             .any(|x| !x.is_finite())
     {
         return Err(InnovationError::new(
-            "invalid_input",
+            "invalid_parameter",
             "competition inputs must be finite, with nonnegative time, adoption, and coefficients",
         ));
     }
     let total: f64 = state.adoption.iter().sum();
+    if !total.is_finite() {
+        return Err(InnovationError::new(
+            "non_finite_result",
+            "competing rate result must be finite",
+        ));
+    }
     let remaining = (params.market_capacity - total).max(0.0);
     let mut rates = vec![0.0; k];
     for i in 0..k {
