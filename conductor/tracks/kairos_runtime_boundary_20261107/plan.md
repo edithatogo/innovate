@@ -1,7 +1,7 @@
 # Bounded plan
 
-All implementation leaves are pending. One behaviour and no more than five files
-per leaf. Use the existing scientific-alignment integrator for shared source/pin
+Use one behaviour and no more than five files per implementation leaf.
+Use the existing scientific-alignment integrator for shared source/pin
 handoffs. Commands run from repository root with qualified tools; two commands
 shown together are independent checks. A named future test is an explicit output,
 not an assertion that the target exists today. Stop on missing contracts, toolchain
@@ -12,15 +12,13 @@ define the dependency graph: I01 precedes I00, then I02. I00 was inserted after
 review to prepare the candidate and lock without renumbering the existing leaves.
 Do not infer dependencies from numbering or document order.
 
-The I10 receipt covers the native runtime consumer only. Optional game profile
-I07 stays pending independently and does not block that receipt or a release
-that claims no game capability. Game integration follows the existing
+The I10 receipt covers the native runtime consumer. Optional I07 qualifies
+the initial static pricing game independently. Game integration follows the existing
 [PR570 G01–G04/A08 programme](https://github.com/edithatogo/innovate/pull/570)
 and the game provider's T17 handoff; this track does not take over that branch.
 A game claim needs its accepted profile and real solver-consumer evidence, with
-native replay additionally required for dynamic execution. Static game acceptance
-does not require the dynamic adapter. Keep the whole track open while I07 is
-unfinished; a scoped runtime receipt must not mark optional game work complete.
+native replay additionally required for dynamic execution. The I07 static game
+uses the standalone adapter. Each remaining leaf keeps its own acceptance criteria.
 
 ## I01: Correct the native claim boundary
 
@@ -137,7 +135,8 @@ Acceptance: New target: selected core model compiles/runs without Arrow when unu
 
 ## I07: Qualify the optional domain-game profile
 
-- [ ] I07 Implement and verify this bounded outcome.
+- [~] I07 Qualify the domain-game profile. Finite pricing is verified. The
+  continuous diffusion/adoption declaration and trajectory remain in #724.
 
 Executor: specialist. Requires: UOGTO executable profile and generic Rust game package.
 
@@ -146,6 +145,12 @@ Files: `specs/ecosystem/uogto/innovate-game-profile.md`.
 Check: `python scripts/conductor_registry_hygiene.py --json`.
 
 Acceptance: Declare diffusion/adoption players/actions/information/payoffs and model assumptions, map UOGTO IDs and solver capability/results. No generic solver in Innovate and no mandatory Kairos dependency for static games. Registry hygiene is structural only; require a real game fixture in follow-on leaves. This optional profile has its own game-acceptance scope and is not an I10 runtime prerequisite.
+
+The [receiving profile](../../../specs/ecosystem/uogto/innovate-game-profile.md)
+records the two finite pricing cases. Native CI checks the actual application
+profits, the static dependency closure and the pinned UOGTO replay. The
+independent continuous competing-adoption case follows its own
+[trajectory contract](https://github.com/edithatogo/innovate/issues/724).
 
 ## I08: Add a distinguishing paired-outcome regression
 
@@ -232,10 +237,81 @@ and both sets of dispositions. Scoped `git diff --check` and staged
 documentation-only changes. Remote publication, upstream-document availability
 and hosted checks remain pending integration.
 
-## PR #716 metadata repair — 17 December 2026
+## Security consumer refresh — Innovate #806, 19 December 2026
 
-The [bounded dependency follow-up](dependency-review-20261217.md) records the
-historical-manifest restoration and runtime provider-identity correction.
-It changes no checkpoint namespace or acceptance assertion. The existing
-three-engine installed-consumer regression and retained replay fixtures must
-pass on the new candidate; I07/I10 and broader scientific gates remain open.
+This bounded dependency adoption continues
+[repository-standards #56](https://github.com/edithatogo/repository-standards/issues/56)
+and [Innovate #806](https://github.com/edithatogo/innovate/issues/806). The
+receiving integrator owns branch `fix/issue806-provider-consumer-20261219`
+from main `bf6a8fd30e2f71b31d9797f9450f3d2a160e2b24`. The existing broad
+draft #716 remains separate; this packet adopts only the already qualified
+provider and its necessary consumer identities. It does not mark I00–I10,
+scientific capabilities, package publication or release acceptance complete.
+
+The accepted provider is Kairos
+`7f0cbe78fe18b792a8d3342d9075c6d26ce72465`, received through
+[Kairos #492](https://github.com/edithatogo/kairos/pull/492), including the
+Geo/Rstar changes already received through
+[Kairos #528](https://github.com/edithatogo/kairos/pull/528). Its reviewed
+and tested tree is `84d22b7f84d1e347e1e08e599eeb2058671d2a73`;
+[native/core qualification](https://github.com/edithatogo/kairos/actions/runs/50464661465)
+passed. Both provider spatial routes now use supported Geo 0.34.0 /
+Geo-types 0.7.21, Rstar 0.14.0 and heapless 0.9.4. Actual consumer
+resolution and native/installed qualification below remain necessary.
+
+- [x] Adopt all five immutable Kairos manifest pins and the emitted simulation
+  revision; retain the earlier checkpoint namespace and its executable fixtures.
+  Align the workspace serializer family with accepted serde 1.0.230.
+- [~] Regenerate only the active root and fuzz locks through Cargo's normal
+  resolver; review every graph change and audit both locks under unchanged policy.
+- [ ] Run the existing Kairos/network checkpoint and error cases, installed
+  Python consumers, affected documentation contracts and exact-head hosted gates.
+- [ ] Receive under ordinary protection, remeasure Scorecard, distinguish
+  active fixes from historical lock matches and reconcile #806/#56.
+
+The first source leaf is limited to `Cargo.toml`,
+`rust/crates/innovate-core/Cargo.toml`,
+`rust/crates/innovate-core/src/simulation.rs` and this plan. The lock leaf
+changes `Cargo.lock` and `fuzz/Cargo.lock` plus this record. Current
+documentation fingerprints will be reassessed in a separate bookkeeping leaf.
+All historical reproduction locks, original review receipts and separate
+scientific/release/offline-security holds remain intact.
+
+### Local source and graph qualification
+
+The official minimal Rust/Cargo 1.99.1 distribution was installed in an
+isolated task runtime after verifying the release manifest and all component
+SHA-256 values. CPython 3.15.2 and pytest 9.2.0 were selected in the owned
+`.venv-native`. Normal resolver commands all exited zero:
+
+```sh
+cargo update -p serde --precise 1.0.230
+cargo update -p pin-project-lite --precise 0.2.19
+cargo update --manifest-path fuzz/Cargo.toml -p serde --precise 1.0.230
+cargo update --manifest-path fuzz/Cargo.toml -p pin-project-lite --precise 0.2.19
+cargo metadata --locked --format-version 1
+cargo metadata --locked --manifest-path fuzz/Cargo.toml --format-version 1
+```
+
+Actual locked metadata contains 286 root packages and 205 fuzz packages.
+Each graph replaces 20 package records, including all six resolved Kairos
+crates; no same-identity package record changes. Both resolve the single
+Rstar 0.14.0 / heapless 0.9.4 route, Geo 0.34.0 / Geo-types 0.7.21, the
+Serde 1.0.230 trio and pin-project-lite 0.2.19. All five other tracked
+Cargo lock inputs, including both historical reproduction locks and the
+separately named old candidate lock, remain byte-identical to the base.
+
+The seven scientific-review contract tests and 50 JOSS readiness tests
+passed. The 68-input scientific-review checker, 14-input/three-edition
+JOSS checker, repository policy, Conductor hygiene and development
+migration checks passed. The submission-readiness command still exits 1
+for the unapproved working draft; the release command still exits 1 for
+the same 38 scientific obligations. No qualification flag was relaxed.
+
+These are source and resolver results, not native execution or clean
+security-audit claims. Current-source hosted native/replay, installed
+consumer, audit, documentation and protected checks remain required. Use
+the existing manual CI lane for the outside-checkout source-distribution
+and wheel consumer. Final hosted and receiving receipts will be linked in
+Innovate #806 and canonical repository-standards #56; their acceptance
+includes preserving the historical inventory distinction.

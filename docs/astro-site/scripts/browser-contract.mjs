@@ -194,6 +194,10 @@ export function expectedCaseTitles(inventory) {
     'keyboard Pagefind search: Current Python API',
     'current navigation and retirement boundaries',
     'deterministic artifact budgets',
+    'reflow at 320 CSS pixels: /innovate/',
+    'reflow at 320 CSS pixels: /innovate/native-migration/',
+    'reflow at 320 CSS pixels: /innovate/tutorials/public-data-fit/',
+    'enlarged-root-text proxy retains the public-data lesson',
   ];
 }
 

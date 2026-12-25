@@ -138,7 +138,7 @@ test('fingerprints bind paths and bytes, exclude reports, and reject symlinks', 
 test('missing, filtered, skipped, and duplicated cases cannot qualify', () => {
   const inventory = { pages: darkEntryRoutes.map((route) => ({ route })) };
   const cases = projectNames.flatMap((project) => expectedCaseTitles(inventory).map((title) => ({ project, title, status: 'passed' })));
-  assert.equal(cases.length, 38);
+  assert.equal(cases.length, 46);
   const complete = qualificationCoverage(inventory, cases);
   assert.equal(complete.expected, cases.length);
   assert.deepEqual(complete.missing, []);
