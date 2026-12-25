@@ -22,11 +22,6 @@ jobs:
       issues: read
       pull-requests: read
     steps:
-      - name: Harden the runner (Audit all outbound calls)
-        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
-        with:
-          egress-policy: audit
-
       - uses: JuliaRegistries/TagBot@87cc4cc2b4639f6c743f5772f376a32914060732
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
