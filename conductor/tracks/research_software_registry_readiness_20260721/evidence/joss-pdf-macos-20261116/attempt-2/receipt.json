@@ -1,0 +1,132 @@
+{
+  "schema_version": 1,
+  "generated_at_utc": "2026-11-16T12:18:29.009369+00:00",
+  "status": "blocked",
+  "submission_ready": false,
+  "scientific_or_release_qualification": false,
+  "visual_review": "not_performed",
+  "inara": {
+    "url": "https://github.com/openjournals/inara",
+    "revision": "88ee5d656f147d801448ce77ad8375619d383df6"
+  },
+  "repository_head_observed": "d36c33f6b4fb480828ddb9aae0121f3379667015",
+  "render_script_sha256": "e8fa54d784e9845f53a3372ece6aa744ce7efcf53d90d2dd18cd8e7dbaeaf511",
+  "input_sha256": {
+    "paper.md": "9dbd5388174e0de702b4eb53beee038295f35f07f0eeb274cd66be0c46839108",
+    "paper.bib": "dd1ef2670fbe3bce7c506b89c9eb442821204eb76927b40bd4d01739fac1e740",
+    "source-snapshot.json": "d72e4ade70656d72caeb576a49f4596eafed6167e552b3429e2a49e708a4c571"
+  },
+  "software_revision": "57d2916586d107c8affe90355e453abe27f01c26",
+  "source_date_epoch": 1794828000,
+  "draft_mode": true,
+  "commands": [
+    {
+      "stage": "source_integrity",
+      "cwd": "/Volumes/PortableSSD/innovate-joss-pdf.vcCA7r/work/inara",
+      "argv": [
+        "/Users/doughnut/.codex/worktrees/innovate-joss-pdf-review/innovate/.venv-joss-pdf/bin/python",
+        "/Users/doughnut/.codex/worktrees/innovate-joss-pdf-review/innovate/scripts/check_joss_readiness.py",
+        "--root",
+        "/Users/doughnut/.codex/worktrees/innovate-joss-pdf-review/innovate",
+        "--json"
+      ]
+    },
+    {
+      "stage": "bibtex_parse",
+      "cwd": "/Volumes/PortableSSD/innovate-joss-pdf.vcCA7r/work/inara",
+      "argv": [
+        "/Volumes/PortableSSD/innovate-joss-pdf.vcCA7r/work/pandoc/pandoc-3.6.4-arm64/bin/pandoc",
+        "--fail-if-warnings",
+        "--from=bibtex",
+        "--to=csljson",
+        "/Users/doughnut/.codex/worktrees/innovate-joss-pdf-review/innovate/conductor/tracks/research_software_registry_readiness_20260721/joss/paper.bib",
+        "--output=/Volumes/PortableSSD/innovate-joss-pdf.vcCA7r/work/attempt-2/bibliography.json"
+      ]
+    },
+    {
+      "stage": "official_tex",
+      "cwd": "/Volumes/PortableSSD/innovate-joss-pdf.vcCA7r/work/inara",
+      "argv": [
+        "make",
+        "tex",
+        "ARTICLE=/Users/doughnut/.codex/worktrees/innovate-joss-pdf-review/innovate/conductor/tracks/research_software_registry_readiness_20260721/joss/paper.md",
+        "TARGET_FOLDER=/Volumes/PortableSSD/innovate-joss-pdf.vcCA7r/work/attempt-2",
+        "PANDOC=/Volumes/PortableSSD/innovate-joss-pdf.vcCA7r/work/pandoc/pandoc-3.6.4-arm64/bin/pandoc --fail-if-warnings --metadata=draft:true --variable=draft:true"
+      ]
+    },
+    {
+      "stage": "official_pdf",
+      "cwd": "/Volumes/PortableSSD/innovate-joss-pdf.vcCA7r/work/inara",
+      "argv": [
+        "make",
+        "pdf",
+        "ARTICLE=/Users/doughnut/.codex/worktrees/innovate-joss-pdf-review/innovate/conductor/tracks/research_software_registry_readiness_20260721/joss/paper.md",
+        "TARGET_FOLDER=/Volumes/PortableSSD/innovate-joss-pdf.vcCA7r/work/attempt-2",
+        "PANDOC=/Volumes/PortableSSD/innovate-joss-pdf.vcCA7r/work/pandoc/pandoc-3.6.4-arm64/bin/pandoc --fail-if-warnings --metadata=draft:true --variable=draft:true"
+      ]
+    }
+  ],
+  "tools": {
+    "pandoc": {
+      "path": "/Volumes/PortableSSD/innovate-joss-pdf.vcCA7r/work/pandoc/pandoc-3.6.4-arm64/bin/pandoc",
+      "version": "pandoc 3.6.4"
+    },
+    "make": {
+      "path": "/usr/bin/make",
+      "version_output": "GNU Make 3.81\nCopyright (C) 2006  Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.\nThere is NO warranty; not even for MERCHANTABILITY or FITNESS FOR A\nPARTICULAR PURPOSE.\n\nThis program built for i386-apple-darwin11.3.0",
+      "version_exit_code": 0
+    },
+    "latexmk": {
+      "path": "/opt/homebrew/bin/latexmk",
+      "version_output": "Latexmk, John Collins, 15 June 2025. Version 4.87",
+      "version_exit_code": 0
+    },
+    "lualatex": {
+      "path": "/opt/homebrew/bin/lualatex",
+      "version_output": "This is LuaHBTeX, Version 1.24.0 (TeX Live 2026/Homebrew)\nDevelopment id: 7724\n\nExecute  'luahbtex --credits'  for credits and version details.\n\nThere is NO warranty. Redistribution of this software is covered by\nthe terms of the GNU General Public License, version 2 or (at your option)\nany later version. For more information about these matters, see the file\nnamed COPYING and the LuaTeX source.\n\nLuaTeX is Copyright 2025 Taco Hoekwater and the LuaTeX Team.",
+      "version_exit_code": 0
+    }
+  },
+  "tex_environment": {
+    "TEXMFVAR": "/Volumes/PortableSSD/innovate-joss-pdf.vcCA7r/work/tex-var",
+    "TEXMFCONFIG": "/Volumes/PortableSSD/innovate-joss-pdf.vcCA7r/work/tex-config",
+    "TEXMFCACHE": "/Volumes/PortableSSD/innovate-joss-pdf.vcCA7r/work/tex-cache"
+  },
+  "checks": {
+    "source_integrity": {
+      "status": "passed",
+      "exit_code": 0
+    },
+    "bibtex_parse": {
+      "status": "passed",
+      "exit_code": 0,
+      "entry_ids": [
+        "bass1969",
+        "fisher1971",
+        "mesa2025",
+        "ndlib2018",
+        "pymc2023"
+      ]
+    },
+    "official_tex": {
+      "status": "passed",
+      "exit_code": 0
+    },
+    "draft_tex_markers": {
+      "status": "passed"
+    },
+    "official_pdf": {
+      "status": "failed",
+      "exit_code": 2
+    }
+  },
+  "output_sha256": {
+    "bibliography.json": "5671b189eac558845b4fec884cdec07a24827071e7a5eefc7f18e737e95fba82",
+    "paper.tex": "7f3801661f3677e876b1e1d084a3130d581425d65f542efe2b7a21d549cc6da4",
+    "render.log": "7fa624080faf2a345de54107d2bc9bbd898b58ec8fb9a997517d4a4543d0cfe8"
+  },
+  "error": "official_pdf failed (exit 2); see render.log",
+  "diagnostic_lines": [
+    "!  ==> Fatal error occurred, no output PDF file produced!"
+  ]
+}

@@ -140,3 +140,191 @@ fn uniformization_preserves_zero_rates_and_rejects_invalid_inputs() {
         );
     }
 }
+
+#[test]
+fn uniformization_preserves_tiny_direct_transitions() {
+    // To this precision, 1 - exp(-h) is h, even when exp(-h) rounds to 1.
+    let p = CompetingRisksGenerator::new(vec![vec![0.0, 1e-20], vec![0.0, 0.0]])
+        .unwrap()
+        .uniformization_step(1.0)
+        .unwrap();
+    assert!((p[0][1] * 1e20 - 1.0).abs() < 1e-14, "{p:?}");
+}
+
+#[test]
+fn uniformization_preserves_tiny_two_step_paths() {
+    // For two equal sequential hazards h, P(0 -> 2) = h²/2 + O(h³).
+    let p = CompetingRisksGenerator::new(vec![
+        vec![0.0, 1e-20, 0.0],
+        vec![0.0, 0.0, 1e-20],
+        vec![0.0, 0.0, 0.0],
+    ])
+    .unwrap()
+    .uniformization_step(1.0)
+    .unwrap();
+    assert!((p[0][2] * 1e40 - 0.5).abs() < 1e-14, "{p:?}");
+}
+
+#[test]
+fn uniformization_preserves_tiny_three_step_paths() {
+    // A three-stage chain contributes h³/6 + O(h⁴) to the final state.
+    let p = CompetingRisksGenerator::new(vec![
+        vec![0.0, 1e-20, 0.0, 0.0],
+        vec![0.0, 0.0, 1e-20, 0.0],
+        vec![0.0, 0.0, 0.0, 1e-20],
+        vec![0.0, 0.0, 0.0, 0.0],
+    ])
+    .unwrap()
+    .uniformization_step(1.0)
+    .unwrap();
+    assert!((p[0][3] * 1e60 - 1.0 / 6.0).abs() < 1e-14, "{p:?}");
+}
+
+#[test]
+fn uniformization_retains_longer_path_past_tiny_shortcuts() {
+    // The two shortcuts are so small that the two-step contribution to 3
+    // underflows, while the three-step path 0 -> 2 -> 1 -> 3 is representable.
+    let p = CompetingRisksGenerator::new(vec![
+        vec![0.0, 1e-290, 1.0, 0.0],
+        vec![0.0, 0.0, 0.0, 1.0],
+        vec![0.0, 1.0, 0.0, 1e-290],
+        vec![0.0, 0.0, 0.0, 0.0],
+    ])
+    .unwrap()
+    .uniformization_step(1e-20)
+    .unwrap();
+    assert!((p[0][3] * 1e60 - 1.0 / 6.0).abs() < 1e-14, "{p:?}");
+}
+
+#[test]
+fn uniformization_keeps_representable_paths_beyond_the_old_term_cap() {
+    let states = 70;
+    let mut rates = vec![vec![0.0; states]; states];
+    for (i, row) in rates.iter_mut().enumerate().take(states - 1) {
+        row[i + 1] = 0.01;
+    }
+    let p = CompetingRisksGenerator::new(rates)
+        .unwrap()
+        .uniformization_step(1.0)
+        .unwrap();
+    // The first possible contribution is e^(-h) h^69 / 69!; later terms
+    // are below the existing absolute tail tolerance for this fixture.
+    let mut leading = (-0.01_f64).exp();
+    for k in 1..states {
+        leading *= 0.01 / k as f64;
+    }
+    assert!(leading.is_normal());
+    let ratio = p[0][states - 1] / leading;
+    assert!((1.0 - 1e-12..1.001).contains(&ratio), "{ratio}");
+}
+
+#[test]
+fn uniformization_rejects_unrepresentable_rate_ratios() {
+    // Scaling either ratio by the largest exit rate loses all or most of its
+    // precision, even though the slow transition over dt has O(1) probability.
+    for fast_hazard in [1e300, 1e20] {
+        let generator = CompetingRisksGenerator::new(vec![
+            vec![0.0, 1e-300, 0.0],
+            vec![0.0, 0.0, 0.0],
+            vec![0.0, fast_hazard, 0.0],
+        ])
+        .unwrap();
+        assert_eq!(
+            generator.uniformization_step(1e300).unwrap_err().code,
+            "numerical_underflow"
+        );
+        assert!(generator.uniformization_step(0.0).is_ok());
+        assert!(generator.uniformization_step(1e-300).is_ok());
+    }
+}
+
+#[test]
+fn tunnel_retains_small_positive_relapse_flows() {
+    // For tiny h, 1 - exp(-h) differs from h by less than the stated tolerance.
+    // A large cohort makes the expected positive flow observable independently.
+    for (hazard, expected) in [(1e-17, 0.1), (1e-20, 0.0001)] {
+        let model = TunnelStateModel {
+            max_tunnel: 0,
+            baseline_relapse: hazard,
+            frailty_amplitude: 0.0,
+            decay_rate: 0.0,
+        };
+        let (_, relapsed) = model.step_cohort(&[1e16], 0.0).unwrap();
+        assert!((relapsed - expected).abs() < expected * 1e-14, "{relapsed}");
+    }
+
+    // At hazard ln(2), exactly half the cohort exits in a unit interval.
+    let model = TunnelStateModel {
+        max_tunnel: 1,
+        baseline_relapse: std::f64::consts::LN_2,
+        frailty_amplitude: 0.0,
+        decay_rate: 0.0,
+    };
+    let (next, relapsed) = model.step_cohort(&[100.0, 0.0], 0.0).unwrap();
+    assert!((next[1] - 50.0).abs() < 1e-12);
+    assert!((relapsed - 50.0).abs() < 1e-12);
+}
+
+#[test]
+fn tunnel_rejects_overflowing_hazard() {
+    let model = TunnelStateModel {
+        max_tunnel: 1,
+        baseline_relapse: f64::MAX,
+        frailty_amplitude: f64::MAX,
+        decay_rate: 0.0,
+    };
+    assert_eq!(
+        model.hazard_at_duration(0).unwrap_err().code,
+        "numerical_overflow"
+    );
+    assert_eq!(
+        model.step_cohort(&[1.0, 0.0], 0.0).unwrap_err().code,
+        "numerical_overflow"
+    );
+}
+
+#[test]
+fn tunnel_rejects_overflowing_cohort_totals() {
+    for hazard in [0.0, 1.0] {
+        let model = TunnelStateModel {
+            max_tunnel: 1,
+            baseline_relapse: hazard,
+            frailty_amplitude: 0.0,
+            decay_rate: 0.0,
+        };
+        assert_eq!(
+            model
+                .step_cohort(&[f64::MAX, f64::MAX], 0.0)
+                .unwrap_err()
+                .code,
+            "numerical_overflow"
+        );
+    }
+    let terminal = TunnelStateModel {
+        max_tunnel: 0,
+        baseline_relapse: 0.0,
+        frailty_amplitude: 0.0,
+        decay_rate: 0.0,
+    };
+    assert_eq!(
+        terminal
+            .step_cohort(&[f64::MAX], f64::MAX)
+            .unwrap_err()
+            .code,
+        "numerical_overflow"
+    );
+}
+
+#[test]
+fn tunnel_rejects_unrepresentable_occupancy_length() {
+    let model = TunnelStateModel {
+        max_tunnel: usize::MAX,
+        baseline_relapse: 0.0,
+        frailty_amplitude: 0.0,
+        decay_rate: 0.0,
+    };
+    assert_eq!(
+        model.step_cohort(&[], 0.0).unwrap_err().code,
+        "invalid_tunnel_occupancy"
+    );
+}
