@@ -335,16 +335,16 @@ fn bass_x_and_ratio(t: f64, p: f64, q: f64) -> Result<(f64, f64), InnovationErro
     // Scale each rate by time before summing so p + q cannot overflow
     // when the rate-time product itself is representable.
     let x = p * t + q * t;
-    if x == 0.0 {
+    if x == 0.0 && p <= f64::MIN_POSITIVE {
         return Err(InnovationError::new(
             "numerical_underflow",
             "rate-time product underflows to zero",
         ));
     }
-    if q > 0.0 && q.ln() - p.ln() > f64::MAX.ln() {
+    if !x.is_finite() {
         return Err(InnovationError::new(
             "non_finite_result",
-            "rate ratio is not representable",
+            "rate-time product is not representable",
         ));
     }
     let ratio_term = if q == 0.0 {
