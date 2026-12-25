@@ -10,6 +10,8 @@ This file tracks all major tracks for the project. Each track has its own detail
 
 - [x] **Track: Astro documentation quality contracts** *(Archived — 183 Python doc contract tests pass; hosted browser/Pages & `#655` polyglot inventory refresh remain open)*
   *Link: [./archive/documentation_quality_contracts_20261115/](./archive/documentation_quality_contracts_20261115/)*
+- [~] **Track: Documentation learning programme and current qualification** *(Active successor — marimo, Astro catalogues, public-data and advanced lessons, language contracts and legacy retirement implemented; broader curriculum, browser/publication and community acceptance remain in progress)*
+  *Link: [./tracks/documentation_learning_20261116/](./tracks/documentation_learning_20261116/)*
 - [ ] **Track: Kairos native consumer and domain boundary** *(Proposed; implementation pending)*
   *Link: [./tracks/kairos_runtime_boundary_20261107/](./tracks/kairos_runtime_boundary_20261107/)*
 
@@ -492,7 +494,7 @@ Historical completion labels above do not establish current full-native ownershi
 - [x] **Track: Rust-core convergence and native acceptance** *(Completed)*
   *Link: [./archive/rust_core_convergence_20261107/](./archive/rust_core_convergence_20261107/)*
 
-- [~] **Track: Empirical validation and publication** *(In Progress — V01–V04, Q01, Q04 complete; M01–M05, V05, Q02–Q03, Q05 pending)*
+- [~] **Track: Empirical validation and publication** *(In Progress — M01, V01–V04, Q01 and Q04 partially implemented; remaining qualification and M02–M05, V05, Q02–Q03 and Q05 pending)*
   *Link: [./tracks/empirical_validation_publication_20261107/](./tracks/empirical_validation_publication_20261107/)*
 
 - [x] **Track: Advanced diffusion frontier methods** *(Archived — A01–A06 complete; G01–G04 & Kairos/Paignia adapters remain open upstream)*
