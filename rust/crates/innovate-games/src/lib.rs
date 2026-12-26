@@ -6,8 +6,8 @@
 use std::collections::BTreeMap;
 use std::fmt;
 
-use innovate_core::inference::InnovationError;
-use innovate_core::models::demand::{ChoiceSet, PreferenceParameters, choice_shares};
+use innovate_demand::{ChoiceSet, InnovationError, PreferenceParameters, choice_shares};
+
 use paignia_core::{ActionId, Game, NodeId, PayoffVector, PlayerId};
 use paignia_solve::{
     NormalFormGame, SolveError, SolverConfig, StrategyProfile, TiePolicy,
