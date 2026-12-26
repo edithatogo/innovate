@@ -127,6 +127,15 @@
         "nalgebra"
       ],
       "allowedVersions": "<0.35.0"
+    },
+    {
+      "description": "Requalify the Python and Polars versions with the release and notebook locks before promotion.",
+      "matchPackageNames": [
+        "python",
+        "polars"
+      ],
+      "dependencyDashboardApproval": true,
+      "automerge": false
     }
   ],
   "vulnerabilityAlerts": {
