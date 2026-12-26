@@ -52,18 +52,7 @@ jobs:
       - name: Scan the games Rust lock
         run: cargo audit --file rust/crates/innovate-games/Cargo.lock
       - name: Verify the locked fuzz dependency graph
-        id: fuzz-lock
         run: cargo metadata --locked --manifest-path fuzz/Cargo.toml --format-version 1 > "$RUNNER_TEMP/innovate-fuzz-metadata.json"
-      - name: Resolve a candidate fuzz lock for review after a mismatch
-        if: failure() && github.event_name == 'pull_request' && steps.fuzz-lock.outcome == 'failure'
-        run: cargo metadata --manifest-path fuzz/Cargo.toml --format-version 1 > "$RUNNER_TEMP/innovate-fuzz-candidate.json"
-      - name: Preserve Cargo's candidate for comparison
-        if: failure() && github.event_name == 'pull_request' && steps.fuzz-lock.outcome == 'failure'
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
-        with:
-          name: fuzz-lock-candidate
-          path: fuzz/Cargo.lock
-          retention-days: 1
       - name: Scan the fuzz Rust lock
         run: cargo audit --file fuzz/Cargo.lock
       - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2
