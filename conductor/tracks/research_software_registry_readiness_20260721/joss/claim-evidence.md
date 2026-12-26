@@ -1,7 +1,7 @@
 # JOSS working-draft claim register
 
-Edition dated 19 December 2026. Source baseline
-`8e8c04a297e68ddbb7e755b0e1f2f9cb69b2696f` and development version `0.7.0a1`.
+Edition dated 26 December 2026. Source baseline
+`70428406c75e056a21b81b9330883de47b087841` and development version `0.7.0a1`.
 Applies to [paper.md](paper.md) and [paper.bib](paper.bib), not the legacy
 manuscript or an eventual submitted version. Relevant input bytes and this
 manuscript edition are identified in [source-snapshot.json](source-snapshot.json).
@@ -30,6 +30,31 @@ Hash equality preserves identity, not truth or scientific acceptance.
 | P04 | More than six months of publicly available iterative development has been established for submission | Public availability and development chronology with releases/issues/PRs and dates; a repository creation timestamp alone is insufficient. |
 | P05 | Author list, affiliation, funding, conflicts, rights and human AI review are confirmed | Authors' own factual declarations. The current metadata are provisional; this draft cannot attest on their behalf. |
 | P06 | SWH archival, RRID approval, JOSS submission/acceptance or archive DOI is complete | Actual provider/editorial records and identifier resolution under [readiness.json](../readiness.json). Local validation and structurally plausible identifiers are insufficient. |
+
+## Source review on 26 December 2026
+
+The [previous snapshot](../evidence/source-review-20261226.previous-snapshot.json)
+preserves the earlier draft and source fingerprints. Eleven of the fourteen
+source files at the new baseline match those fingerprints. The other three
+affect the following claims.
+
+- **C01 and C06.** The workspace lock now records 268 packages. UUID 1.30.0
+  adds `uuid-rng-internal`. The lock updates transitive dependencies and
+  keeps the same Kairos revision and local numerical packages. These changes
+  leave the division of work between providers intact.
+- **C05 and C07.** Joint-draw IPC decoding now rejects missing or inconsistent
+  schema versions and dependence values on each row. This narrows the accepted
+  input. The manuscript's limits on semantic validation and the Julia and R
+  adapters still apply.
+- **C02 and C05.** Relative to the recorded CI digest (the workflow after
+  `08a3e9c0`), three jobs move from Rust 1.100.0 to 1.101.0 and the installer
+  action pin changes. The binding checks and the 38 migration obligations
+  keep their existing scope.
+
+The manuscript retains its scientific claims and updates the date and
+source reference. P01–P06 remain withheld. Earlier render and test records
+cover their original revisions. This edition awaits rendering, human review,
+release qualification and any author or editorial decision.
 
 ## Provider refresh reassessment on 19 December 2026
 
