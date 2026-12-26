@@ -40,7 +40,7 @@ def policy_tree(tmp_path, monkeypatch):
         path.parent.mkdir(parents=True, exist_ok=True)
         path.touch()
     (tmp_path / "pyproject.toml").write_text(
-        '[project]\ndependencies = ["polars==2.1.0"]\n[build-system]\nbuild-backend = "maturin"\n'
+        '[project]\ndependencies = ["polars==2.2.0"]\n[build-system]\nbuild-backend = "maturin"\n'
     )
     (tmp_path / "evidence.txt").write_bytes(EVIDENCE)
 
@@ -358,10 +358,12 @@ def test_other_python_versions_are_rejected(policy_tree, version):
 @pytest.mark.parametrize(
     ("backend", "dependencies", "message"),
     [
-        ("setuptools.build_meta", ["polars==2.1.0"], "Maturin build backend"),
+        ("setuptools.build_meta", ["polars==2.2.0"], "Maturin build backend"),
         ("maturin", [], "only base Python runtime dependency"),
-        ("maturin", ["polars>=2.1.0"], "only base Python runtime dependency"),
-        ("maturin", ["polars==2.1.0", "numpy"], "only base Python runtime dependency"),
+        ("maturin", ["polars==2.1.0"], "only base Python runtime dependency"),
+        ("maturin", ["polars==2.2.1"], "only base Python runtime dependency"),
+        ("maturin", ["polars>=2.2.0"], "only base Python runtime dependency"),
+        ("maturin", ["polars==2.2.0", "numpy"], "only base Python runtime dependency"),
     ],
 )
 def test_build_contract_must_match(policy_tree, backend, dependencies, message):

@@ -490,3 +490,67 @@ unchanged. New runtime compatibility must come from the existing native,
 retained-checkpoint and installed-consumer checks; a refreshed hash does
 not supply that qualification. Actual checks and reception belong to the
 [owning consumer plan](../kairos_runtime_boundary_20261107/plan.md).
+
+## Public maintenance and input reassessment for #398, 26 December 2026
+
+- [~] Phase 3, verify the current preparation checks after #742, #774,
+  #784 and #817. Start from `e89018f74cf7d4ee12e5ee5c5be599eac3f65c88`.
+  Limit changes to this plan, `readiness.json`, `joss/source-snapshot.json`,
+  `.python-version`, `.github/renovate.json`, `scripts/check_migration.py`
+  and `tests/native/test_migration_mutation.py`. Keep all manuscript,
+  benchmark, scientific, registry decision and historical evidence files intact.
+  Leave final-head validation open until the receiving runs complete.
+
+Cargo 1.99.1 rejected the root lock on the received revision. The standalone
+auxiliary workspace could not parse its lock because of repeated records.
+Include `Cargo.lock` and `fuzz/Cargo.lock` in this repair. Compare the results
+against reviewed baseline `08a3e9c0af1fd9dfdd2d7a4823bbe312db64a51d`
+using locked Cargo metadata on both 1.99.1 and hosted 1.101.0. This work
+does not change test targets or assess advisories.
+
+All fourteen source fingerprints and four registry inputs matched that
+baseline. The 0.7.0a1 manifest retains the same identity, authors, licence,
+Python range, Maturin backend, optional Arrow dependency and sole Polars
+runtime. #817 moved Polars to 2.2.0 and updated Hypothesis, Ruff and Griffe.
+The migration check must match this exact runtime and continue to reject
+ranges, other releases and extra runtime packages. The native interpreter
+remains 3.15.2 under CONTRIBUTING, CI and the migration guard.
+
+For C01 and C06, #742 changed Rust toolchain and install-action pins in the
+workflow. The build, test and provider boundaries are unchanged. #774 adds
+per-row schema version and dependence checks for joint-draw IPC. This narrows
+accepted inputs without changing the copying interface, Rust ownership, or
+the Julia and R limitations in C05 and C07. It provides no assurance about
+arbitrary IPC. #784 introduced a dependency edge absent from the current
+manifest. Offline resolution removed that edge and its five unneeded
+packages, restoring the baseline lock exactly. No package version changed
+among the retained entries.
+
+The JOSS source assessment covers these changes only. The three edition
+files and their fingerprints, both historical revision fields, the release
+ledger and all three pending registry states stay unchanged. C01–C08 retain
+their bounded wording. P01–P06 remain withheld. This maintenance work
+grants no publication, research-use or scientific acceptance.
+
+The received native test command had 43 failures. The four affected suites
+reproduced all 43 with the original files. The exact pin tests first rejected
+the new value and accepted the stale one. After repair, the four suites passed
+214 tests. `uv sync --locked --offline --python 3.15.2` used the local locked
+Maturin build dependency with build isolation disabled for this package.
+`.venv-native/bin/python -m pytest tests/native` passed 656 tests with five
+skips. With the optional Arrow wheel verified against the lock, the repeat
+passed 660 with one opt-in live OECD skip. Both runs passed 19 subtests.
+Ruff, basedpyright, the repository policy, migration and version checks
+passed. Submission, completed registry and release modes each returned 1
+as expected. The migration guard reports 37 outstanding obligations.
+
+Renovate 44.264.1 passed the strict local validator and matched all 22
+root inputs across major, minor and patch cases. Nested files kept their
+prior rules. The validator used its JavaScript regular expression fallback.
+A separate Go regular expression check matched only the two intended root
+paths across nine cases. Independent agent review found no blockers in
+the nine-file change. The separate scientific review record still reports
+a changed core source. Keep the historical record intact until re-review.
+Hosted advisory, full development, native platform and release evidence
+remain separate. No registry request, release, scientific claim or
+autonomous merge is authorized here.

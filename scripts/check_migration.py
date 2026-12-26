@@ -214,7 +214,7 @@ def main() -> int:
     project = tomllib.loads((ROOT / "pyproject.toml").read_text())
     if project["build-system"]["build-backend"] != "maturin":
         raise ValueError("Native Maturin build backend is required")
-    if project["project"]["dependencies"] != ["polars==2.1.0"]:
+    if project["project"]["dependencies"] != ["polars==2.2.0"]:
         raise ValueError("Polars is the only base Python runtime dependency")
     binding_entries = {
         "python": "innovate/__init__.py",

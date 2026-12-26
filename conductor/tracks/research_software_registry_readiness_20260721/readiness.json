@@ -7,7 +7,7 @@
   "input_sha256": {
     "CITATION.cff": "76d7e12849ce6db83e0e7585fe628652f65f035989ade25390b7421d9f417384",
     "LICENSE": "7a6194e77d58636a4bf07388d4ce05b615c34a3ff9a7c1f0bd0c8d434832a648",
-    "pyproject.toml": "087de747fd99a9988e1decf4bec5b95848dee772448f014d1cfcad8ad89c8688",
+    "pyproject.toml": "15c460aca1554c25a0a4db30a9138b06b4260afe093f899adf812eae90dfb6a9",
     "migration-ledger.json": "11bb28221b15d8ed96994631070b96d6f590ca1160823be153c32e95248b48cd"
   },
   "destinations": [

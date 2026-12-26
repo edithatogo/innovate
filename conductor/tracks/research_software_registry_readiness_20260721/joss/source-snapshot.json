@@ -8,7 +8,7 @@
     "README.md": "9aba1db7cec72e9b47f4ebc9b3a788e80c2f3c9094b45cb55ab14d4869e19cc4",
     "CITATION.cff": "76d7e12849ce6db83e0e7585fe628652f65f035989ade25390b7421d9f417384",
     "LICENSE": "7a6194e77d58636a4bf07388d4ce05b615c34a3ff9a7c1f0bd0c8d434832a648",
-    "pyproject.toml": "087de747fd99a9988e1decf4bec5b95848dee772448f014d1cfcad8ad89c8688",
+    "pyproject.toml": "15c460aca1554c25a0a4db30a9138b06b4260afe093f899adf812eae90dfb6a9",
     "Cargo.toml": "803612b35c1e907b87d4133aaf1eb52ca4a9f4c7344f4e3493213ef985be9ebd",
     "Cargo.lock": "8e50f0f37b5b0414e1cc083653bfd3df4cc765b94351ca01f4bc379cd8e9ccaf",
     "migration-ledger.json": "11bb28221b15d8ed96994631070b96d6f590ca1160823be153c32e95248b48cd",
@@ -17,8 +17,8 @@
     "docs/astro-site/src/content/docs/native-migration.md": "246dd3391f10ceb155e99f1e832e94e90a15376c33ec7c3a8973d34e61a1564b",
     "rust/crates/innovate-core/Cargo.toml": "17350c2d597535635b48831289bc621c709cb623dedbad7849feb87cde7ae298",
     "rust/crates/innovate-tabular/Cargo.toml": "90d243b5711ee151b34584d18c7912f9650e5a56924c04cdbdfdce202032a664",
-    "rust/crates/innovate-tabular/src/lib.rs": "d8fae4e66a9862f20eb28689b20b8eb66b5bac09f47927777ba3bbb593d56558",
-    ".github/workflows/ci.yml": "ce8c65a7f7c5295f90ab3c3dbf11318a9e7946591d00bea59b2dbd1a996f20bd"
+    "rust/crates/innovate-tabular/src/lib.rs": "ea4ae58997399d69a2819d3826792347add192a998c160f77fbc8228630a56e4",
+    ".github/workflows/ci.yml": "4cc5d6fad7dd6630ca7b5a6d4db5750b8797a26b654bb1b954d61014b8b90e8f"
   },
   "edition_sha256": {
     "conductor/tracks/research_software_registry_readiness_20260721/joss/paper.md": "70edd0dbbe68b6533120e2a77b72a7ff59c407269c15709623aec28a0678f1c6",

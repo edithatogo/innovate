@@ -127,6 +127,20 @@
         "nalgebra"
       ],
       "allowedVersions": "<0.35.0"
+    },
+    {
+      "description": "Keep the native interpreter and registry inputs together for source reassessment",
+      "matchManagers": [
+        "pyenv",
+        "pep621"
+      ],
+      "matchFileNames": [
+        "/^\\.python-version$/",
+        "/^pyproject\\.toml$/"
+      ],
+      "groupName": "native Python inputs",
+      "groupSlug": "native-python-inputs",
+      "automerge": false
     }
   ],
   "vulnerabilityAlerts": {
