@@ -554,3 +554,31 @@ a changed core source. Keep the historical record intact until re-review.
 Hosted advisory, full development, native platform and release evidence
 remain separate. No registry request, release, scientific claim or
 autonomous merge is authorized here.
+
+## Recheck the compiler evidence for #398 and #556, 26 December 2026
+
+- [~] Continue the public maintenance review from
+  `7191d468c29110080ef5a5bcb2ec7868e15390d4`. Limit this increment to this
+  plan, `.github/workflows/scenario-arrow-msrv.yml` and
+  `tests/workflows/test_repository_policy.py`. Preserve the ordinary
+  toolchain, the lockfiles, historical integration candidate and release gates.
+
+Run 51996766099 passed the installed Arrow tests. Its minimum job also
+reported success, but the retained toolchain file shows rustc and Cargo
+1.101.0. #742 updated both toolchain inputs. All five packages declare
+1.99.1. Require one common declared version, use it for installation and
+check the recorded binaries before compiling. Keep hosted verification
+open until the revised job and its evidence can both be checked.
+
+`cargo +1.99.1 check --locked --workspace --all-targets -j 2` passed
+locally on the input and when replaying the revised job steps with
+`RUSTUP_TOOLCHAIN=1.99.1`. The local shell rehearsal passed 20 cases,
+including real 1.99.1 and 1.101.0 binaries, mixed and missing declarations,
+and independent rustc and Cargo mismatches. The policy regression test
+failed on the original job. After repair, `python -m unittest discover
+-s tests/workflows -p test_repository_policy.py` passed all 22 tests.
+Actionlint, Ruff, `python scripts/check_repository_policy.py` and
+`python scripts/check_migration.py` passed locally. GitHub Actions
+extraction and Rust version checks with Renovate 44.264.1 and 45.47.1
+each found one literal update candidate for Rust, covering the ordinary
+toolchain. The minimum now comes from locked workspace metadata.

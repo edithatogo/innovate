@@ -5,9 +5,11 @@ from __future__ import annotations
 import copy
 import importlib.util
 import json
+import re
 import subprocess
 import sys
 import tempfile
+import tomllib
 import unittest
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
@@ -132,6 +134,17 @@ def snapshot():
         },
         "errors": [],
     }
+
+
+class MinimumRustPolicyTests(unittest.TestCase):
+    def test_minimum_job_tracks_workspace_instead_of_a_toolchain_pin(self):
+        manifest = tomllib.loads((ROOT / "Cargo.toml").read_text(encoding="utf-8"))
+        version = manifest["workspace"]["package"]["rust-version"]
+        workflow = (ROOT / ".github/workflows/scenario-arrow-msrv.yml").read_text(encoding="utf-8")
+        job = re.split(r"(?m)^  \S", workflow.split("\n  minimum-rust:\n", 1)[1], maxsplit=1)[0]
+        self.assertIn(f"name: Rust {version} workspace compile", job)
+        self.assertIn("toolchain: ${{ steps.minimum.outputs.version }}", job)
+        self.assertIn("MSRV: ${{ steps.minimum.outputs.version }}", job)
 
 
 class RepositoryPolicyTests(unittest.TestCase):
