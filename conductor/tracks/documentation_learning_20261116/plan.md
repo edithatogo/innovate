@@ -1,5 +1,21 @@
 # Implementation plan
 
+## Public Rust documentation and source review, 26 December 2026
+
+Base `6af134dcb59d7efab26f2791b909b40ddac86495`. Job `160838231560`
+reported missing public documentation. Added 35 doc comments in
+`domain.rs` and the competition, demand and repeat-use modules. Only comments
+changed in Rust. The native build still needs hosted verification.
+
+`python scripts/check_scientific_review_contract.py` initially reported a
+changed `innovate-core/src/lib.rs`. Reviewed the added JSON operation against
+the native migration guide and the distinct 16-model discovery catalogue.
+Recorded the scope and updated that one source identity. The check passed
+for all 71 files. All seven cases in
+`python -m unittest discover -s tests -p test_scientific_review_contract.py`
+passed on CPython 3.12.14. These local checks cover consistency and source
+freshness only. Native execution, reader trials and release review remain separate.
+
 ## PR #684 documentation dependency reception — 19 December 2026
 
 - [x] Reconcile this plan when receiving main

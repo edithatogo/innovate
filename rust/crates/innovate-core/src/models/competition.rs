@@ -5,15 +5,20 @@ use crate::inference::InnovationError;
 /// Current market state for competing products.
 #[derive(Debug, Clone, PartialEq)]
 pub struct MarketState {
+    /// Current adoption for each product in parameter order.
     pub adoption: Vec<f64>,
 }
 
 /// Parameters for competing-product diffusion rates.
 #[derive(Debug, Clone, PartialEq)]
 pub struct CompetitionParameters {
+    /// Total capacity shared by all products.
     pub market_capacity: f64,
+    /// First time each product can contribute to adoption rates.
     pub entry_times: Vec<f64>,
+    /// Innovation coefficient for each product, independent of current share.
     pub p: Vec<f64>,
+    /// Imitation coefficient multiplying each product’s own share of capacity.
     pub q: Vec<f64>,
     /// Interaction matrix `alpha[i][j]` (product `j` effect on product `i`).
     pub interaction: Vec<Vec<f64>>,
@@ -22,6 +27,7 @@ pub struct CompetitionParameters {
 /// Instantaneous adoption rates returned by [`competing_rates`].
 #[derive(Debug, Clone, PartialEq)]
 pub struct MarketRates {
+    /// Nonnegative adoption per unit time for each product, zero before entry.
     pub rates: Vec<f64>,
 }
 

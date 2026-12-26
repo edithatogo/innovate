@@ -57,28 +57,41 @@ impl TryFrom<Vec<f64>> for TimeGrid {
 /// Semantic kind of observed series; observations do not infer an underlying actor count.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum ObservationKind {
+    /// New adoptions during an observation interval.
     NewAdoption,
+    /// Active users at the observation time.
     ActiveStock,
+    /// Transactions, including repeat use by the same actor.
     Transactions,
+    /// A flow measured per unit of time.
     Rate,
+    /// The fraction attributable to a particular group or product.
     Share,
+    /// An indicator of interest that need not represent adoption.
     Attention,
 }
 
 /// Measurement units for an observation series.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Units {
+    /// Number of units or events.
     Count,
+    /// Fraction of a whole, expressed on a zero-to-one scale.
     Proportion,
+    /// Amount per unit of time.
     RatePerUnitTime,
+    /// Amount expressed in monetary units.
     Currency,
+    /// Value on the observation series’ index scale.
     Index,
 }
 
 /// Optional explicit denominator accompanying normalized or share observations.
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub enum Denominator {
+    /// Size of the reference population.
     Population(f64),
+    /// Size of the potential market.
     MarketPotential(f64),
 }
 
@@ -194,26 +207,31 @@ impl DomainObservationSeries {
         })
     }
 
+    /// Return the ordered observation times.
     #[must_use]
     pub fn grid(&self) -> &TimeGrid {
         &self.grid
     }
 
+    /// Return observations in grid order, with missing values represented by `None`.
     #[must_use]
     pub fn values(&self) -> &[Option<f64>] {
         &self.values
     }
 
+    /// Return the quantity represented by the series.
     #[must_use]
     pub fn kind(&self) -> ObservationKind {
         self.kind
     }
 
+    /// Return the measurement units of the observations.
     #[must_use]
     pub fn units(&self) -> Units {
         self.units
     }
 
+    /// Return the supplied normalization denominator, if any.
     #[must_use]
     pub fn denominator(&self) -> Option<Denominator> {
         self.denominator
