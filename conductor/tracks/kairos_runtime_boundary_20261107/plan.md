@@ -135,6 +135,16 @@ Acceptance: New target: selected core model compiles/runs without Arrow when unu
 
 ## I07: Qualify the optional domain-game profile
 
+**27 December 2026, I07 source repair.** On `87921c32`, job
+`160937396413` could not import the sequential pricing builder. Restore
+only `rust/crates/innovate-games/src/lib.rs` from `850ae266c` (#732).
+The current manifest, lock, price-commitment test and payoff table match
+the four corresponding Git blobs from #732. Recalculation with the outside
+option and the two launch costs agreed with all 16 fixture profits.
+Hosted `cargo test --locked --manifest-path rust/crates/innovate-games/Cargo.toml`
+and the I07 replay still govern native qualification. This leaves the
+continuous profile, provider revision and scientific gates unchanged.
+
 - [~] I07 Qualify the domain-game profile. Finite pricing is verified. The
   continuous diffusion/adoption declaration and trajectory remain in #724.
 
