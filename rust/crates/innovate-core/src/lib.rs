@@ -251,7 +251,10 @@ fn execute_dapane_adoption_capacity_json(value: &serde_json::Value) -> serde_jso
         }
         let payload = &value["payload"];
 
-        let run_id = payload["run_id"].as_str().ok_or("missing run_id")?.to_string();
+        let run_id = payload["run_id"]
+            .as_str()
+            .ok_or("missing run_id")?
+            .to_string();
         let iteration = payload["iteration"].as_u64().ok_or("missing iteration")? as i64;
         if iteration < 0 || iteration > 16 {
             return Err("iteration must be 0..16".to_string());
@@ -273,12 +276,16 @@ fn execute_dapane_adoption_capacity_json(value: &serde_json::Value) -> serde_jso
         let scenario_id = key["scenario_id"].as_str().ok_or("missing scenario_id")?;
         let strategy_id = key["strategy_id"].as_str().ok_or("missing strategy_id")?;
         let draw_id = key["draw_id"].as_str().ok_or("missing draw_id")?;
-        let replication_id = key["replication_id"].as_str().ok_or("missing replication_id")?;
+        let replication_id = key["replication_id"]
+            .as_str()
+            .ok_or("missing replication_id")?;
         let perspective = key["perspective"].as_str().ok_or("missing perspective")?;
         let subgroup_id = key["subgroup_id"].as_str().ok_or("missing subgroup_id")?;
 
         let feedback = payload["feedback"].as_object().ok_or("missing feedback")?;
-        let price_affects_adoption = feedback["price_affects_adoption"].as_bool().ok_or("missing price_affects_adoption")?;
+        let price_affects_adoption = feedback["price_affects_adoption"]
+            .as_bool()
+            .ok_or("missing price_affects_adoption")?;
         let mode = feedback["mode"].as_str().ok_or("missing mode")?;
         let valuation_digest = feedback["valuation_digest"].as_str();
 
@@ -287,7 +294,10 @@ fn execute_dapane_adoption_capacity_json(value: &serde_json::Value) -> serde_jso
                 return Err("no implicit price response allowed for iteration 0".to_string());
             }
         } else {
-            if !price_affects_adoption || mode != "external_recomputed" || valuation_digest.is_none() {
+            if !price_affects_adoption
+                || mode != "external_recomputed"
+                || valuation_digest.is_none()
+            {
                 return Err("external recomputed feedback required for iteration > 0".to_string());
             }
             let vd = valuation_digest.unwrap();
@@ -299,21 +309,57 @@ fn execute_dapane_adoption_capacity_json(value: &serde_json::Value) -> serde_jso
         let resource = payload["resource"].as_object().ok_or("missing resource")?;
         let resource_id = resource["id"].as_str().ok_or("missing resource id")?;
         let unit = resource["unit"].as_str().ok_or("missing resource unit")?;
-        let quantity_per_adoption_obj = resource["quantity_per_adoption"].as_object().ok_or("missing quantity_per_adoption")?;
-        let capacity_per_period_obj = resource["capacity_per_period"].as_object().ok_or("missing capacity_per_period")?;
-        let quantity_per_adoption_str = quantity_per_adoption_obj["numerator"].as_str().ok_or("missing numerator")?.to_string() + "/" + quantity_per_adoption_obj["denominator"].as_str().ok_or("missing denominator")?;
-        let capacity_per_period_str = capacity_per_period_obj["numerator"].as_str().ok_or("missing numerator")?.to_string() + "/" + capacity_per_period_obj["denominator"].as_str().ok_or("missing denominator")?;
-        let qpa_num = quantity_per_adoption_obj["numerator"].as_str().ok_or("missing numerator")?.parse::<f64>().map_err(|_| "invalid numerator")?;
-        let qpa_den = quantity_per_adoption_obj["denominator"].as_str().ok_or("missing denominator")?.parse::<f64>().map_err(|_| "invalid denominator")?;
-        let cpp_num = capacity_per_period_obj["numerator"].as_str().ok_or("missing numerator")?.parse::<f64>().map_err(|_| "invalid numerator")?;
-        let cpp_den = capacity_per_period_obj["denominator"].as_str().ok_or("missing denominator")?.parse::<f64>().map_err(|_| "invalid denominator")?;
+        let quantity_per_adoption_obj = resource["quantity_per_adoption"]
+            .as_object()
+            .ok_or("missing quantity_per_adoption")?;
+        let capacity_per_period_obj = resource["capacity_per_period"]
+            .as_object()
+            .ok_or("missing capacity_per_period")?;
+        let quantity_per_adoption_str = quantity_per_adoption_obj["numerator"]
+            .as_str()
+            .ok_or("missing numerator")?
+            .to_string()
+            + "/"
+            + quantity_per_adoption_obj["denominator"]
+                .as_str()
+                .ok_or("missing denominator")?;
+        let capacity_per_period_str = capacity_per_period_obj["numerator"]
+            .as_str()
+            .ok_or("missing numerator")?
+            .to_string()
+            + "/"
+            + capacity_per_period_obj["denominator"]
+                .as_str()
+                .ok_or("missing denominator")?;
+        let qpa_num = quantity_per_adoption_obj["numerator"]
+            .as_str()
+            .ok_or("missing numerator")?
+            .parse::<f64>()
+            .map_err(|_| "invalid numerator")?;
+        let qpa_den = quantity_per_adoption_obj["denominator"]
+            .as_str()
+            .ok_or("missing denominator")?
+            .parse::<f64>()
+            .map_err(|_| "invalid denominator")?;
+        let cpp_num = capacity_per_period_obj["numerator"]
+            .as_str()
+            .ok_or("missing numerator")?
+            .parse::<f64>()
+            .map_err(|_| "invalid numerator")?;
+        let cpp_den = capacity_per_period_obj["denominator"]
+            .as_str()
+            .ok_or("missing denominator")?
+            .parse::<f64>()
+            .map_err(|_| "invalid denominator")?;
         let per_adoption = qpa_num / qpa_den;
         let capacity = cpp_num / cpp_den;
         if capacity == 0.0 || per_adoption == 0.0 {
             return Err("positive capacity and intensity required".to_string());
         }
 
-        let observations = payload["observations"].as_array().ok_or("missing observations")?;
+        let observations = payload["observations"]
+            .as_array()
+            .ok_or("missing observations")?;
         if observations.len() < 1 || observations.len() > 120 {
             return Err("1..120 periods required".to_string());
         }
@@ -323,17 +369,26 @@ fn execute_dapane_adoption_capacity_json(value: &serde_json::Value) -> serde_jso
         let mut steps = Vec::new();
 
         for (i, obs) in observations.iter().enumerate() {
-            let obs_obj = obs.as_object().ok_or(format!("observations[{}] must be object", i))?;
-            let period = obs_obj["period"].as_str().ok_or(format!("missing period in observations[{}]", i))?;
+            let obs_obj = obs
+                .as_object()
+                .ok_or(format!("observations[{}] must be object", i))?;
+            let period = obs_obj["period"]
+                .as_str()
+                .ok_or(format!("missing period in observations[{}]", i))?;
             if period.len() != 7 || &period[4..5] != "-" {
                 return Err(format!("invalid period format in observations[{}]", i));
             }
             if period <= last_period.as_str() {
-                return Err(format!("periods must be strictly ascending in observations[{}]", i));
+                return Err(format!(
+                    "periods must be strictly ascending in observations[{}]",
+                    i
+                ));
             }
             last_period = period.to_string();
 
-            let adopted = obs_obj["new_adoptions"].as_u64().ok_or(format!("missing new_adoptions in observations[{}]", i))?;
+            let adopted = obs_obj["new_adoptions"]
+                .as_u64()
+                .ok_or(format!("missing new_adoptions in observations[{}]", i))?;
             if adopted > 10_000_000_000 {
                 return Err(format!("new_adoptions too large in observations[{}]", i));
             }
@@ -388,7 +443,10 @@ fn execute_dapane_adoption_capacity_json(value: &serde_json::Value) -> serde_jso
 
     let (result, error) = match result {
         Ok(result) => (result, serde_json::Value::Null),
-        Err(message) => (serde_json::Value::Null, serde_json::json!({"code":"invalid_request","message":message})),
+        Err(message) => (
+            serde_json::Value::Null,
+            serde_json::json!({"code":"invalid_request","message":message}),
+        ),
     };
     serde_json::json!({"schema_version":KERNEL_SCHEMA_VERSION,"operation":"dapane_adoption_capacity",
         "model_key":null,"result":result,"error":error,"metadata":{"runtime":"rust_native"}})
@@ -399,8 +457,12 @@ fn parse_dapane_exact_fraction(s: &str) -> Result<f64, String> {
     if parts.len() != 2 {
         return Err(format!("invalid exact fraction: {}", s));
     }
-    let num: f64 = parts[0].parse().map_err(|_| format!("invalid numerator: {}", parts[0]))?;
-    let den: f64 = parts[1].parse().map_err(|_| format!("invalid denominator: {}", parts[1]))?;
+    let num: f64 = parts[0]
+        .parse()
+        .map_err(|_| format!("invalid numerator: {}", parts[0]))?;
+    let den: f64 = parts[1]
+        .parse()
+        .map_err(|_| format!("invalid denominator: {}", parts[1]))?;
     if den == 0.0 {
         return Err("denominator must be positive".to_string());
     }

@@ -61,11 +61,7 @@ pub fn competing_rates(
         || params.entry_times.iter().any(|x| !x.is_finite())
         || params.p.iter().any(|x| !x.is_finite() || *x < 0.0)
         || params.q.iter().any(|x| !x.is_finite() || *x < 0.0)
-        || params
-            .interaction
-            .iter()
-            .flatten()
-            .any(|x| !x.is_finite())
+        || params.interaction.iter().flatten().any(|x| !x.is_finite())
     {
         return Err(InnovationError::new(
             "invalid_parameter",

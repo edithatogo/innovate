@@ -1,5 +1,16 @@
 # Implementation plan
 
+## Rust formatting and source review, 27 December 2026
+
+Base `87921c32e8786a3cd2fc131fc678ae021198bc50`. Applied all 16 formatting
+hunks reported by job `160937396429` to the four affected core modules.
+The only non-whitespace change is a trailing tuple comma. String literals
+match, and the migration guide still describes the same dispatcher.
+Refreshed only the reviewed library fingerprint and recorded the comparison.
+`python scripts/check_scientific_review_contract.py` verified 71 sources.
+All seven tests in `tests/test_scientific_review_contract.py` passed locally.
+The native formatter must still pass in hosted CI.
+
 ## Public Rust documentation and source review, 26 December 2026
 
 Base `6af134dcb59d7efab26f2791b909b40ddac86495`. Job `160838231560`

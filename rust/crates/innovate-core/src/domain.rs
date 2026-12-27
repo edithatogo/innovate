@@ -271,7 +271,7 @@ pub fn bass_cumulative(t: f64, p: f64, q: f64, m: f64) -> Result<f64, Innovation
         return Ok(0.0);
     }
     let (x, ratio_term) = bass_x_and_ratio(t, p, q)?;
-        let value = bass_cumulative_value(x, p, q, m, t, ratio_term);
+    let value = bass_cumulative_value(x, p, q, m, t, ratio_term);
     Ok(value.clamp(0.0, m))
 }
 pub(crate) fn bass_curve(p: f64, q: f64, m: f64) -> impl Fn(f64) -> (f64, f64) {
@@ -303,8 +303,8 @@ pub(crate) fn bass_curve(p: f64, q: f64, m: f64) -> impl Fn(f64) -> (f64, f64) {
         (level, rate)
     }
 }
-    fn bass_cumulative_value(x: f64, p: f64, q: f64, m: f64, t: f64, ratio_term: f64) -> f64 {
-        let scale = p.max(q);
+fn bass_cumulative_value(x: f64, p: f64, q: f64, m: f64, t: f64, ratio_term: f64) -> f64 {
+    let scale = p.max(q);
     let log_rate = scale.ln() + (p / scale + q / scale).ln();
     if x < 1e-8 {
         let log_value = m.ln() + log_rate + t.ln() - ratio_term.ln_1p();
@@ -326,28 +326,8 @@ pub(crate) fn bass_curve(p: f64, q: f64, m: f64) -> impl Fn(f64) -> (f64, f64) {
         }
     } else {
         m * (-(-x).exp_m1()) / (1.0 + ratio_term)
-        }
     }
-    
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+}
 
 fn bass_x_and_ratio(t: f64, p: f64, q: f64) -> Result<(f64, f64), InnovationError> {
     // Scale each rate by time before summing so p + q cannot overflow
