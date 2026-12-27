@@ -5,22 +5,29 @@ use crate::inference::InnovationError;
 /// Active-user stock vector across products/states.
 #[derive(Debug, Clone, PartialEq)]
 pub struct ActiveUseState {
+    /// Current active users by product.
     pub active: Vec<f64>,
+    /// Starts accumulated by product, excluding switches into the product.
     pub cumulative_starts: Vec<f64>,
+    /// Stops accumulated by product, excluding switches out of the product.
     pub cumulative_stops: Vec<f64>,
 }
 
 /// Flow rates per unit time: starts, abandonment/stops, and pairwise switching matrix `switch[from][to]`.
 #[derive(Debug, Clone, PartialEq)]
 pub struct UseRates {
+    /// New starts per unit time for each product.
     pub starts: Vec<f64>,
+    /// Abandonments per unit time for each product.
     pub stops: Vec<f64>,
+    /// Switches per unit time, indexed by source row and destination column.
     pub switch: Vec<Vec<f64>>,
 }
 
 /// Supply intensity (transactions per active user per unit time) separating transactions from actor counts.
 #[derive(Debug, Clone, PartialEq)]
 pub struct SupplyIntensity {
+    /// Transactions per active user per unit time for each product.
     pub prescriptions_per_active: Vec<f64>,
 }
 

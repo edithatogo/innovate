@@ -5,14 +5,18 @@ use crate::inference::InnovationError;
 /// Choice set of inside alternatives (with observable attributes and prices).
 #[derive(Debug, Clone, PartialEq)]
 pub struct ChoiceSet {
+    /// Observed quality of each inside alternative.
     pub quality: Vec<f64>,
+    /// Price in the same order as the quality vector.
     pub price: Vec<f64>,
 }
 
 /// Preference parameters for [`choice_shares`].
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct PreferenceParameters {
+    /// Utility change per unit increase in quality.
     pub alpha_quality: f64,
+    /// Signed utility change per unit increase in price.
     pub beta_price: f64,
 }
 
