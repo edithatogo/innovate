@@ -1,5 +1,21 @@
 # Implementation plan
 
+## Documentation search update, 28 December 2026
+
+On base `d49ccbe33f560b16a9a42c7bd6ce030cdbc4b186`, PR #856 combines
+Starlight DocSearch 0.9.0 with unrelated Rust changes. The workspace
+compile at `d4725e661c802f7f4ccda45a5968b1682f22619a` could not resolve
+Jiff 1.1.1 alongside the vendored Polars Arrow pin of 1.0.3. Historical
+builds also lost their original comparison revisions and could no longer
+locate the archived network candidate. The source review correctly
+rejected the modified core manifest.
+
+Keep the documentation update and its pnpm lock. Restore all three Cargo
+manifests from the receiving base. A coordinated Rust update requires
+compatible vendor pins, a resolved workspace lock and fresh source review.
+Verify the documentation build and workspace jobs on the revised PR.
+Scientific readiness remains a separate decision.
+
 ## Rust formatting and source review, 27 December 2026
 
 Base `87921c32e8786a3cd2fc131fc678ae021198bc50`. Applied all 16 formatting
