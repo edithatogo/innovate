@@ -12,5 +12,5 @@ name = "historical-producer"
 path = "historical_producer.rs"
 
 [dependencies]
-innovate-core = { git = "https://github.com/edithatogo/innovate.git", rev = "d49ccbe33f560b16a9a42c7bd6ce030cdbc4b186" }
+innovate-core = { git = "https://github.com/edithatogo/innovate.git", rev = "91fbd8b059905b20bde0e85ae0e2565cf85ef67d" }
 serde_json = { version = "=1.0.157", features = ["float_roundtrip"] }
