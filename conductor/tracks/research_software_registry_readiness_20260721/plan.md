@@ -490,3 +490,32 @@ unchanged. New runtime compatibility must come from the existing native,
 retained-checkpoint and installed-consumer checks; a refreshed hash does
 not supply that qualification. Actual checks and reception belong to the
 [owning consumer plan](../kairos_runtime_boundary_20261107/plan.md).
+
+## Public maintenance verification for #398 after #844
+
+- [~] Check the minimum Rust job on the received revision
+  `6af134dcb59d7efab26f2791b909b40ddac86495`. Keep changes to this plan,
+  `.github/workflows/scenario-arrow-msrv.yml` and
+  `tests/workflows/test_repository_policy.py`. Preserve the dependency
+  decisions in #841 and #843 and the reviewed draft in #844. The native
+  release, scientific and submission decisions remain unchanged.
+
+The received tree passed all 50 JOSS readiness and 56 registry tests,
+including checks on the draft holds. The 14 source, three edition and
+four registry hashes matched Git. Keep those inputs unchanged.
+
+The new minimum-version test failed with the received job. Its name and
+cache key referred to Rust 1.99.1 while the installer selected 1.101.0.
+Read the unique version with `cargo metadata --locked --no-deps`, reject
+inconsistent declarations and check both installed binaries. The replay
+passed 20 cases, including rejection of missing, mismatched and nightly
+versions. `cargo +1.99.1 check --offline --locked --workspace --all-targets -j 2`
+passed. Renovate 44.264.1 and 45.47.1 both retained the normal toolchain
+update and stopped selecting the minimum as a literal version.
+
+On Python 3.15.2, the repository policy and four draft, registry and
+migration suites passed 234 tests and 79 subtests. Repository policy,
+development migration, version mapping and both readiness scripts passed.
+The 37 open ledger obligations and separate release checks still apply.
+Full native, installed-consumer and hosted evidence must refer to the new
+commit before promotion.
