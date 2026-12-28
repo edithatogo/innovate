@@ -38,7 +38,7 @@ sha2 = "=0.11.3"
 statrs = "=0.19.1"
 nuts-rs = { path = "../../vendor/nuts-rs-0.19.1", version = "=0.19.1" }
 rand = "=0.10.5"
-jiff = { version = "=1.1.1", default-features = false, features = ["std"] }
+jiff = { version = "=1.0.3", default-features = false, features = ["std"] }
 kairo-ecs-core = { git = "https://github.com/edithatogo/kairos.git", rev = "a022f0be7380025b53a5f35933aa944ebfd11a76" }
 kairo-ecs-rng = { git = "https://github.com/edithatogo/kairos.git", rev = "a022f0be7380025b53a5f35933aa944ebfd11a76" }
 kairo-ecs-types = { git = "https://github.com/edithatogo/kairos.git", rev = "a022f0be7380025b53a5f35933aa944ebfd11a76" }
