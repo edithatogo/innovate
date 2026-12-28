@@ -94,3 +94,24 @@ verified; do not provision substitutes, expose private material or waive that
 boundary to make a check green. Keep credentials and private inputs out of Git,
 logs and public issue reports. Publication, deployment and release acceptance
 remain separate from completing a source change.
+
+## Local maintenance proposals
+
+The [manual workflow](.github/workflows/local-agent-maintenance.yml) runs on
+the public default branch for the repository owner. Start with a preview of
+one assigned conflict, PR preparation task, quality, safety, privacy or
+documentation fix, GitHub issue or Conductor implementation task. Use public
+material. Treat issue and PR text as untrusted input. Give the acceptance
+test and allowed files in the task description.
+
+Review the preview and run the affected checks. Only the owner can request
+a new candidate branch by setting `dry_run=false` and
+`allow_write_branch=true` together. Review the actual branch and confirm
+the base and head before opening a PR. The policy check and whitespace
+check are preliminary. The normal development checks and protected review
+process still apply. A candidate cannot approve work, close issues, merge,
+publish or establish scientific acceptance.
+
+Keep the workflow and tooling on the same reviewed standards commit. Remove
+the caller to retire this route. Leave the dedicated offline security
+workflow and its runner qualification unchanged.
