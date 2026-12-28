@@ -27,23 +27,23 @@ harness = false
 innovate-demand = { path = "../innovate-demand", version = "0.7.0-alpha.1" }
 serde.workspace = true
 serde_json.workspace = true
-ureq = { version = "=3.5.2", default-features = false, features = ["rustls"] }
+ureq = { version = "=3.6.0", default-features = false, features = ["rustls"] }
 libm = "=0.2.16"
 nalgebra = { path = "../../vendor/nalgebra-0.34.2", version = "=0.34.2" }
-num-bigint = "=0.4.8"
+num-bigint = "=0.5.1"
 levenberg-marquardt = { path = "../../vendor/levenberg-marquardt-0.15.0", version = "=0.15.0" }
 ode_solvers = { path = "../../vendor/ode_solvers-0.6.2", version = "=0.6.2" }
 petgraph = "=0.8.3"
-sha2 = "=0.11.1"
+sha2 = "=0.11.3"
 statrs = "=0.19.1"
 nuts-rs = { path = "../../vendor/nuts-rs-0.19.1", version = "=0.19.1" }
-rand = "=0.10.4"
-jiff = { version = "=1.0.3", default-features = false, features = ["std"] }
-kairo-ecs-core = { git = "https://github.com/edithatogo/kairos.git", rev = "7f0cbe78fe18b792a8d3342d9075c6d26ce72465" }
-kairo-ecs-rng = { git = "https://github.com/edithatogo/kairos.git", rev = "7f0cbe78fe18b792a8d3342d9075c6d26ce72465" }
-kairo-ecs-types = { git = "https://github.com/edithatogo/kairos.git", rev = "7f0cbe78fe18b792a8d3342d9075c6d26ce72465" }
-kairo-ecs-state = { git = "https://github.com/edithatogo/kairos.git", rev = "7f0cbe78fe18b792a8d3342d9075c6d26ce72465" }
-kairo-ecs-des = { git = "https://github.com/edithatogo/kairos.git", rev = "7f0cbe78fe18b792a8d3342d9075c6d26ce72465" }
+rand = "=0.10.5"
+jiff = { version = "=1.1.1", default-features = false, features = ["std"] }
+kairo-ecs-core = { git = "https://github.com/edithatogo/kairos.git", rev = "bb2530bfa3772d842d2e0ed2ff882436a6cde97e" }
+kairo-ecs-rng = { git = "https://github.com/edithatogo/kairos.git", rev = "bb2530bfa3772d842d2e0ed2ff882436a6cde97e" }
+kairo-ecs-types = { git = "https://github.com/edithatogo/kairos.git", rev = "bb2530bfa3772d842d2e0ed2ff882436a6cde97e" }
+kairo-ecs-state = { git = "https://github.com/edithatogo/kairos.git", rev = "bb2530bfa3772d842d2e0ed2ff882436a6cde97e" }
+kairo-ecs-des = { git = "https://github.com/edithatogo/kairos.git", rev = "bb2530bfa3772d842d2e0ed2ff882436a6cde97e" }
 
 [dev-dependencies]
 faer = { path = "../../vendor/faer-0.24.4", version = "=0.24.4", default-features = false, features = ["sparse"] }
