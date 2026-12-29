@@ -557,3 +557,36 @@ validation, not configuration failures or passing evidence. The dedicated
 read-only hosted validator is intended to check local repository configuration
 with `--no-global`; it does not resolve or evaluate top-level inherited presets.
 It is deliberately not a required context because its triggers are path-filtered.
+
+## Local proposal workflow follow-up, 28 December 2026
+
+- [x] Verify an owner-only manual caller locally (c078e3b) at base `5a5fbe4d1903b25e93c1476670ef60f065289024`.
+  Scope is the caller, its workflow regression, AGENTS.md and this record.
+  Keep the dedicated offline runner, scientific work, release gates and
+  dependency updates separate. Do not reopen the completed track or change
+  the historical acceptance record.
+
+The new Node regression failed before the caller existed. The first render
+also failed actionlint 1.7.9 on an unsupported cache permission. The caller
+now grants only the permissions used by the shared workflow. Its referenced
+jobs use no cache steps. The implementation reuses the standards workflow
+at `06cbb4d763719f0ef00ea22b519c9f496482b8de` and the existing repository
+policy check. No dependency or runner change was needed.
+
+On Python 3.15.2, `python -I -B scripts/check_repository_policy.py` passed.
+The workflow unittests for repository policy, replay isolation and release
+workflows passed (22, 2 and 11). `node --test tests/workflows/*.test.cjs`
+passed all 17 tests. Full actionlint 1.7.9 and the existing CI job's offline
+zizmor 1.32.0 check passed. The scope review followed engineering-suite-ponytail
+and checked the public owner restriction, preview defaults, pinned revision,
+permissions and unchanged offline lane. Hosted CI and the live preview
+require a separate readback. Migration and release acceptance remain open.
+
+The implementation commit is `c078e3bd6b83e29acbcc7e0c0710751e751657b8`.
+`uv sync --locked --python 3.15.2` built the native module with Rust 1.99.1.
+Both locks stayed unchanged. All 99 installed packages passed
+`uv pip check`. With that environment, `python -m unittest discover -s
+tests/workflows -p 'test_*.py'` passed the full 54-test workflow suite.
+`python scripts/sync_versions.py --check` and
+`python scripts/check_migration.py` passed the development checks. The
+latter reports 37 unqualified obligations. No release gate was changed.
