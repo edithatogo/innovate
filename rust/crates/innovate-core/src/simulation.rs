@@ -12,7 +12,7 @@ use kairo_ecs_rng::{
 use kairo_ecs_types::{EntityId, EventKind, ScheduleRequest, SimTime, StepOutcome};
 use serde_json::{Value, json};
 use sha2::{Digest, Sha256};
-pub(crate) const REV: &str = "7f0cbe78fe18b792a8d3342d9075c6d26ce72465";
+pub(crate) const REV: &str = "a022f0be7380025b53a5f35933aa944ebfd11a76";
 // Compatibility with earlier providers is gated by retained DES, ABM and
 // network checkpoint fixtures. Keep the digest namespace stable for replay.
 pub(crate) const CHECKPOINT_PROVIDER: &str = "d56863505d938feb069af88a737eb7668113d14b";
