@@ -1,5 +1,8 @@
 # Innovate
 
+[![PyPI](https://img.shields.io/pypi/v/innovate.svg)](https://pypi.org/project/innovate/)
+[![fair-software.eu](https://img.shields.io/badge/fair--software.eu-%E2%97%8F%20%20%E2%97%8F%20%20%E2%97%8F%20%20%E2%97%8F%20%20%E2%97%8B-yellow)](https://fair-software.eu)
+
 Innovate models innovation adoption, technology substitution and policy diffusion.
 The 0.7 development line uses a **Rust scientific core**, **Polars** tables and
 thin **Python, Julia and R** bindings. This is a breaking migration in progress.

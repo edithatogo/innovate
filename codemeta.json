@@ -1,0 +1,17 @@
+{
+  "@context": "https://doi.org/10.5063/schema/codemeta-2.0",
+  "@type": "SoftwareSourceCode",
+  "name": "innovate",
+  "codeRepository": "https://github.com/edithatogo/innovate",
+  "issueTracker": "https://github.com/edithatogo/innovate/issues",
+  "author": [
+    {
+      "@type": "Person",
+      "givenName": "Dylan",
+      "familyName": "Mordaunt",
+      "@id": "https://orcid.org/0000-0002-9775-0603"
+    }
+  ],
+  "description": "A Python library for simplifying innovation/policy diffusion modelling.",
+  "license": "https://spdx.org/licenses/Apache-2.0.html"
+}
